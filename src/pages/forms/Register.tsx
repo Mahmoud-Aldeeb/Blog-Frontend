@@ -71,18 +71,18 @@ const Register = () => {
   };
 
   return (
-    <div className="form-wrapper main-content">
-      <div className="form-container">
-        <div className="form-header">
-          <div className="form-brand">
-            <div className="brand-icon">B</div>
-            <div className="brand-text">
-              <h1>Blog</h1>
-              <p>Notes from real projects</p>
+    <div className="flex min-h-[calc(100vh_-_68px)] items-center justify-center px-6 pt-12 pb-[72px] max-[820px]:min-h-[auto] max-[820px]:px-4 max-[820px]:pt-5 max-[820px]:pb-10">
+      <div className="w-full max-w-[430px] rounded-lg border border-solid border-line bg-surface p-8 shadow-sm max-[820px]:p-[22px]">
+        <div className="mb-[22px]">
+          <div className="mb-5 flex items-center gap-[10px]">
+            <div className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[10px] bg-accent text-[15px] text-white">B</div>
+            <div>
+              <h1 className="text-[17px] font-bold tracking-[-0.02em]">Blog</h1>
+              <p className="text-[12.5px] text-muted">Notes from real projects</p>
             </div>
           </div>
-          <h2 className="form-title">Create your account</h2>
-          <p className="form-subtitle">Free. It takes a minute.</p>
+          <h2 className="mb-[6px] text-[28px] font-bold tracking-[-0.03em] max-[820px]:text-[24px]">Create your account</h2>
+          <p className="text-[15px] text-muted">Free. It takes a minute.</p>
         </div>
 
         <form onSubmit={formSubmitHandler} className="form">
@@ -91,9 +91,6 @@ const Register = () => {
               Username
             </label>
             <div className="form-input-wrapper">
-              <div className="form-input-icon">
-                <i className="bi bi-person"></i>
-              </div>
               <input
                 onChange={(e) => setUsername(e.target.value)}
                 value={username}
@@ -110,9 +107,6 @@ const Register = () => {
               Email Address
             </label>
             <div className="form-input-wrapper">
-              <div className="form-input-icon">
-                <i className="bi bi-envelope"></i>
-              </div>
               <input
                 onChange={(e) => setEmail(e.target.value)}
                 value={email}
@@ -129,9 +123,6 @@ const Register = () => {
               Password
             </label>
             <div className="form-input-wrapper">
-              <div className="form-input-icon">
-                <i className="bi bi-lock"></i>
-              </div>
               <input
                 onChange={(e) => setPassword(e.target.value)}
                 value={password}
@@ -155,9 +146,6 @@ const Register = () => {
               Confirm Password
             </label>
             <div className="form-input-wrapper">
-              <div className="form-input-icon">
-                <i className="bi bi-lock"></i>
-              </div>
               <input
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 value={confirmPassword}
@@ -171,7 +159,7 @@ const Register = () => {
 
           <div className="form-group">
             <div
-              className="remember-me"
+              className="inline-flex cursor-pointer items-center gap-[9px] text-[14px] text-body"
               onClick={() => setTermsAccepted(!termsAccepted)}
             >
               <div
@@ -194,7 +182,7 @@ const Register = () => {
             <span>Or sign up with</span>
           </div>
 
-          {/* <div className="social-login">
+          {/* <div className="mt-4">
             <button type="button" className="social-btn google">
               <i className="bi bi-google"></i> Google
             </button>
@@ -203,7 +191,7 @@ const Register = () => {
             </button>
           </div> */}
         </form>
-        <div className="social-login">
+        <div className="mt-4">
           {isGoogleSDKLoaded ? (
             <GoogleLoginButton
               mode="signup"
@@ -211,7 +199,7 @@ const Register = () => {
               onError={handleGoogleError}
             />
           ) : (
-            <div className="google-loading-placeholder">
+            <div className="flex h-11 items-center justify-center gap-2 rounded-pill border border-dashed border-solid border-line text-[13.5px] text-muted">
               <i className="bi bi-arrow-repeat"></i>
               Loading Google authentication...
             </div>
@@ -223,8 +211,8 @@ const Register = () => {
           your profile or on your posts.
         </p>
 
-        <div className="form-footer">
-          Already have an account? <Link to="/login">Sign in</Link>
+        <div className="mt-5 text-center text-[14px] text-muted">
+          Already have an account? <Link to="/login" className="font-semibold text-accent hover:underline">Sign in</Link>
         </div>
       </div>
     </div>

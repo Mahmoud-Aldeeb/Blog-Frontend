@@ -35,23 +35,23 @@ const ResetPassword = () => {
   };
 
   return (
-    <section className="form-wrapper main-content">
+    <section className="flex min-h-[calc(100vh_-_68px)] items-center justify-center px-6 pt-12 pb-[72px] max-[820px]:min-h-[auto] max-[820px]:px-4 max-[820px]:pt-5 max-[820px]:pb-10">
       {isError ? (
         <h1>Not Found</h1>
       ) : (
-        <div className="form-container">
-          <div className="form-header">
-            <div className="form-brand">
-              <div className="brand-icon">
+        <div className="w-full max-w-[430px] rounded-lg border border-solid border-line bg-surface p-8 shadow-sm max-[820px]:p-[22px]">
+          <div className="mb-[22px]">
+            <div className="mb-5 flex items-center gap-[10px]">
+              <div className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[10px] bg-accent text-[15px] text-white">
                 <i className="bi bi-lock"></i>
               </div>
-              <div className="brand-text">
-                <h1>SecureAuth</h1>
-                <p>Enterprise Security Platform</p>
+              <div>
+                <h1 className="text-[17px] font-bold tracking-[-0.02em]">SecureAuth</h1>
+                <p className="text-[12.5px] text-muted">Enterprise Security Platform</p>
               </div>
             </div>
-            <h2 className="form-title">New Password</h2>
-            <p className="form-subtitle">
+            <h2 className="mb-[6px] text-[28px] font-bold tracking-[-0.03em] max-[820px]:text-[24px]">New Password</h2>
+            <p className="text-[15px] text-muted">
               Create a strong new password for your account
             </p>
           </div>
@@ -62,9 +62,6 @@ const ResetPassword = () => {
                 New Password
               </label>
               <div className="form-input-wrapper">
-                <div className="form-input-icon">
-                  <i className="bi bi-lock"></i>
-                </div>
                 <input
                   onChange={(e) => setPassword(e.target.value)}
                   value={password}
@@ -90,9 +87,6 @@ const ResetPassword = () => {
                 Confirm New Password
               </label>
               <div className="form-input-wrapper">
-                <div className="form-input-icon">
-                  <i className="bi bi-lock"></i>
-                </div>
                 <input
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   value={confirmPassword}
@@ -109,8 +103,8 @@ const ResetPassword = () => {
             </button>
           </form>
 
-          <div className="form-footer">
-            Back to login? <Link to="/login">Sign In</Link>
+          <div className="mt-5 text-center text-[14px] text-muted">
+            Back to login? <Link to="/login" className="font-semibold text-accent hover:underline">Sign In</Link>
           </div>
         </div>
       )}

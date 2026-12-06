@@ -458,47 +458,6 @@ html::-webkit-scrollbar-thumb {
 
 /* ---------- forms ---------- */
 
-.form-wrapper {
-  min-height: calc(100vh - 68px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 24px 72px;
-}
-
-.form-container {
-  width: 100%;
-  max-width: 430px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  box-shadow: var(--shadow-sm);
-}
-
-.form-header {
-  margin-bottom: 22px;
-}
-
-.form-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.brand-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 15px;
-}
-
 .brand-text h1 {
   font-size: 17px;
   font-weight: 700;
@@ -507,18 +466,6 @@ html::-webkit-scrollbar-thumb {
 
 .brand-text p {
   font-size: 12.5px;
-  color: var(--muted);
-}
-
-.form-title {
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  margin-bottom: 6px;
-}
-
-.form-subtitle {
-  font-size: 15px;
   color: var(--muted);
 }
 
@@ -543,10 +490,6 @@ html::-webkit-scrollbar-thumb {
   position: relative;
   display: flex;
   align-items: center;
-}
-
-.form-input-icon {
-  display: none;
 }
 
 .form-input,
@@ -618,24 +561,6 @@ html::-webkit-scrollbar-thumb {
   padding-right: 46px;
 }
 
-.form-additional-links {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 4px 0 20px;
-  font-size: 14px;
-}
-
-.remember-me {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  cursor: pointer;
-  color: var(--body-text);
-  font-size: 14px;
-}
-
 .remember-checkbox {
   width: 18px;
   height: 18px;
@@ -663,15 +588,6 @@ html::-webkit-scrollbar-thumb {
   transform: rotate(42deg);
 }
 
-.forgot-link {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.forgot-link:hover {
-  text-decoration: underline;
-}
-
 .form .form-btn {
   width: 100%;
   margin-top: 4px;
@@ -692,10 +608,6 @@ html::-webkit-scrollbar-thumb {
   flex: 1;
   height: 1px;
   background: var(--line);
-}
-
-.social-login {
-  margin-top: 16px;
 }
 
 .google-custom-btn,
@@ -728,34 +640,6 @@ html::-webkit-scrollbar-thumb {
   margin-top: 10px;
   font-size: 13px;
   color: var(--danger);
-}
-
-.google-loading-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 44px;
-  border-radius: var(--radius-pill);
-  border: 1px dashed var(--line);
-  color: var(--muted);
-  font-size: 13.5px;
-}
-
-.form-footer {
-  margin-top: 20px;
-  text-align: center;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.form-footer a {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.form-footer a:hover {
-  text-decoration: underline;
 }
 
 /* ---------- states: loading, empty, error, no results ---------- */
@@ -3222,19 +3106,6 @@ html::-webkit-scrollbar-thumb {
   .profile-stats {
     gap: 22px;
     flex-wrap: wrap;
-  }
-
-  .form-wrapper {
-    padding: 20px 16px 40px;
-    min-height: auto;
-  }
-
-  .form-container {
-    padding: 22px;
-  }
-
-  .form-title {
-    font-size: 24px;
   }
 
   .posts-page-wrapper {
