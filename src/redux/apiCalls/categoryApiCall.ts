@@ -1,8 +1,13 @@
 import { categoryActions } from "../slices/categorySlice";
-import request from "../../utils/request";
 import { toast } from "react-toastify";
 import { apiErrorMessage } from "../../lib/apiError";
-import type { AppThunk, Category } from "../../types";
+import {
+  createCategory as createCategoryRequest,
+  deleteCategory as deleteCategoryRequest,
+  fetchCategories,
+  fetchCategoriesCount,
+} from "../../services/categories";
+import type { AppThunk } from "../../types";
 
 export interface NewCategory {
   title: string;
@@ -12,7 +17,7 @@ export interface NewCategory {
 export function fetchCategory(): AppThunk {
   return async (dispatch) => {
     try {
-      const { data } = await request.get<Category[]>("/api/categories");
+      const data = await fetchCategories();
 
       dispatch(categoryActions.setCategories(data));
     } catch (error) {
@@ -24,7 +29,7 @@ export function fetchCategory(): AppThunk {
 export function getCategoriesCount(): AppThunk<Promise<void>> {
   return async (dispatch) => {
     try {
-      const { data } = await request.get<number>(`/api/categories/count`);
+      const data = await fetchCategoriesCount();
 
       dispatch(categoryActions.setCategoriesCount(data));
     } catch (error) {
@@ -37,15 +42,7 @@ export function getCategoriesCount(): AppThunk<Promise<void>> {
 export function createCategory(newCategory: NewCategory): AppThunk {
   return async (dispatch, getState) => {
     try {
-      const { data } = await request.post<Category>(
-        "/api/categories",
-        newCategory,
-        {
-          headers: {
-            Authorization: "Bearer " + getState().auth.user!.token,
-          },
-        }
-      );
+      const data = await createCategoryRequest(newCategory, getState().auth.user!.token);
 
       dispatch(categoryActions.addCategory(data));
       toast.success("Category created successfully");
@@ -59,14 +56,7 @@ export function createCategory(newCategory: NewCategory): AppThunk {
 export function deleteCategory(categoryId: string): AppThunk {
   return async (dispatch, getState) => {
     try {
-      const { data } = await request.delete<{
-        categoryId: string;
-        message: string;
-      }>(`/api/categories/${categoryId}`, {
-        headers: {
-          Authorization: "Bearer " + getState().auth.user!.token,
-        },
-      });
+      const data = await deleteCategoryRequest(categoryId, getState().auth.user!.token);
 
       dispatch(categoryActions.deleteCategory(data.categoryId));
       toast.success(data.message);

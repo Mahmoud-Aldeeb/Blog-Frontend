@@ -1,9 +1,15 @@
 import { postActions } from "../slices/postSlice";
 import { commentActions } from "../slices/commentSlice";
-import request from "../../utils/request";
 import { toast } from "react-toastify";
 import { apiErrorMessage } from "../../lib/apiError";
-import type { AppThunk, Comment } from "../../types";
+import {
+  createComment as createCommentRequest,
+  deleteComment as deleteCommentRequest,
+  fetchAllComments as fetchAllCommentsRequest,
+  toggleLikeComment as toggleLikeCommentRequest,
+  updateComment as updateCommentRequest,
+} from "../../services/comments";
+import type { AppThunk } from "../../types";
 
 export interface NewComment {
   text: string;
@@ -16,15 +22,7 @@ export interface NewComment {
 export function createComment(newComment: NewComment): AppThunk {
   return async (dispatch, getState) => {
     try {
-      const { data } = await request.post<Comment>(
-        "/api/comments",
-        newComment,
-        {
-          headers: {
-            Authorization: `Bearer ${getState().auth.user!.token}`,
-          },
-        }
-      );
+      const data = await createCommentRequest(newComment, getState().auth.user!.token);
 
       dispatch(postActions.addCommentToPost(data));
     } catch (error) {
@@ -40,15 +38,7 @@ export function updateComment(
 ): AppThunk {
   return async (dispatch, getState) => {
     try {
-      const { data } = await request.put<Comment>(
-        `/api/comments/${commentId}`,
-        comment,
-        {
-          headers: {
-            Authorization: `Bearer ${getState().auth.user!.token}`,
-          },
-        }
-      );
+      const data = await updateCommentRequest(commentId, comment, getState().auth.user!.token);
 
       dispatch(postActions.updateCommentPost(data));
     } catch (error) {
@@ -61,11 +51,7 @@ export function updateComment(
 export function deleteComment(commentId: string): AppThunk {
   return async (dispatch, getState) => {
     try {
-      await request.delete(`/api/comments/${commentId}`, {
-        headers: {
-          Authorization: `Bearer ${getState().auth.user!.token}`,
-        },
-      });
+      await deleteCommentRequest(commentId, getState().auth.user!.token);
 
       dispatch(commentActions.deleteComment(commentId));
       dispatch(postActions.deleteCommentFromPost(commentId));
@@ -79,11 +65,7 @@ export function deleteComment(commentId: string): AppThunk {
 export function fetchAllComments(): AppThunk {
   return async (dispatch, getState) => {
     try {
-      const { data } = await request.get<Comment[]>(`/api/comments`, {
-        headers: {
-          Authorization: `Bearer ${getState().auth.user!.token}`,
-        },
-      });
+      const data = await fetchAllCommentsRequest(getState().auth.user!.token);
 
       dispatch(commentActions.setComments(data));
     } catch (error) {
@@ -96,15 +78,7 @@ export function fetchAllComments(): AppThunk {
 export function toggleLikeComment(commentId: string): AppThunk {
   return async (dispatch, getState) => {
     try {
-      const { data } = await request.put<{ likes: string[] }>(
-        `/api/comments/like/${commentId}`,
-        {},
-        {
-          headers: {
-            Authorization: "Bearer " + getState().auth.user!.token,
-          },
-        }
-      );
+      const data = await toggleLikeCommentRequest(commentId, getState().auth.user!.token);
 
       dispatch(commentActions.setLike(data));
     } catch (error) {

@@ -1,16 +1,18 @@
 import { profileActions } from "../slices/profileSlice";
-import request from "../../utils/request";
 import { toast } from "react-toastify";
 import { authActions } from "../slices/authSlice";
 import { getErrorMessage } from "../../utils/imageUpload";
 import { apiErrorMessage } from "../../lib/apiError";
-import type {
-  AppThunk,
-  AuthUser,
-  ProfilePhoto,
-  ProfileUser,
-  User,
-} from "../../types";
+import {
+  deleteProfile as deleteProfileRequest,
+  fetchAllUserProfiles,
+  fetchProfile,
+  fetchUsersCount,
+  fetchUsersCountAll,
+  updateProfile as updateProfileRequest,
+  uploadProfilePhoto as uploadProfilePhotoRequest,
+} from "../../services/users";
+import type { AppThunk, AuthUser, ProfilePhoto } from "../../types";
 
 export interface UpdateProfilePayload {
   username?: string;
@@ -29,9 +31,7 @@ export interface ProfilePhotoResult {
 export function getUserProfile(userId: string): AppThunk {
   return async (dispatch) => {
     try {
-      const { data } = await request.get<ProfileUser>(
-        `/api/users/profile/${userId}`
-      );
+      const data = await fetchProfile(userId);
 
       dispatch(profileActions.setProfile(data));
     } catch (error) {
@@ -46,14 +46,7 @@ export function uploadProfilePhoto(newPhoto: FormData): AppThunk<Promise<Profile
     try {
       // Content-Type is left to the browser so axios can set the multipart
       // boundary; setting it by hand strips the boundary and multer sees no file.
-      const { data } = await request.post<{
-        profilePhoto: ProfilePhoto;
-        message?: string;
-      }>(`/api/users/profile/profile-photo-upload`, newPhoto, {
-        headers: {
-          Authorization: "Bearer " + getState().auth.user!.token,
-        },
-      });
+      const data = await uploadProfilePhotoRequest(newPhoto, getState().auth.user!.token);
 
       dispatch(profileActions.setProfilePhoto(data.profilePhoto));
       dispatch(authActions.setUserPhoto(data.profilePhoto));
@@ -85,15 +78,7 @@ export function updateProfile(
 ): AppThunk {
   return async (dispatch, getState) => {
     try {
-      const { data } = await request.put<ProfileUser & { message?: string }>(
-        `/api/users/profile/${userId}`,
-        profile,
-        {
-          headers: {
-            Authorization: "Bearer " + getState().auth.user!.token,
-          },
-        }
-      );
+      const data = await updateProfileRequest(userId, profile, getState().auth.user!.token);
 
       dispatch(profileActions.updateProfile(data));
       dispatch(authActions.setUsername(data.username));
@@ -119,14 +104,7 @@ export function deleteProfile(userId: string): AppThunk {
   return async (dispatch, getState) => {
     try {
       dispatch(profileActions.setLoading());
-      const { data } = await request.delete<{ message?: string }>(
-        `/api/users/profile/${userId}`,
-        {
-          headers: {
-            Authorization: "Bearer " + getState().auth.user!.token,
-          },
-        }
-      );
+      const data = await deleteProfileRequest(userId, getState().auth.user!.token);
 
       dispatch(profileActions.setIsProfileDeleted());
       toast.success(data?.message);
@@ -144,11 +122,7 @@ export function deleteProfile(userId: string): AppThunk {
 export function getUsersCount(): AppThunk {
   return async (dispatch, getState) => {
     try {
-      const { data } = await request.get<number>(`/api/users/count`, {
-        headers: {
-          Authorization: "Bearer " + getState().auth.user!.token,
-        },
-      });
+      const data = await fetchUsersCount(getState().auth.user!.token);
 
       dispatch(profileActions.setUserCount(data));
     } catch (error) {
@@ -161,7 +135,7 @@ export function getUsersCount(): AppThunk {
 export function getUsersCountAll(): AppThunk<Promise<void>> {
   return async (dispatch) => {
     try {
-      const { data } = await request.get<number>(`/api/users/countAll`);
+      const data = await fetchUsersCountAll();
 
       dispatch(profileActions.setUserCountAll(data));
     } catch (error) {
@@ -174,11 +148,7 @@ export function getUsersCountAll(): AppThunk<Promise<void>> {
 export function getAllUsersProfile(): AppThunk {
   return async (dispatch, getState) => {
     try {
-      const { data } = await request.get<User[]>(`/api/users/profile`, {
-        headers: {
-          Authorization: "Bearer " + getState().auth.user!.token,
-        },
-      });
+      const data = await fetchAllUserProfiles(getState().auth.user!.token);
 
       dispatch(profileActions.setProfiles(data));
     } catch (error) {

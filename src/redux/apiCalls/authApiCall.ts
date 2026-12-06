@@ -1,8 +1,13 @@
 import { authActions } from "../slices/authSlice";
-import request from "../../utils/request";
 import { toast } from "react-toastify";
 import { apiErrorMessage } from "../../lib/apiError";
-import type { AppThunk, AuthUser, GoogleLoginResult } from "../../types";
+import {
+  googleLogin as googleLoginRequest,
+  login,
+  register,
+  verifyEmail as verifyEmailRequest,
+} from "../../services/auth";
+import type { AppThunk, GoogleLoginResult } from "../../types";
 
 export interface LoginPayload {
   email: string;
@@ -19,7 +24,7 @@ export interface RegisterPayload {
 export function loginUser(user: LoginPayload): AppThunk {
   return async (dispatch) => {
     try {
-      const { data } = await request.post<AuthUser>("/api/auth/login", user);
+      const data = await login(user);
 
       dispatch(authActions.login(data));
       localStorage.setItem("userInfo", JSON.stringify(data));
@@ -41,12 +46,9 @@ export function logoutUser(): AppThunk {
 export function registerUser(user: RegisterPayload): AppThunk {
   return async (dispatch) => {
     try {
-      const { data } = await request.post<{ message: string }>(
-        "/api/auth/register",
-        user
-      );
+      const message = await register(user);
 
-      dispatch(authActions.register(data.message));
+      dispatch(authActions.register(message));
     } catch (error) {
       toast.error(apiErrorMessage(error, "Login failed"));
     }
@@ -57,7 +59,7 @@ export function registerUser(user: RegisterPayload): AppThunk {
 export function verifyEmail(userId: string, token: string): AppThunk {
   return async (dispatch) => {
     try {
-      await request.get(`/api/auth/${userId}/verify/${token}`);
+      await verifyEmailRequest(userId, token);
       dispatch(authActions.setIsEmailVerified());
     } catch (error) {
       console.log(error);
@@ -68,10 +70,7 @@ export function verifyEmail(userId: string, token: string): AppThunk {
 export function googleLogin(googleToken: string): AppThunk<Promise<GoogleLoginResult>> {
   return async (dispatch) => {
     try {
-      const { data } = await request.post<AuthUser & { message?: string }>(
-        "/api/auth/google",
-        { googleToken }
-      );
+      const data = await googleLoginRequest(googleToken);
 
       dispatch(authActions.login(data));
       localStorage.setItem("userInfo", JSON.stringify(data));

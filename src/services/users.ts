@@ -1,5 +1,5 @@
 import { authConfig, http } from "./http";
-import type { PeoplePage } from "../types";
+import type { PeoplePage, ProfilePhoto, ProfileUser, User } from "../types";
 
 export interface FollowResult {
   isFollowing: boolean;
@@ -32,5 +32,70 @@ export const fetchFollowers = async (id: string, page: number): Promise<PeoplePa
 
 export const fetchFollowing = async (id: string, page: number): Promise<PeoplePage> => {
   const { data } = await http.get<PeoplePage>(`/api/users/profile/${id}/following?page=${page}`);
+  return data;
+};
+
+export interface UpdateProfilePayload {
+  username?: string;
+  bio?: string;
+  email?: string;
+  /** Only sent when the profile form also changes the password. */
+  password?: string;
+}
+
+export const fetchProfile = async (id: string): Promise<ProfileUser> => {
+  const { data } = await http.get<ProfileUser>(`/api/users/profile/${id}`);
+  return data;
+};
+
+/**
+ * The multipart boundary has to come from the browser, so no Content-Type is
+ * set here: setting it by hand strips the boundary and the server sees no file.
+ */
+export const uploadProfilePhoto = async (
+  form: FormData,
+  token: string
+): Promise<{ profilePhoto: ProfilePhoto; message?: string }> => {
+  const { data } = await http.post<{ profilePhoto: ProfilePhoto; message?: string }>(
+    "/api/users/profile/profile-photo-upload",
+    form,
+    authConfig(token)
+  );
+  return data;
+};
+
+export const updateProfile = async (
+  id: string,
+  profile: UpdateProfilePayload,
+  token: string
+): Promise<ProfileUser & { message?: string }> => {
+  const { data } = await http.put<ProfileUser & { message?: string }>(
+    `/api/users/profile/${id}`,
+    profile,
+    authConfig(token)
+  );
+  return data;
+};
+
+export const deleteProfile = async (id: string, token: string): Promise<{ message?: string }> => {
+  const { data } = await http.delete<{ message?: string }>(
+    `/api/users/profile/${id}`,
+    authConfig(token)
+  );
+  return data;
+};
+
+export const fetchUsersCount = async (token: string): Promise<number> => {
+  const { data } = await http.get<number>("/api/users/count", authConfig(token));
+  return data;
+};
+
+export const fetchUsersCountAll = async (): Promise<number> => {
+  const { data } = await http.get<number>("/api/users/countAll");
+  return data;
+};
+
+export const fetchAllUserProfiles = async (token: string): Promise<User[]> => {
+  const { data } = await http.get<User[]>("/api/users/profile", authConfig(token));
   return data;
 };

@@ -1,4 +1,4 @@
-import { authConfig, http } from "./http";
+import { authConfig, http, uploadConfig } from "./http";
 import type { PeoplePage, Post, PostQuery } from "../types";
 
 /** How many posts a feed request returns. */
@@ -29,5 +29,77 @@ export const fetchLikers = async (
   page: number
 ): Promise<PeoplePage> => {
   const { data } = await http.get<PeoplePage>(`/api/${kind}/${id}/likes?page=${page}`);
+  return data;
+};
+
+export const fetchPostsCount = async (): Promise<number> => {
+  const { data } = await http.get<number>("/api/posts/count");
+  return data;
+};
+
+export const fetchAllPosts = async (): Promise<Post[]> => {
+  const { data } = await http.get<Post[]>("/api/posts");
+  return data;
+};
+
+export const fetchPost = async (postId: string): Promise<Post> => {
+  const { data } = await http.get<Post>(`/api/posts/${postId}`);
+  return data;
+};
+
+export const createPost = async (
+  form: FormData,
+  token: string,
+  onProgress?: (percent: number) => void
+): Promise<void> => {
+  await http.post("/api/posts", form, {
+    ...uploadConfig(token),
+    onUploadProgress: onProgress
+      ? (event) => {
+          const total = event.total || 0;
+          if (!total) return;
+          onProgress(Math.min(100, Math.round((event.loaded * 100) / total)));
+        }
+      : undefined,
+  });
+};
+
+export const updatePostImage = async (
+  form: FormData,
+  postId: string,
+  token: string
+): Promise<void> => {
+  await http.put(`/api/posts/upload-image/${postId}`, form, uploadConfig(token));
+};
+
+export const updatePost = async (
+  post: { title: string; description: string; excerpt?: string; category: string },
+  postId: string,
+  token: string
+): Promise<Post> => {
+  const { data } = await http.put<Post>(`/api/posts/${postId}`, post, authConfig(token));
+  return data;
+};
+
+export const deletePost = async (
+  postId: string,
+  token: string
+): Promise<{ postId: string; message: string }> => {
+  const { data } = await http.delete<{ postId: string; message: string }>(
+    `/api/posts/${postId}`,
+    authConfig(token)
+  );
+  return data;
+};
+
+export const togglePostLike = async (
+  postId: string,
+  token: string
+): Promise<{ likes: string[] }> => {
+  const { data } = await http.put<{ likes: string[] }>(
+    `/api/posts/like/${postId}`,
+    {},
+    authConfig(token)
+  );
   return data;
 };
