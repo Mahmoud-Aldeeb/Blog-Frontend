@@ -6,7 +6,6 @@ import {
 } from "react-router-dom";
 
 import Header from "./components/layout/Header";
-import Home from "./pages/home/Home";
 import Login from "./pages/forms/Login";
 import Register from "./pages/forms/Register";
 import PostsPage from "./pages/posts/PostsPage";
@@ -44,7 +43,8 @@ function App() {
       <ComposerProvider>
       <Header />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<PostsPage />} />
+        <Route path="/home" element={<Navigate to="/" replace />} />
         <Route
           path="/login"
           element={!user ? <Login /> : <Navigate to="/" />}

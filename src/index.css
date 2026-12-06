@@ -3001,3 +3001,33 @@ a.activity-item:hover .activity-content p {
     padding: 12px 16px;
   }
 }
+
+/* ---------- feed top: quiet stats line and composer ---------- */
+
+.feed-top {
+  padding-top: 20px;
+}
+
+.stats-line {
+  margin: 0 0 12px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+@media (min-width: 1081px) {
+  .feed-top {
+    max-width: 720px;
+  }
+}
+
+@media (max-width: 820px) {
+  .feed-top {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+}
+
+.stats-line span {
+  margin: 0 6px;
+}

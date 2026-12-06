@@ -4,8 +4,9 @@ import "./posts-page.css";
 import PostList from "../../components/posts/PostList";
 import CategoryFilter from "../../components/posts/CategoryFilter";
 import PeopleToFollow from "../../components/people/PeopleToFollow";
+import ComposerBox from "../../components/composer/ComposerBox";
+import StatsLine from "../../components/ui/StatsLine";
 import { useDispatch, useSelector } from "react-redux";
-import { getPostsCount } from "../../redux/apiCalls/postApiCall";
 import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
 import { SkeletonFeed, ErrorState } from "../../components/ui/States";
 import { POST_PER_PAGE, fetchPostsPage } from "../../services/posts";
@@ -28,7 +29,6 @@ const PostsPage = () => {
   const category = params.get("category");
   const key = category ?? "";
 
-  const { postsCount } = useSelector((state: RootState) => state.post);
   const { categories } = useSelector((state: RootState) => state.category);
   const { user } = useSelector((state: RootState) => state.auth);
 
@@ -92,7 +92,6 @@ const PostsPage = () => {
   }, [key]);
 
   useEffect(() => {
-    dispatch(getPostsCount());
     dispatch(fetchCategory());
   }, [dispatch]);
 
@@ -166,12 +165,6 @@ const PostsPage = () => {
             ? `Posts filed under ${category}`
             : "Discover amazing content from our community of writers"}
         </p>
-        {!category && postsCount !== null && (
-          <div className="inline-flex h-[30px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid border-transparent bg-chip px-[14px] text-[13px] font-medium text-body self-start mt-1">
-            <i className="bi bi-journal-text"></i>
-            <span>{postsCount} posts</span>
-          </div>
-        )}
       </div>
 
       <div className="header-decoration">
@@ -190,6 +183,11 @@ const PostsPage = () => {
 
       <section className="posts-page-container">
         <div className="main-content">
+          <div className="feed-top">
+            <StatsLine />
+            <ComposerBox />
+          </div>
+
           {/* Phones and tablets keep the sideways chip row; desktop uses the side column. */}
           <div className="feed-chips">
             <CategoryFilter categories={categories} active={category} onChange={choose} />

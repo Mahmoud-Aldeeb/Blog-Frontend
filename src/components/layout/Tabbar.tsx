@@ -13,9 +13,11 @@ const Tabbar = () => {
   const { pathname } = useLocation();
 
   const onPosts =
-    pathname.startsWith("/posts") &&
-    !pathname.includes("/create-post") &&
-    !pathname.includes("/details");
+    pathname === "/" ||
+    (pathname.startsWith("/posts") &&
+      !pathname.includes("/create-post") &&
+      !pathname.includes("/details"));
+  const onFollowing = pathname.startsWith("/following");
   const onWrite = pathname.includes("/create-post");
   const onProfile = pathname.startsWith("/profile");
 
@@ -24,13 +26,13 @@ const Tabbar = () => {
       className="fixed inset-x-0 bottom-0 z-[70] hidden border-t border-line bg-[rgba(255,255,255,0.97)] px-[6px] pt-2 pb-[calc(8px+env(safe-area-inset-bottom))] backdrop-blur-[8px] max-[820px]:flex"
       aria-label="Main"
     >
-      <Link to="/" className={tabClass(pathname === "/")}>
-        <i className="bi bi-house-door text-[19px] leading-none"></i>
-        <span>Home</span>
-      </Link>
-      <Link to="/posts" className={tabClass(onPosts)}>
+      <Link to="/" className={tabClass(onPosts)}>
         <i className="bi bi-hash text-[19px] leading-none"></i>
         <span>Posts</span>
+      </Link>
+      <Link to="/following" className={tabClass(onFollowing)}>
+        <i className="bi bi-people text-[19px] leading-none"></i>
+        <span>Following</span>
       </Link>
       <Link
         to={user ? "/posts/create-post" : "/login"}

@@ -49,7 +49,7 @@ vercel --prod
 
 | Path | Page |
 | --- | --- |
-| `/` | Home: hero, latest posts, stats, call to action |
+| `/` and `/posts` | The post feed (there is no separate Home page; `/home` redirects to `/`) |
 | `/posts` | All posts |
 | `/posts/details/:id` | A single post with its comments |
 | `/posts/categories/:category` | Posts in one category |
@@ -71,8 +71,7 @@ src/
   index.css                  the whole stylesheet: fonts, tokens, layout, pages
   images/                    images bundled by the build
   pages/                     one folder per screen
-    home/                    Home plus its sections: Hero, Stats, Cta
-    posts/                   the all-posts feed
+    posts/                   the feed, served at / and /posts
     following/               the feed of writers you follow
     post-details/            a post, its comments and the edit modal
     create-post/             the compose page

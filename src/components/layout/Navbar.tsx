@@ -34,19 +34,6 @@ const Navbar = ({ toggle, setToggle }: NavbarProps) => {
         >
           <div className="inline-flex items-center gap-2">
             <span className={navIcon}>
-              <i className="bi bi-house-door-fill"></i>
-            </span>
-            <span className="inline">Home</span>
-          </div>
-        </Link>
-
-        <Link
-          to="/posts"
-          className={navLink}
-          onClick={() => setToggle(false)}
-        >
-          <div className="inline-flex items-center gap-2">
-            <span className={navIcon}>
               <i className="bi bi-stickies-fill"></i>
             </span>
             <span className="inline">Posts</span>

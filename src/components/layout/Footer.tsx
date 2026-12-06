@@ -14,9 +14,6 @@ const Footer = () => {
         <span>Blog &copy; 2026</span>
         <div className={`flex gap-[18px] ${isAuthScreen ? "" : "max-[820px]:hidden"}`}>
           <Link to="/" className="hover:text-ink">
-            Home
-          </Link>
-          <Link to="/posts" className="hover:text-ink">
             Posts
           </Link>
           <Link to="/posts/create-post" className="hover:text-ink">
