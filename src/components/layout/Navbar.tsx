@@ -1,9 +1,18 @@
 import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logoutUser } from "../../redux/apiCalls/authApiCall";
-const Navbar = ({ toggle, setToggle, setIsLoggedIn, isLoggedIn }) => {
-  const { user } = useSelector((state) => state.auth);
-  const dispatch = useDispatch();
+import type { AppDispatch, RootState } from "../../types";
+
+interface NavbarProps {
+  toggle: boolean;
+  setToggle: (value: boolean) => void;
+  isLoggedIn: boolean;
+  setIsLoggedIn: (value: boolean) => void;
+}
+
+const Navbar = ({ toggle, setToggle }: NavbarProps) => {
+  const { user } = useSelector((state: RootState) => state.auth);
+  const dispatch = useDispatch<AppDispatch>();
 
   return (
     <nav className={`navbar ${toggle ? "active" : ""}`}>

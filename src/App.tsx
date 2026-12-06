@@ -5,7 +5,7 @@ import {
   Navigate,
 } from "react-router-dom";
 
-import Header from "./components/header/Header";
+import Header from "./components/layout/Header";
 import Home from "./pages/home/Home";
 import Login from "./pages/forms/Login";
 import Register from "./pages/forms/Register";
@@ -26,7 +26,7 @@ import NotFound from "./pages/not-found/NotFound";
 import { useSelector } from "react-redux";
 import type { AuthUser } from "./types";
 import VerifyEmail from "./pages/verify-email/VerifyEmail";
-import Footer from "./components/footer/Footer";
+import Footer from "./components/layout/Footer";
 import { PostOverlayProvider } from "./components/posts/PostOverlay";
 
 interface AuthState {

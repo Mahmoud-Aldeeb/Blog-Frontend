@@ -1,9 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
+import type { RootState } from "../../types";
 
 // Phone-width navigation: everything reachable with a thumb.
 const Tabbar = () => {
-  const { user } = useSelector((state) => state.auth);
+  const { user } = useSelector((state: RootState) => state.auth);
   const { pathname } = useLocation();
 
   const onPosts =

@@ -10,7 +10,7 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const location = useLocation();
-  const path = location.pathname;
+  const path: string = location.pathname;
 
   // Sign-in screens are a single focused task: no nav, no tab bar.
   const isAuthScreen =

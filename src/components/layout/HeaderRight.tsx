@@ -1,18 +1,12 @@
 import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logoutUser } from "../../redux/apiCalls/authApiCall";
-
-const initialsOf = (name) =>
-  (name || "?")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("");
+import { initialsOf } from "../../lib/formatDate";
+import type { AppDispatch, RootState } from "../../types";
 
 const HeaderRight = () => {
-  const { user } = useSelector((state) => state.auth);
-  const dispatch = useDispatch();
+  const { user } = useSelector((state: RootState) => state.auth);
+  const dispatch = useDispatch<AppDispatch>();
 
   return (
     <div className="header-right">
