@@ -55,17 +55,17 @@ const CategoriesTable = () => {
   };
 
   return (
-    <div className="admin-table-wrapper main-content">
+    <div className="mx-auto grid max-w-[1320px] grid-cols-[248px_minmax(0,1fr)] items-start gap-7 p-6 max-[980px]:grid-cols-1 max-[980px]:p-4">
       <AdminSidebar />
-      <div className="admin-table-container">
+      <div className="min-w-0">
         {/* Header */}
-        <div className="table-header">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-4 max-[820px]:flex-col max-[820px]:items-start">
           <div className="header-content">
-            <h1 className="table-title">
+            <h1 className="text-[24px] tracking-[-0.03em]">
               <i className="bi bi-tags"></i>
               Categories Management
             </h1>
-            <p className="table-subtitle">
+            <p className="mt-[3px] text-[14px] text-muted">
               Manage and organize post categories
             </p>
           </div>
@@ -85,9 +85,9 @@ const CategoriesTable = () => {
         )}
 
         {/* Search and Stats */}
-        <div className="table-controls">
-          <div className="search-container">
-            <i className="bi bi-search"></i>
+        <div className="mb-[14px] flex flex-wrap items-center gap-[10px]">
+          <div className="relative flex items-center max-[820px]:w-full">
+            <i className="bi bi-search pointer-events-none absolute left-[13px] text-[13px] text-muted"></i>
             <input
               type="text"
               placeholder="Search categories..."
@@ -96,12 +96,12 @@ const CategoriesTable = () => {
               className="search-input"
             />
           </div>
-          <div className="stats-container">
-            <div className="stat-item">
+          <div className="mb-4 flex flex-wrap gap-[10px]">
+            <div className="inline-flex h-8 items-center gap-[7px] rounded-pill border border-solid border-line bg-surface px-[13px] text-[13px] text-body">
               <i className="bi bi-tags"></i>
               <span>Total: {categories.length}</span>
             </div>
-            <div className="stat-item">
+            <div className="inline-flex h-8 items-center gap-[7px] rounded-pill border border-solid border-line bg-surface px-[13px] text-[13px] text-body">
               <i className="bi bi-filter-circle"></i>
               <span>Showing: {filteredCategories.length} categories</span>
             </div>
@@ -109,7 +109,7 @@ const CategoriesTable = () => {
         </div>
 
         {/* Table */}
-        <div className="table-responsive">
+        <div className="overflow-x-auto rounded-lg border border-solid border-line bg-surface">
           {loading ? (
             <div className="loading-container">
               <div className="loading-spinner"></div>
