@@ -1,7 +1,17 @@
+import type {
+  GoogleButtonOptions,
+  GoogleCredentialResponse,
+  GoogleIdConfiguration,
+} from "../types/google";
+
 let googleSDKLoaded = false;
 let googleSDKLoading = false;
 
-const googleConfig = {
+interface EnvironmentConfig {
+  clientId: string | undefined;
+}
+
+const googleConfig: Record<"development" | "production", EnvironmentConfig> = {
   development: {
     clientId: process.env.REACT_APP_GOOGLE_CLIENT_ID,
   },
@@ -10,14 +20,14 @@ const googleConfig = {
   },
 };
 
-const getConfig = () => {
+const getConfig = (): EnvironmentConfig => {
   const env =
     process.env.NODE_ENV === "production" ? "production" : "development";
   return googleConfig[env] || googleConfig.development;
 };
 
-export const loadGoogleSDK = () => {
-  return new Promise((resolve, reject) => {
+export const loadGoogleSDK = (): Promise<void> => {
+  return new Promise<void>((resolve, reject) => {
     if (googleSDKLoaded) {
       resolve();
       return;
@@ -41,7 +51,7 @@ export const loadGoogleSDK = () => {
       resolve();
     };
 
-    script.onerror = (error) => {
+    script.onerror = (error: Event | string) => {
       googleSDKLoading = false;
       reject(error);
     };
@@ -50,7 +60,9 @@ export const loadGoogleSDK = () => {
   });
 };
 
-export const initializeGoogleSignIn = (callback) => {
+export const initializeGoogleSignIn = (
+  callback: (response: GoogleCredentialResponse) => void
+): boolean => {
   if (!window.google?.accounts?.id) {
     console.error("Google SDK not loaded");
     return false;
@@ -64,15 +76,16 @@ export const initializeGoogleSignIn = (callback) => {
   }
 
   try {
-    window.google.accounts.id.initialize({
+    const configuration: GoogleIdConfiguration = {
       client_id: config.clientId,
-      callback: callback,
+      callback,
       auto_select: false,
       cancel_on_tap_outside: true,
       context: "signin",
       ux_mode: "popup",
       locale: "en",
-    });
+    };
+    window.google.accounts.id.initialize(configuration);
 
     return true;
   } catch (error) {
@@ -81,7 +94,10 @@ export const initializeGoogleSignIn = (callback) => {
   }
 };
 
-export const renderGoogleButton = (elementId, options = {}) => {
+export const renderGoogleButton = (
+  elementId: string,
+  options: GoogleButtonOptions = {}
+): boolean => {
   if (!window.google?.accounts?.id) {
     console.error("Google SDK not loaded");
     return false;
@@ -96,7 +112,7 @@ export const renderGoogleButton = (elementId, options = {}) => {
   element.innerHTML = "";
 
   try {
-    const defaultOptions = {
+    const defaultOptions: GoogleButtonOptions = {
       type: "standard",
       theme: "outline",
       size: "large",
@@ -127,6 +143,7 @@ export const renderGoogleButton = (elementId, options = {}) => {
   }
 };
 
-export const getGoogleClientId = () => getConfig().clientId;
+export const getGoogleClientId = (): string | undefined =>
+  getConfig().clientId;
 
 export default getConfig;

@@ -1,10 +1,12 @@
 import "./create-post.css";
 import { useState, useEffect, useRef } from "react";
+import type { ChangeEvent, DragEvent, FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { createPost } from "../../redux/apiCalls/postApiCall";
 import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
 import { formatDate } from "../../lib/formatDate";
+import type { AppDispatch, RootState } from "../../types";
 
 const DRAFT_KEY = "blog-draft-v1";
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -12,8 +14,34 @@ const MAX_STORED_IMAGE = 1.4 * 1024 * 1024;
 
 // A textarea that grows with what is written in it, so the page reads
 // like a finished post instead of a box with a scrollbar.
-const WritingLine = ({ value, onChange, className, placeholder, autoFocus }) => {
-  const ref = useRef(null);
+interface WritingLineProps {
+  value: string;
+  onChange: (event: ChangeEvent<HTMLTextAreaElement>) => void;
+  className?: string;
+  placeholder?: string;
+  autoFocus?: boolean;
+}
+
+interface Draft {
+  title: string;
+  excerpt: string;
+  description: string;
+  category: string;
+  savedAt: number;
+  image?: string;
+}
+
+type SaveState = "idle" | "saving" | "saved";
+type FieldErrors = Record<string, string>;
+
+const WritingLine = ({
+  value,
+  onChange,
+  className,
+  placeholder,
+  autoFocus,
+}: WritingLineProps) => {
+  const ref = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -37,28 +65,30 @@ const WritingLine = ({ value, onChange, className, placeholder, autoFocus }) => 
 };
 
 const CreatePost = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
-  const { loading, isPostCreated } = useSelector((state) => state.post);
-  const { categories } = useSelector((state) => state.category);
-  const { user } = useSelector((state) => state.auth);
+  const { loading, isPostCreated } = useSelector(
+    (state: RootState) => state.post
+  );
+  const { categories } = useSelector((state: RootState) => state.category);
+  const { user } = useSelector((state: RootState) => state.auth);
 
   const [title, setTitle] = useState("");
   const [excerpt, setExcerpt] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
-  const [file, setFile] = useState(null);
-  const [previewImage, setPreviewImage] = useState(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
 
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [coverError, setCoverError] = useState("");
-  const [uploadProgress, setUploadProgress] = useState(null);
-  const [errors, setErrors] = useState({});
-  const [saveState, setSaveState] = useState("idle");
+  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [saveState, setSaveState] = useState<SaveState>("idle");
   const [restored, setRestored] = useState(false);
 
-  const fileInput = useRef(null);
+  const fileInput = useRef<HTMLInputElement>(null);
   const hydrated = useRef(false);
 
   const wordCount = description.trim()
@@ -109,7 +139,13 @@ const CreatePost = () => {
     setSaveState("saving");
     const timer = setTimeout(() => {
       try {
-        const draft = { title, excerpt, description, category, savedAt: Date.now() };
+        const draft: Draft = {
+          title,
+          excerpt,
+          description,
+          category,
+          savedAt: Date.now(),
+        };
         if (previewImage && previewImage.length < MAX_STORED_IMAGE) {
           draft.image = previewImage;
         }
@@ -123,7 +159,7 @@ const CreatePost = () => {
   }, [title, excerpt, description, category, previewImage]);
 
   // ---------- cover image ----------
-  const acceptFile = (selectedFile) => {
+  const acceptFile = (selectedFile: File | null | undefined) => {
     setCoverError("");
     if (!selectedFile) return;
     if (!selectedFile.type.startsWith("image/")) {
@@ -136,14 +172,16 @@ const CreatePost = () => {
     }
     setFile(selectedFile);
     const reader = new FileReader();
-    reader.onloadend = () => setPreviewImage(reader.result);
+    reader.onloadend = () =>
+      setPreviewImage(typeof reader.result === "string" ? reader.result : null);
     reader.onerror = () => setCoverError("That image could not be read. Try another file.");
     reader.readAsDataURL(selectedFile);
   };
 
-  const handleFileChange = (e) => acceptFile(e.target.files[0]);
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) =>
+    acceptFile(e.target.files?.[0]);
 
-  const handleDrop = (e) => {
+  const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setDragging(false);
     acceptFile(e.dataTransfer.files[0]);
@@ -157,15 +195,16 @@ const CreatePost = () => {
   };
 
   // ---------- publish ----------
-  const publish = async (e) => {
+  const publish = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const nextErrors = {};
+    const nextErrors: FieldErrors = {};
     if (!title.trim()) nextErrors.title = "Give the post a title.";
     if (!bodyReady) nextErrors.body = "The body needs at least 10 characters.";
     if (!category) nextErrors.category = "Pick a category for the post.";
     if (!file) nextErrors.cover = "Add a cover image before publishing.";
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
+    if (!file) return;
 
     const formData = new FormData();
     formData.append("image", file);
@@ -204,7 +243,7 @@ const CreatePost = () => {
     dispatch(fetchCategory());
   }, [dispatch]);
 
-  const clearError = (field) =>
+  const clearError = (field: string) =>
     setErrors((current) => {
       if (!current[field]) return current;
       const next = { ...current };

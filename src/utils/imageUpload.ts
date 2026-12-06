@@ -15,8 +15,8 @@ const ACCEPTED_TYPES = [
   "image/bmp",
 ];
 
-function loadImage(file) {
-  return new Promise((resolve, reject) => {
+function loadImage(file: File): Promise<HTMLImageElement> {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
@@ -35,7 +35,7 @@ function loadImage(file) {
  * Turn whatever the user picked into a small JPEG that the API can accept.
  * Throws an Error with a message that is safe to show to the user.
  */
-export async function prepareProfilePhoto(file) {
+export async function prepareProfilePhoto(file: File): Promise<File> {
   if (!file) throw new Error("Please choose a photo first.");
 
   if (file.type && !ACCEPTED_TYPES.includes(file.type.toLowerCase())) {
@@ -44,10 +44,10 @@ export async function prepareProfilePhoto(file) {
     );
   }
 
-  let img;
+  let img: HTMLImageElement;
   try {
     img = await loadImage(file);
-  } catch (error) {
+  } catch {
     throw new Error(
       "That photo could not be read. If it came from an iPhone, choose the JPEG version or a screenshot."
     );
@@ -62,12 +62,13 @@ export async function prepareProfilePhoto(file) {
   canvas.height = height;
 
   const context = canvas.getContext("2d");
+  if (!context) throw new Error("This browser cannot process images.");
   // JPEG has no transparency, so flatten onto white instead of black.
   context.fillStyle = "#ffffff";
   context.fillRect(0, 0, width, height);
   context.drawImage(img, 0, 0, width, height);
 
-  const blob = await new Promise((resolve) =>
+  const blob = await new Promise<Blob | null>((resolve) =>
     canvas.toBlob(resolve, "image/jpeg", JPEG_QUALITY)
   );
 
@@ -84,12 +85,33 @@ export async function prepareProfilePhoto(file) {
  * Vercel answers oversized uploads with plain text, and a blocked request has
  * no response at all, so `error.response.data.message` alone shows nothing.
  */
-export function getErrorMessage(error, fallback = "Something went wrong. Please try again.") {
-  if (error && error.response) {
-    const { status, data } = error.response;
+interface UploadErrorResponse {
+  status: number;
+  data?: unknown;
+}
 
-    if (data && typeof data === "object" && typeof data.message === "string" && data.message.trim()) {
-      return data.message;
+interface UploadError {
+  response?: UploadErrorResponse;
+  code?: string;
+  message?: string;
+}
+
+export function getErrorMessage(
+  error: unknown,
+  fallback = "Something went wrong. Please try again."
+): string {
+  const uploadError = error as UploadError | undefined;
+
+  if (uploadError && uploadError.response) {
+    const { status, data } = uploadError.response;
+
+    if (
+      data &&
+      typeof data === "object" &&
+      typeof (data as { message?: unknown }).message === "string" &&
+      (data as { message: string }).message.trim()
+    ) {
+      return (data as { message: string }).message;
     }
     if (typeof data === "string" && data.trim()) {
       return data.trim().split("\n")[0];
@@ -99,10 +121,10 @@ export function getErrorMessage(error, fallback = "Something went wrong. Please 
     return `Upload failed (error ${status}). Please try again.`;
   }
 
-  if (error && error.code === "ECONNABORTED") {
+  if (uploadError && uploadError.code === "ECONNABORTED") {
     return "The upload timed out. Check your connection and try again.";
   }
-  if (error && error.message) return error.message;
+  if (uploadError && uploadError.message) return uploadError.message;
 
   return fallback;
 }

@@ -2,7 +2,7 @@ import { authActions } from "../slices/authSlice";
 import request from "../../utils/request";
 import { toast } from "react-toastify";
 import { apiErrorMessage } from "../../lib/apiError";
-import type { AppThunk, AuthUser } from "../../types";
+import type { AppThunk, AuthUser, GoogleLoginResult } from "../../types";
 
 export interface LoginPayload {
   email: string;
@@ -63,12 +63,6 @@ export function verifyEmail(userId: string, token: string): AppThunk {
       console.log(error);
     }
   };
-}
-
-export interface GoogleLoginResult {
-  success: boolean;
-  data?: AuthUser;
-  error?: string;
 }
 
 export function googleLogin(googleToken: string): AppThunk<Promise<GoogleLoginResult>> {

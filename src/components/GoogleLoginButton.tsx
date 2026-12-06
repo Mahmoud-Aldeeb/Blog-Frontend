@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useDispatch } from "react-redux";
 import { googleLogin } from "../redux/apiCalls/authApiCall";
 import {
@@ -6,12 +6,24 @@ import {
   initializeGoogleSignIn,
   renderGoogleButton,
 } from "../config/googleConfig";
+import type { AppDispatch, AuthUser } from "../types";
+import type { GoogleCredentialResponse } from "../types/google";
 
-const GoogleLoginButton = ({ mode = "login", onSuccess, onError }) => {
-  const dispatch = useDispatch();
+interface GoogleLoginButtonProps {
+  mode?: "login" | "signup";
+  onSuccess?: (user: AuthUser | undefined) => void;
+  onError?: (message: string) => void;
+}
+
+const GoogleLoginButton = ({
+  mode = "login",
+  onSuccess,
+  onError,
+}: GoogleLoginButtonProps) => {
+  const dispatch = useDispatch<AppDispatch>();
   const [isLoading, setIsLoading] = useState(false);
   const [sdkStatus, setSdkStatus] = useState({ loaded: false });
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const buttonInitialized = useRef(false);
   const elementId = useRef(`googleSignInBtn-${Date.now()}`);
 
@@ -45,7 +57,8 @@ const GoogleLoginButton = ({ mode = "login", onSuccess, onError }) => {
   }, [onError]);
 
   // Handle Google response
-  const handleGoogleResponse = useRef(async (response) => {
+  const handleGoogleResponse = useRef(
+    async (response: GoogleCredentialResponse) => {
     console.log("Google response received");
 
     if (!response?.credential) {
@@ -81,10 +94,11 @@ const GoogleLoginButton = ({ mode = "login", onSuccess, onError }) => {
       console.error("Error in Google login process:", error);
       setError("An error occurred during login");
       if (onError) onError("An error occurred during login");
-    } finally {
-      setIsLoading(false);
+      } finally {
+        setIsLoading(false);
+      }
     }
-  });
+  );
 
   // Initialize button
   useEffect(() => {
