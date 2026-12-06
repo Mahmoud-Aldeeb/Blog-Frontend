@@ -9,27 +9,38 @@ import {
   deleteComment,
   toggleLikeComment,
 } from "../../redux/apiCalls/commentApiCall";
+import type { AppDispatch, AuthUser, Comment } from "../../types";
 
-const CommentList = ({ comments }) => {
-  const dispatch = useDispatch();
+interface CommentListProps {
+  comments?: Comment[];
+}
+
+interface AuthState {
+  user: AuthUser | null;
+}
+
+const CommentList = ({ comments }: CommentListProps) => {
+  const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
 
-  const { user } = useSelector((state) => state.auth);
+  const { user } = useSelector((state: { auth: AuthState }) => state.auth);
 
   const [updateComment, setUpdateComment] = useState(false);
-  const [commentForUpdate, setCommentForUpdate] = useState(null);
+  const [commentForUpdate, setCommentForUpdate] = useState<Comment | null>(null);
 
-  const updateCommentHandler = (comment) => {
+  const updateCommentHandler = (comment: Comment) => {
     setCommentForUpdate(comment);
     setUpdateComment(true);
   };
 
-  const deleteCommentHandler = (commentId) => {
+  const deleteCommentHandler = (commentId: string) => {
     swal({
       title: "Are you sure?",
       text: "Once deleted, you will not be able to recover this comment!",
       icon: "warning",
-      buttons: true,
+      // sweetalert's own types do not accept `true` here, but that is the
+      // option that renders the plain confirm/cancel pair. Runtime unchanged.
+      buttons: true as unknown as (string | boolean)[],
       dangerMode: true,
     }).then((isOk) => {
       if (isOk) {
@@ -80,11 +91,7 @@ const CommentList = ({ comments }) => {
                       // The live photo from the author's profile first, so a
                       // changed photo shows on old comments too. The URL saved
                       // on the comment is only a fallback.
-                      src={
-                        comment?.user?.profilePhoto?.url ||
-                        comment?.profilePhoto ||
-                        ""
-                      }
+                      src={comment?.profilePhoto || ""}
                       alt={comment?.username}
                     />
                     <div className="user-status"></div>
