@@ -1,25 +1,33 @@
 import { createSlice } from "@reduxjs/toolkit";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import type { AuthState, AuthUser, ProfilePhoto } from "../../types";
+
+const storedUser = (): AuthUser | null => {
+  const raw = localStorage.getItem("userInfo");
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as AuthUser;
+  } catch {
+    return null;
+  }
+};
+
+const initialState: AuthState = {
+  user: storedUser(),
+  registerMessage: null,
+  isEmailVerified: false,
+  googleAuth: {
+    isGoogleUser: false,
+    googleData: null,
+    isLoading: false,
+  },
+};
 
 const authSlice = createSlice({
   name: "auth",
-  initialState: {
-    user: localStorage.getItem("userInfo")
-      ? JSON.parse(localStorage.getItem("userInfo"))
-      : null,
-    registerMessage: null,
-    isEmailVerified: false,
-    googleAuth: {
-      isGoogleUser: false,
-      googleData: null,
-      isLoading: false,
-    },
-  },
+  initialState,
   reducers: {
-    // login(state, action) {
-    //   state.user = action.payload;
-    //   state.registerMessage = null;
-    // },
-    login(state, action) {
+    login(state, action: PayloadAction<AuthUser>) {
       state.user = action.payload;
       state.registerMessage = null;
       // تحقق إذا كان مستخدم جيميل
@@ -38,23 +46,23 @@ const authSlice = createSlice({
       state.googleAuth.isGoogleUser = false;
       state.googleAuth.googleData = null;
     },
-    register(state, action) {
+    register(state, action: PayloadAction<string | null>) {
       state.registerMessage = action.payload;
     },
-    setUserPhoto(state, action) {
-      state.user.profilePhoto = action.payload;
+    setUserPhoto(state, action: PayloadAction<ProfilePhoto>) {
+      state.user!.profilePhoto = action.payload;
     },
-    setUsername(state, action) {
-      state.user.username = action.payload;
+    setUsername(state, action: PayloadAction<string>) {
+      state.user!.username = action.payload;
     },
     setIsEmailVerified(state) {
       state.isEmailVerified = true;
       state.registerMessage = null;
     },
-    setGoogleAuthLoading(state, action) {
+    setGoogleAuthLoading(state, action: PayloadAction<boolean>) {
       state.googleAuth.isLoading = action.payload;
     },
-    updateGoogleUserData(state, action) {
+    updateGoogleUserData(state, action: PayloadAction<Partial<AuthUser>>) {
       if (state.user) {
         state.user = { ...state.user, ...action.payload };
         localStorage.setItem("userInfo", JSON.stringify(state.user));

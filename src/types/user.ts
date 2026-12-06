@@ -17,4 +17,8 @@ export interface User {
 /** The user as stored in auth state: the same shape plus the API token. */
 export interface AuthUser extends User {
   token: string;
+  /** Present on the login response: how the account signs in. */
+  authMethod?: string;
+  googlePicture?: string;
+  googleName?: string;
 }
