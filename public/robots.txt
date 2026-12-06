@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin-dashboard
+
+Sitemap: https://blog-frontend-psi-beryl.vercel.app/sitemap.xml

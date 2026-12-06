@@ -7,9 +7,17 @@
       "config": {
         "distDir": "build"
       }
+    },
+    {
+      "src": "api/sitemap.js",
+      "use": "@vercel/node"
     }
   ],
   "routes": [
+    {
+      "src": "/sitemap.xml",
+      "dest": "/api/sitemap.js"
+    },
     {
       "src": "/static/(.*)",
       "headers": {
@@ -28,6 +36,10 @@
     {
       "src": "/asset-manifest.json",
       "dest": "/asset-manifest.json"
+    },
+    {
+      "src": "/robots.txt",
+      "dest": "/robots.txt"
     },
     {
       "src": "/(.*)",
