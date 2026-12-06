@@ -1,22 +1,10 @@
 import "./update-profile-modal.css";
-import { toast } from "react-toastify";
-import { useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
-import { useDispatch } from "react-redux";
-import { updateProfile } from "../../redux/apiCalls/profileApiCall";
-import type { AppDispatch, ProfileUser } from "../../types";
+import { useProfileForm } from "../../hooks/useProfileForm";
+import type { ProfileUser } from "../../types";
 
 interface UpdateProfileModalProps {
   setUpdateProfile: (value: boolean) => void;
   profile: ProfileUser;
-}
-
-interface ProfileFormData {
-  username: string;
-  bio: string;
-  currentPassword: string;
-  newPassword: string;
-  confirmPassword: string;
 }
 
 // const user = {
@@ -30,61 +18,9 @@ const UpdateProfileModal = ({
   setUpdateProfile,
   profile,
 }: UpdateProfileModalProps) => {
-  const dispatch = useDispatch<AppDispatch>();
-  const [formData, setFormData] = useState<ProfileFormData>({
-    username: profile.username,
-    bio: profile.bio ?? "",
-    currentPassword: "",
-    newPassword: "",
-    confirmPassword: "",
-  });
-
-  const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  // Form Submit Handler
-  const formSubmitHandler = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    // التحقق من كلمات المرور
-    if (
-      formData.newPassword &&
-      formData.newPassword !== formData.confirmPassword
-    ) {
-      toast.error("New passwords don't match!");
-      return;
-    }
-
-    if (formData.newPassword && !formData.currentPassword) {
-      toast.error("Please enter current password to change password");
-      return;
-    }
-
-    const updatedUser: { username: string; bio: string; password?: string } = {
-      username: formData.username,
-      bio: formData.bio,
-    };
-
-    if (formData.newPassword.trim() !== "") {
-      updatedUser.password = formData.newPassword;
-    }
-
-    console.log("Updated User:", updatedUser);
-    toast.success("Profile updated successfully!");
-
-    if (!profile?._id) return;
-    dispatch(updateProfile(profile._id, updatedUser));
-
-    // إغلاق المودال بعد ثانية
-    setUpdateProfile(false);
-  };
+  const { formData, handleChange, submit } = useProfileForm(profile, () =>
+    setUpdateProfile(false)
+  );
 
   return (
     <div
@@ -115,7 +51,7 @@ const UpdateProfileModal = ({
           </button>
         </div>
 
-        <form onSubmit={formSubmitHandler} className="update-profile-form">
+        <form onSubmit={submit} className="update-profile-form">
           <div className="form-sections">
             {/* Personal Information Section */}
             <div className="form-section">
