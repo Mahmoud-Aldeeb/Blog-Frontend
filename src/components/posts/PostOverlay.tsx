@@ -158,9 +158,7 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
                   <div className="like-section">
                     <button
-                      className={`like-btn ${
-                        user && loaded?.likes?.includes(user?._id) ? "liked" : ""
-                      }`}
+                      className={`inline-flex h-[34px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid px-[14px] text-[13.5px] font-medium ${user && loaded?.likes?.includes(user?._id) ? "border-[#f0d5d9] bg-[#fdf2f4] text-like" : "border-line bg-surface text-body hover:border-[#f0d5d9] hover:text-like"}`}
                       onClick={() =>
                         user
                           ? dispatch(toggleLikePost(loaded?._id))

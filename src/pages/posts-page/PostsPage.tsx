@@ -88,7 +88,7 @@ const PostsPage = () => {
           <p className="page-subtitle">
             Discover amazing content from our community of writers
           </p>
-          <div className="posts-count">
+          <div className="inline-flex h-[30px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid border-transparent bg-chip px-[14px] text-[13px] font-medium text-body self-start mt-1">
             <i className="bi bi-journal-text"></i>
             <span>{postsCount} posts</span>
           </div>

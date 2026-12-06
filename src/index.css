@@ -256,7 +256,6 @@ html::-webkit-scrollbar-thumb {
 .delete-selected-btn,
 .edit-btn,
 .profile-action-btn,
-.like-btn,
 .upload-submit-btn,
 .modal-close-btn,
 .password-toggle {
@@ -354,15 +353,7 @@ html::-webkit-scrollbar-thumb {
 }
 /* ---------- chips and pills ---------- */
 
-.pill,
-.like-btn,
-.post-stats .stat-item,
-.comment-actions .like-btn,
-.comments-count,
-.posts-count,
-.category-badge,
-.post-category-badge a,
-.status-badge {
+.post-category-badge a {
 
   display: inline-flex;
   align-items: center;
@@ -378,16 +369,6 @@ html::-webkit-scrollbar-thumb {
   white-space: nowrap;
 }
 
-.like-btn:hover,
-.like-btn.liked,
-.comment-actions .like-btn:hover {
-  border-color: #f0d5d9;
-  color: var(--like);
-}
-
-.like-btn.liked {
-  background: #fdf2f4;
-}
 
 .post-category-badge {
   position: absolute;
@@ -845,22 +826,6 @@ html::-webkit-scrollbar-thumb {
   font-size: 12px;
 }
 
-.post-stats .stat-item {
-  height: 32px;
-  padding: 0 12px;
-  font-size: 13px;
-  gap: 6px;
-}
-
-.post-stats .stat-item i {
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
-.post-stats .stat-item:first-child i {
-  color: var(--like);
-}
-
 .profile-posts-container {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -888,7 +853,7 @@ html::-webkit-scrollbar-thumb {
   padding-top: 2px;
 }
 
-.profile-posts-container .post-stats .stat-item {
+.profile-posts-container .post-stats > * {
   height: 28px;
   padding: 0 10px;
   font-size: 12.5px;
@@ -922,16 +887,6 @@ html::-webkit-scrollbar-thumb {
   font-size: 16px;
   color: var(--muted);
   max-width: 54ch;
-}
-
-.posts-count {
-  align-self: flex-start;
-  margin-top: 4px;
-  height: 30px;
-  font-size: 13px;
-  background: var(--chip);
-  border-color: transparent;
-  color: var(--body-text);
 }
 
 .header-decoration {
@@ -1068,13 +1023,6 @@ html::-webkit-scrollbar-thumb {
   height: 38px;
 }
 
-.comments-count {
-  height: 30px;
-  font-size: 13px;
-  background: var(--chip);
-  border-color: transparent;
-}
-
 .comments-list {
   display: flex;
   flex-direction: column;
@@ -1163,12 +1111,6 @@ html::-webkit-scrollbar-thumb {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.comment-actions .like-btn {
-  height: 30px;
-  padding: 0 11px;
-  font-size: 12.5px;
 }
 
 .comment-content {
@@ -2179,27 +2121,6 @@ html::-webkit-scrollbar-thumb {
   flex-direction: column;
 }
 
-.status-badge {
-  height: 26px;
-  padding: 0 10px;
-  font-size: 12px;
-  background: var(--chip);
-  border-color: transparent;
-}
-
-.status-badge.active {
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-}
-
-.category-badge {
-  height: 26px;
-  padding: 0 10px;
-  font-size: 12px;
-  background: var(--chip);
-  border-color: transparent;
-}
-
 .category-info {
   display: flex;
   align-items: center;
@@ -2855,22 +2776,6 @@ a.activity-item:hover .activity-content p {
 }
 
 /* ---------- feed reading: see more in place ---------- */
-
-.stat-item-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 0;
-  background: none;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
-.stat-item-btn:hover {
-  color: var(--accent);
-}
 
 .profile-posts-container .post-item-description {
   display: -webkit-box;

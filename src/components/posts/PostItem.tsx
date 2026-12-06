@@ -110,17 +110,17 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
 
           {/* Post Stats */}
           <div className="post-stats mt-auto flex items-center gap-2 pt-1">
-            <div className="stat-item">
-              <i className="bi bi-heart-fill"></i>
+            <div className="inline-flex h-[32px] items-center gap-[6px] whitespace-nowrap rounded-pill border border-solid border-line bg-surface px-[12px] text-[13px] font-medium text-body">
+              <i className="bi bi-heart-fill text-[12.5px] text-like"></i>
               <span>{post?.likes?.length || 0}</span>
             </div>
             <button
               type="button"
-              className="stat-item stat-item-btn"
+              className="inline-flex h-[32px] cursor-pointer items-center gap-[6px] whitespace-nowrap rounded-pill border border-solid border-line bg-surface px-[12px] text-[13px] font-medium text-body hover:text-accent"
               onClick={() => openPost(post?._id)}
               title="Read this post and its comments"
             >
-              <i className="bi bi-chat-left-fill"></i>
+              <i className="bi bi-chat-left-fill text-[12.5px] text-muted"></i>
               <span>{post?.commentCount ?? post?.comments?.length ?? 0}</span>
             </button>
           </div>

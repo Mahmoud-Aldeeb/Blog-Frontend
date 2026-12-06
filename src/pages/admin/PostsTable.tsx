@@ -150,7 +150,7 @@ const PostsTable = () => {
                         </div>
                       </td>
                       <td>
-                        <span className="category-badge">{post.category}</span>
+                        <span className="inline-flex h-[26px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid border-transparent bg-chip px-[10px] text-[12px] font-medium text-body">{post.category}</span>
                       </td>
                       <td>
                         <div className="action-buttons">

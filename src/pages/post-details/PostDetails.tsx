@@ -203,9 +203,7 @@ const PostDetails = () => {
           <div className="mt-[30px] flex flex-wrap items-center justify-between gap-4 border-t border-line pt-[22px]">
             <div className="flex items-center gap-[10px]">
               <button
-                className={`like-btn ${
-                  user && post?.likes?.includes(user?._id) ? "liked" : ""
-                }`}
+                className={`inline-flex h-[34px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid px-[14px] text-[13.5px] font-medium ${user && post?.likes?.includes(user?._id) ? "border-[#f0d5d9] bg-[#fdf2f4] text-like" : "border-line bg-surface text-body hover:border-[#f0d5d9] hover:text-like"}`}
                 onClick={() =>
                   user ? dispatch(toggleLikePost(post?._id)) : navigate("/login")
                 }
@@ -257,7 +255,7 @@ const PostDetails = () => {
             <i className="bi bi-chat-left-text text-[16px] text-accent"></i>
             Comments
           </h3>
-          <div className="comments-count">
+          <div className="inline-flex h-[30px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid border-transparent bg-chip px-[14px] text-[13px] font-medium text-body">
             <i className="bi bi-chat-square-dots"></i>
             <span>{post?.comments?.length || 0} Comments</span>
           </div>

@@ -157,7 +157,7 @@ const UsersTable = () => {
                       </div>
                     </td>
                     <td>
-                      <span className="status-badge email-badge">{user?.email}</span>
+                      <span className="inline-flex h-[26px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid border-transparent bg-chip px-[10px] text-[12px] font-medium text-body email-badge">{user?.email}</span>
                     </td>
                     <td>
                       <div className="action-buttons">

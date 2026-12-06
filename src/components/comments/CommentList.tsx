@@ -96,9 +96,7 @@ const CommentList = ({ comments }: CommentListProps) => {
 
                 <div className="comment-actions">
                   <button
-                    className={`like-btn ${
-                      user && comment?.likes?.includes(user._id) ? "liked" : ""
-                    }`}
+                    className={`inline-flex h-[30px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid px-[11px] text-[12.5px] font-medium ${user && comment?.likes?.includes(user._id) ? "border-[#f0d5d9] bg-[#fdf2f4] text-like" : "border-line bg-surface text-body hover:border-[#f0d5d9] hover:text-like"}`}
                     onClick={() =>
                       user
                         ? dispatch(toggleLikeComment(comment?._id))
