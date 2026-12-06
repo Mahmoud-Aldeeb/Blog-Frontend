@@ -1,3 +1,4 @@
+import { initialsOf } from "../../lib/formatDate";
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import swal from "sweetalert";
@@ -176,11 +177,17 @@ const CommentsTable = () => {
                     <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">{index + 1}</td>
                     <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
                       <div className="flex min-w-0 items-center gap-[10px]">
-                        <img
-                          src={commentAuthor(comment).photoUrl}
-                          alt={commentAuthor(comment).name}
-                          className="user-avatar"
-                        />
+                        {commentAuthor(comment).photoUrl ? (
+                          <img
+                            src={commentAuthor(comment).photoUrl}
+                            alt={commentAuthor(comment).name}
+                            className="user-avatar"
+                          />
+                        ) : (
+                          <span className="user-avatar">
+                            <span className="font-display text-[13px] font-bold tracking-normal text-accent">{initialsOf(commentAuthor(comment).name)}</span>
+                          </span>
+                        )}
                         <div className="flex min-w-0 flex-col">
                           <span className="font-ui text-[14px] font-semibold tracking-normal text-ink">
                             {commentAuthor(comment).name}

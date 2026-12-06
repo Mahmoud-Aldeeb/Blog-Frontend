@@ -1,3 +1,4 @@
+import { initialsOf } from "../../lib/formatDate";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import swal from "sweetalert";
@@ -121,11 +122,17 @@ const UsersTable = () => {
                     <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">{index + 1}</td>
                     <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
                       <div className="flex min-w-0 items-center gap-[10px]">
-                        <img
-                          src={user?.profilePhoto?.url}
-                          alt={user?.username}
-                          className="user-avatar"
-                        />
+                        {user?.profilePhoto?.url ? (
+                          <img
+                            src={user.profilePhoto.url}
+                            alt={user?.username}
+                            className="user-avatar"
+                          />
+                        ) : (
+                          <span className="user-avatar">
+                            <span className="font-display text-[13px] font-bold tracking-normal text-accent">{initialsOf(user?.username)}</span>
+                          </span>
+                        )}
                         <div className="flex min-w-0 flex-col">
                           <div className="flex flex-col">
                             <span className="font-ui text-[14px] font-semibold tracking-normal text-ink">{user?.username}</span>
