@@ -2,15 +2,17 @@ import "./form.css";
 import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+import type { FormEvent } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { registerUser } from "../../redux/apiCalls/authApiCall";
 import swal from "sweetalert";
 import { loadGoogleSDK } from "../../config/googleConfig";
 import GoogleLoginButton from "../../components/GoogleLoginButton";
+import type { AppDispatch, RootState } from "../../types";
 
 const Register = () => {
-  const dispatch = useDispatch();
-  const { registerMessage } = useSelector((state) => state.auth);
+  const dispatch = useDispatch<AppDispatch>();
+  const { registerMessage } = useSelector((state: RootState) => state.auth);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -34,7 +36,7 @@ const Register = () => {
   }, []);
 
   // From Submit Handler
-  const formSubmitHandler = (e) => {
+  const formSubmitHandler = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (username.trim() === "") return toast.error("Username is required");
     if (email.trim() === "") return toast.error("Email is required");
@@ -47,7 +49,7 @@ const Register = () => {
     if (registerMessage) {
       swal({
         title: JSON.stringify(registerMessage),
-        icon: "success",
+        icon: "success" as const,
       }).then((isOk) => {
         if (isOk) {
           navigate("/login");
@@ -56,7 +58,7 @@ const Register = () => {
     }
   };
 
-  const handleGoogleSuccess = (userData) => {
+  const handleGoogleSuccess = (userData: unknown) => {
     console.log("Google registration successful:", userData);
     // توجيه المستخدم مباشرة للداشبورد
     setTimeout(() => {
@@ -64,7 +66,7 @@ const Register = () => {
     }, 1000);
   };
 
-  const handleGoogleError = (error) => {
+  const handleGoogleError = (error: string) => {
     toast.error(error);
   };
 

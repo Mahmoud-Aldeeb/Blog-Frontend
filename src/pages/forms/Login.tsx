@@ -2,10 +2,12 @@ import "./form.css";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
+import type { FormEvent } from "react";
 import { useDispatch } from "react-redux";
 import { loginUser } from "../../redux/apiCalls/authApiCall";
 import { loadGoogleSDK } from "../../config/googleConfig";
 import GoogleLoginButton from "../../components/GoogleLoginButton";
+import type { AppDispatch } from "../../types";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -14,7 +16,7 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isGoogleSDKLoaded, setIsGoogleSDKLoaded] = useState(false);
 
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
     const initGoogle = async () => {
@@ -30,7 +32,7 @@ const Login = () => {
   }, []);
 
   // From Submit Handler
-  const formSubmitHandler = (e) => {
+  const formSubmitHandler = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (email.trim() === "") return toast.error("Email is required");
     if (password.trim() === "") return toast.error("Password is required");
@@ -38,11 +40,11 @@ const Login = () => {
     dispatch(loginUser({ email, password }));
   };
 
-  const handleGoogleSuccess = (userData) => {
+  const handleGoogleSuccess = (userData: unknown) => {
     console.log("Google login successful:", userData);
     // يمكنك إضافة أي منطق إضافي هنا
   };
-  const handleGoogleError = (error) => {
+  const handleGoogleError = (error: string) => {
     toast.error(error);
   };
 
