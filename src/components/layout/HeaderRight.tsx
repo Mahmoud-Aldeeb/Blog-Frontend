@@ -9,7 +9,7 @@ const authButton =
 
 // On a phone the two auth links shrink to 34px; the Write pill keeps its size.
 const authButtonCompact =
-  "max-[820px]:h-[34px] max-[820px]:px-[14px] max-[820px]:text-[13.5px]";
+  "max-[820px]:h-[34px] max-[820px]:px-[14px] max-[820px]:py-0 max-[820px]:text-[13.5px]";
 
 const dropdownItem =
   "flex items-center gap-[10px] rounded-[9px] px-3 py-[10px] text-[14px] text-body cursor-pointer hover:bg-chip hover:text-ink";
@@ -24,7 +24,7 @@ const HeaderRight = () => {
         <>
           <Link
             to="/posts/create-post"
-            className={`${authButton} h-9 bg-accent px-4 text-[14px] text-white hover:bg-accent-ink`}
+            className={`${authButton} h-9 bg-accent px-4 py-0 text-[14px] text-white hover:bg-accent-ink`}
           >
             <i className="bi bi-pencil"></i>
             <span className="btn-text">Write</span>
