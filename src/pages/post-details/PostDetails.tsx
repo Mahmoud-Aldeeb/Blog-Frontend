@@ -232,7 +232,7 @@ const PostDetails = () => {
             {user?._id === post?.user?._id && (
               <div className="flex gap-2">
                 <button
-                  className="edit-btn"
+                  className="inline-flex items-center justify-center gap-2 h-[38px] px-5 rounded-pill border border-solid border-line bg-surface text-[15px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white"
                   onClick={() => setUpdatePost(true)}
                 >
                   <i className="bi bi-pencil-square"></i>

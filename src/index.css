@@ -279,17 +279,7 @@ html::-webkit-scrollbar-thumb {
   transition: background 0.15s ease, transform 0.06s ease, opacity 0.15s ease;
 }
 
-.btn-secondary,
-.hero-btn.explore-btn,
-.cancel-btn,
-.action-btn,
-.view-btn,
-.filter-btn,
-.edit-btn,
-.pagination-btn,
-.profile-action-btn,
-.save-btn,
-.delete-account-btn {
+.profile-action-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -305,16 +295,7 @@ html::-webkit-scrollbar-thumb {
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.btn-secondary:hover,
-.hero-btn.explore-btn:hover,
-.cancel-btn:hover,
-.action-btn:hover,
-.view-btn:hover,
-.filter-btn:hover,
-.edit-btn:hover,
-.pagination-btn:hover,
-.profile-action-btn:hover,
-.save-btn:hover {
+.profile-action-btn:hover {
   border-color: #d9d1c4;
   background: #fff;
 }
@@ -331,8 +312,7 @@ html::-webkit-scrollbar-thumb {
 
 /* danger */
 .delete-btn,
-.delete-selected-btn,
-.delete-account-btn {
+.delete-selected-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -347,8 +327,7 @@ html::-webkit-scrollbar-thumb {
 }
 
 .delete-btn:hover,
-.delete-selected-btn:hover,
-.delete-account-btn:hover {
+.delete-selected-btn:hover {
   background: #fbeae8;
 }
 /* ---------- chips and pills ---------- */
@@ -911,18 +890,6 @@ html::-webkit-scrollbar-thumb {
   margin-bottom: 12px;
 }
 
-.pagination-btn {
-  height: 38px;
-  padding: 0 16px;
-  font-size: 14px;
-}
-
-.pagination-btn.disabled,
-.pagination-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 .post-hero-section .post-category-badge {
   top: 40px;
   left: 40px;
@@ -1018,7 +985,6 @@ html::-webkit-scrollbar-thumb {
   margin-bottom: 0;
 }
 
-.post-controls .edit-btn,
 .post-controls .delete-btn {
   height: 38px;
 }
@@ -1134,7 +1100,6 @@ html::-webkit-scrollbar-thumb {
   gap: 8px;
 }
 
-.comment-controls .edit-btn,
 .comment-controls .delete-btn {
   height: 30px;
   padding: 0 12px;
@@ -2020,19 +1985,6 @@ html::-webkit-scrollbar-thumb {
   flex-wrap: wrap;
 }
 
-.filter-btn {
-  height: 34px;
-  padding: 0 14px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.filter-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
 .admin-table {
   width: 100%;
   min-width: 760px;
@@ -2160,7 +2112,6 @@ html::-webkit-scrollbar-thumb {
   gap: 6px;
 }
 
-.action-buttons .view-btn,
 .action-buttons .delete-btn,
 .action-buttons .status-btn {
   height: 30px;

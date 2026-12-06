@@ -273,13 +273,13 @@ const UpdateProfileModal = ({
           <div className="form-actions">
             <button
               type="button"
-              className="action-btn cancel-btn"
+              className="inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-pill border border-solid border-line bg-surface text-[15px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white"
               onClick={() => setUpdateProfile(false)}
             >
               <i className="bi bi-x-circle"></i>
               Cancel
             </button>
-            <button type="submit" className="action-btn submit-btn">
+            <button type="submit" className="inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-pill border border-solid border-line bg-surface text-[15px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white">
               <i className="bi bi-check-circle"></i>
               Save Changes
             </button>

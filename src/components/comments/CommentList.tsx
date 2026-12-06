@@ -131,7 +131,7 @@ const CommentList = ({ comments }: CommentListProps) => {
                 <div className="comment-footer">
                   <div className="comment-controls">
                     <button
-                      className="edit-btn"
+                      className="inline-flex items-center justify-center gap-2 h-[30px] px-3 rounded-pill border border-solid border-line bg-surface text-[12.5px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white"
                       onClick={() => updateCommentHandler(comment)}
                     >
                       <i className="bi bi-pencil-square"></i>

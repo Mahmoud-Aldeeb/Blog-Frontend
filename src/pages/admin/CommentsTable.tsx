@@ -133,13 +133,13 @@ const CommentsTable = () => {
             />
           </div>
           <div className="filter-buttons">
-            <button className="filter-btn active">
+            <button className="inline-flex items-center justify-center gap-2 h-[34px] px-[14px] rounded-pill border border-solid border-accent bg-accent text-[13px] font-medium text-white">
               All ({comments.length})
             </button>
-            <button className="filter-btn">
+            <button className="inline-flex items-center justify-center gap-2 h-[34px] px-[14px] rounded-pill border border-solid border-line bg-surface text-[13px] font-medium text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white">
               Active ({comments.filter((c) => c.status === "active").length})
             </button>
-            <button className="filter-btn">
+            <button className="inline-flex items-center justify-center gap-2 h-[34px] px-[14px] rounded-pill border border-solid border-line bg-surface text-[13px] font-medium text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white">
               Flagged ({comments.filter((c) => c.status === "flagged").length})
             </button>
           </div>

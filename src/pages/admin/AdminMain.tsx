@@ -262,23 +262,23 @@ const AdminMain = () => {
             </h3>
           </div>
           <div className="quick-actions">
-            <Link to="/posts/create-post" className="action-btn">
+            <Link to="/posts/create-post" className="inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-pill border border-solid border-line bg-surface text-[15px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white">
               <i className="bi bi-plus-circle"></i>
               <span>Write a post</span>
             </Link>
-            <Link to="/admin-dashboard/categories-table" className="action-btn">
+            <Link to="/admin-dashboard/categories-table" className="inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-pill border border-solid border-line bg-surface text-[15px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white">
               <i className="bi bi-tag"></i>
               <span>New category</span>
             </Link>
-            <Link to="/admin-dashboard/posts-table" className="action-btn">
+            <Link to="/admin-dashboard/posts-table" className="inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-pill border border-solid border-line bg-surface text-[15px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white">
               <i className="bi bi-journal-text"></i>
               <span>All posts</span>
             </Link>
-            <Link to="/admin-dashboard/comments-table" className="action-btn">
+            <Link to="/admin-dashboard/comments-table" className="inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-pill border border-solid border-line bg-surface text-[15px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white">
               <i className="bi bi-chat-left-text"></i>
               <span>All comments</span>
             </Link>
-            <Link to="/admin-dashboard/users-table" className="action-btn">
+            <Link to="/admin-dashboard/users-table" className="inline-flex items-center justify-center gap-2 h-[44px] px-5 rounded-pill border border-solid border-line bg-surface text-[15px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white">
               <i className="bi bi-people"></i>
               <span>All users</span>
             </Link>

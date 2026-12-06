@@ -184,7 +184,7 @@ const CategoriesTable = () => {
                         <div className="action-buttons">
                           <Link
                             to={`/posts/categories/${category.title}`}
-                            className="view-btn"
+                            className="inline-flex items-center justify-center gap-2 h-[30px] px-[11px] rounded-pill border border-solid border-line bg-surface text-[12.5px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white"
                             title="View Category"
                           >
                             <i className="bi bi-eye"></i>

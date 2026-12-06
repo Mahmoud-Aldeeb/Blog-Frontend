@@ -294,7 +294,7 @@ const Profile = () => {
             </p>
             <button
               onClick={deleteAccountHandler}
-              className="delete-account-btn"
+              className="inline-flex items-center gap-[7px] h-[38px] px-[14px] rounded-pill border border-solid border-[#f0d9d6] bg-[#fdf4f3] text-[14px] font-semibold text-danger hover:bg-[#fbeae8]"
             >
               <i className="bi bi-trash-fill"></i>
               {loading ? "Deleting..." : "Delete Your Account"}
