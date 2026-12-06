@@ -17,13 +17,8 @@ import {
 import { useParams, useNavigate } from "react-router-dom";
 import PostItem from "../../components/posts/PostItem";
 import PeopleModal from "../../components/people/PeopleModal";
-import {
-  fetchFollowState,
-  fetchFollowers,
-  fetchFollowing,
-  followUser,
-  unfollowUser,
-} from "../../services/users";
+import { fetchFollowers, fetchFollowing } from "../../services/users";
+import { useFollow } from "../../hooks/useFollow";
 import { logoutUser } from "../../redux/apiCalls/authApiCall";
 import type { FormEvent } from "react";
 import type { AppDispatch, RootState } from "../../types";
@@ -43,11 +38,6 @@ const Profile = () => {
 
   const { id } = useParams<{ id: string }>();
 
-  // Follow state for someone else's profile. Counts come with the profile and
-  // are adjusted from the server's answer after each click.
-  const [isFollowing, setIsFollowing] = useState(false);
-  const [followBusy, setFollowBusy] = useState(false);
-  const [followersCount, setFollowersCount] = useState(0);
   const [people, setPeople] = useState<"followers" | "following" | null>(null);
   useEffect(() => {
     if (id) dispatch(getUserProfile(id));
@@ -56,40 +46,12 @@ const Profile = () => {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    setFollowersCount(profile?.followersCount ?? 0);
-  }, [profile?._id, profile?.followersCount]);
-
-  useEffect(() => {
-    setIsFollowing(false);
-    if (user?.token && id && user._id !== id) {
-      fetchFollowState(id, user.token)
-        .then(setIsFollowing)
-        .catch(() => undefined);
-    }
-  }, [id, user?._id, user?.token]);
-
-  const toggleFollow = async () => {
-    if (!user?.token) return navigate("/login");
-    if (!profile || profile._id !== id || followBusy) return;
-    setFollowBusy(true);
-    const wasFollowing = isFollowing;
-    setIsFollowing(!wasFollowing);
-    setFollowersCount((n) => Math.max(0, n + (wasFollowing ? -1 : 1)));
-    try {
-      const result = wasFollowing
-        ? await unfollowUser(profile._id, user.token)
-        : await followUser(profile._id, user.token);
-      setIsFollowing(result.isFollowing);
-      setFollowersCount(result.followersCount);
-    } catch {
-      setIsFollowing(wasFollowing);
-      setFollowersCount((n) => Math.max(0, n + (wasFollowing ? 1 : -1)));
-      toast.error("Could not update follow. Try again.");
-    } finally {
-      setFollowBusy(false);
-    }
-  };
+  // Follow state for someone else's profile, once the profile has loaded.
+  const { isFollowing, followBusy, followersCount, toggleFollow } = useFollow({
+    profileId: profile && profile._id === id ? profile._id : undefined,
+    user,
+    initialFollowersCount: profile?.followersCount ?? 0,
+  });
 
   useEffect(() => {
     if (isProfileDeleted) {
