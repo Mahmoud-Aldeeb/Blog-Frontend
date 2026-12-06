@@ -9,9 +9,9 @@ import Header from "./components/layout/Header";
 import Home from "./pages/home/Home";
 import Login from "./pages/forms/Login";
 import Register from "./pages/forms/Register";
-import PostsPage from "./pages/posts-page/PostsPage";
+import PostsPage from "./pages/posts/PostsPage";
 import FollowingPage from "./pages/following/FollowingPage";
-import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminLayout from "./pages/admin/AdminLayout";
 import CreatePosts from "./pages/create-post/CreatePost";
 import PostDetails from "./pages/post-details/PostDetails";
 import { ToastContainer } from "react-toastify";
@@ -74,7 +74,7 @@ function App() {
         <Route path="admin-dashboard">
           <Route
             index
-            element={user?.isAdmin ? <AdminDashboard /> : <Navigate to="/" />}
+            element={user?.isAdmin ? <AdminLayout /> : <Navigate to="/" />}
           />
           <Route
             path="users-table"

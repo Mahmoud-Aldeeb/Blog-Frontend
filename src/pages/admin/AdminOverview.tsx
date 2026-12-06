@@ -9,7 +9,7 @@ import { fetchAllComments } from "../../redux/apiCalls/commentApiCall";
 import { useRecentActivity } from "../../hooks/useRecentActivity";
 import type { AppDispatch, RootState } from "../../types";
 
-const AdminMain = () => {
+const AdminOverview = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { categories } = useSelector((state: RootState) => state.category);
   const { usersCount } = useSelector((state: RootState) => state.profile);
@@ -244,4 +244,4 @@ const AdminMain = () => {
   );
 };
 
-export default AdminMain;
+export default AdminOverview;

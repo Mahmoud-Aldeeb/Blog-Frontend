@@ -6,7 +6,7 @@ import Hero from "./Hero";
 import Stats from "./Stats";
 import Cta from "./Cta";
 import PostList from "../../components/posts/PostList";
-import ErrorBoundary from "./ErrorBoundary";
+import ErrorBoundary from "../../components/ui/ErrorBoundary";
 import "./home.css";
 import type { AppDispatch, RootState } from "../../types";
 
