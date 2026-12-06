@@ -19,12 +19,12 @@ const HeaderRight = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   return (
-    <div className="flex flex-none items-center gap-[10px]">
+    <div className="flex flex-none items-center gap-[10px] max-[820px]:gap-2">
       {user ? (
         <>
           <Link
             to="/posts/create-post"
-            className={`${authButton} h-9 bg-accent px-4 py-0 text-[14px] text-white hover:bg-accent-ink`}
+            className={`${authButton} h-9 bg-accent px-4 py-0 text-[14px] text-white hover:bg-accent-ink max-[820px]:h-8 max-[820px]:gap-[6px] max-[820px]:px-3 max-[820px]:text-[13px]`}
           >
             <i className="bi bi-pencil"></i>
             <span className="btn-text">Write</span>
