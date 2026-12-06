@@ -405,26 +405,28 @@ const CreatePost = () => {
               </div>
             </div>
 
-            <div className="post-description compose-writing">
+            <div className="post-description pb-10">
               <WritingLine
                 value={title}
                 onChange={(e) => {
                   setTitle(e.target.value);
                   clearError("title");
                 }}
-                className={`compose-field compose-title ${
-                  errors.title ? "has-error" : ""
+                className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 font-display text-[36px] font-bold leading-[1.15] tracking-[-0.03em] text-ink mb-[14px] placeholder:text-[rgba(23,24,26,0.24)] outline-none max-[720px]:text-[28px] ${
+                  errors.title
+                    ? "rounded-sm shadow-[0_0_0_2px_rgba(179,53,47,0.35)]"
+                    : ""
                 }`}
                 placeholder="The title, the way it should read."
                 autoFocus
               />
               {errors.title && (
-                <p className="compose-error">{errors.title}</p>
+                <p className="mt-[10px] mb-0 flex items-center gap-[10px] text-[13.5px] text-danger">{errors.title}</p>
               )}
               <WritingLine
                 value={excerpt}
                 onChange={(e) => setExcerpt(e.target.value.slice(0, 240))}
-                className="compose-field compose-excerpt"
+                className="block w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-[19px] leading-[1.5] text-muted mb-6 placeholder:text-[rgba(23,24,26,0.24)] outline-none max-[720px]:text-[17px]"
                 placeholder="One line that makes someone keep reading."
               />
               <WritingLine
@@ -433,24 +435,26 @@ const CreatePost = () => {
                   setDescription(e.target.value);
                   clearError("body");
                 }}
-                className={`compose-field compose-text ${
-                  errors.body ? "has-error" : ""
+                className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-[17px] leading-[1.75] text-body min-h-[30vh] placeholder:text-[rgba(23,24,26,0.24)] outline-none max-[720px]:text-[16.5px] ${
+                  errors.body
+                    ? "rounded-sm shadow-[0_0_0_2px_rgba(179,53,47,0.35)]"
+                    : ""
                 }`}
                 placeholder="Start writing. Empty line for a new paragraph."
               />
-              {errors.body && <p className="compose-error">{errors.body}</p>}
+              {errors.body && <p className="mt-[10px] mb-0 flex items-center gap-[10px] text-[13.5px] text-danger">{errors.body}</p>}
               {errors.category && (
-                <p className="compose-error">{errors.category}</p>
+                <p className="mt-[10px] mb-0 flex items-center gap-[10px] text-[13.5px] text-danger">{errors.category}</p>
               )}
-              {errors.cover && <p className="compose-error">{errors.cover}</p>}
+              {errors.cover && <p className="mt-[10px] mb-0 flex items-center gap-[10px] text-[13.5px] text-danger">{errors.cover}</p>}
             </div>
           </div>
         </div>
 
         {/* Quiet controls, out of the reading column */}
         {started && (
-          <div className="compose-bar">
-            <span className="compose-save">
+          <div className="fixed right-6 bottom-6 z-40 flex items-center gap-[10px] max-[720px]:left-4 max-[720px]:right-4 max-[720px]:bottom-[calc(84px_+_env(safe-area-inset-bottom,0px))] max-[720px]:justify-end max-[720px]:z-[80]">
+            <span className="text-[13px] text-muted max-[720px]:mr-auto">
               {restored && saveState === "idle"
                 ? "Draft restored"
                 : saveState === "saving"
@@ -459,13 +463,17 @@ const CreatePost = () => {
                     ? "Draft saved"
                     : ""}
             </span>
-            <button type="button" className="compose-discard" onClick={discard}>
+            <button type="button" className="cursor-pointer border-0 bg-transparent px-[6px] py-0 font-ui text-[14px] text-muted hover:text-ink" onClick={discard}>
               Discard
             </button>
-            <span className="compose-reason">{publishReason}</span>
+            {publishReason && (
+              <span className="text-[13px] text-muted max-[720px]:hidden">
+                {publishReason}
+              </span>
+            )}
             <button
               type="submit"
-              className="compose-publish"
+              className="inline-flex h-11 items-center rounded-pill border-0 bg-accent px-[22px] font-ui text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(14,92,74,0.22)] disabled:cursor-default disabled:opacity-70"
               disabled={!canPublish || loading}
               title={publishReason || "Publish this post"}
             >
