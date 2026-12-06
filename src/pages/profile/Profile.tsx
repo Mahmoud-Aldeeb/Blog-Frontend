@@ -23,7 +23,7 @@ import {
   fetchFollowing,
   followUser,
   unfollowUser,
-} from "../../lib/followApi";
+} from "../../services/users";
 import { logoutUser } from "../../redux/apiCalls/authApiCall";
 import type { FormEvent } from "react";
 import type { AppDispatch, RootState } from "../../types";

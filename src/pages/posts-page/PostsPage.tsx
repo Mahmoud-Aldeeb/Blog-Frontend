@@ -7,10 +7,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { getPostsCount } from "../../redux/apiCalls/postApiCall";
 import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
 import { SkeletonFeed, ErrorState } from "../../components/ui/States";
-import request from "../../utils/request";
+import { POST_PER_PAGE, fetchPostsPage } from "../../services/posts";
 import type { AppDispatch, Post, RootState } from "../../types";
-
-const POST_PER_PAGE = 6;
 
 // Survives a trip to a post and back, so Back lands where he left off.
 interface FeedCache {
@@ -51,9 +49,7 @@ const PostsPage = () => {
       setFailed(false);
       if (reset) setLoading(true);
       try {
-        const q = new URLSearchParams({ pageNumber: String(nextPage) });
-        if (category) q.set("category", category);
-        const { data } = await request.get<Post[]>(`/api/posts?${q.toString()}`);
+        const data = await fetchPostsPage({ pageNumber: nextPage, category: category ?? undefined });
         if (id !== requestId.current) return;
         setPosts((prev) => {
           const base = reset ? [] : prev;

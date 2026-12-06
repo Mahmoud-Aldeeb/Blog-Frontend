@@ -3,10 +3,8 @@ import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import PostList from "../../components/posts/PostList";
 import { SkeletonFeed, ErrorState } from "../../components/ui/States";
-import request from "../../utils/request";
+import { POST_PER_PAGE, fetchFollowingPage } from "../../services/posts";
 import type { Post, RootState } from "../../types";
-
-const POST_PER_PAGE = 6;
 
 // Posts from the people the reader follows. Same scroll behaviour as the main
 // feed: six at a time, next batch when the bottom comes into view.
@@ -34,10 +32,7 @@ const FollowingPage = () => {
       setFailed(false);
       if (reset) setLoading(true);
       try {
-        const { data } = await request.get<Post[]>(
-          `/api/posts/following?pageNumber=${nextPage}`,
-          { headers: { Authorization: `Bearer ${token}` } }
-        );
+        const data = await fetchFollowingPage(nextPage, token);
         setPosts((prev) => {
           const base = reset ? [] : prev;
           const seen = new Set(base.map((p) => p._id));

@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 import PeopleModal from "./PeopleModal";
-import type { PeoplePage } from "./PeopleModal";
-import request from "../../utils/request";
+import { fetchLikers } from "../../services/posts";
 
 interface LikersButtonProps {
   kind: "posts" | "comments";
@@ -15,8 +14,7 @@ const LikersButton = ({ kind, id, count, className }: LikersButtonProps) => {
   const [open, setOpen] = useState(false);
 
   const load = useCallback(
-    async (page: number) =>
-      (await request.get<PeoplePage>(`/api/${kind}/${id}/likes?page=${page}`)).data,
+    async (page: number) => fetchLikers(kind, id as string, page),
     [kind, id]
   );
 

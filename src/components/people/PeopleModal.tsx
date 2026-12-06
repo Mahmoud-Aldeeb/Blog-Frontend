@@ -1,18 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { initialsOf } from "../../lib/formatDate";
-
-export interface Person {
-  _id: string;
-  username: string;
-  bio?: string;
-  profilePhoto?: { url?: string };
-}
-
-export interface PeoplePage {
-  total: number;
-  people: Person[];
-}
+import type { PeoplePage, Person } from "../../types";
 
 interface PeopleModalProps {
   title: string;
