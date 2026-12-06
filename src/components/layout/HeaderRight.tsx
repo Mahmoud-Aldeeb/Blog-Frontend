@@ -5,11 +5,11 @@ import { initialsOf } from "../../lib/formatDate";
 import type { AppDispatch, RootState } from "../../types";
 
 const authButton =
-  "inline-flex items-center gap-2 rounded-pill px-4 py-[9px] text-[14px] font-semibold transition-colors";
+  "inline-flex items-center gap-2 rounded-pill px-4 text-[14px] font-semibold transition-colors";
 
 // On a phone the two auth links shrink to 34px; the Write pill keeps its size.
 const authButtonCompact =
-  "max-[820px]:h-[34px] max-[820px]:px-[14px] max-[820px]:py-0 max-[820px]:text-[13.5px]";
+  "py-[9px] max-[820px]:h-[34px] max-[820px]:px-[14px] max-[820px]:py-0 max-[820px]:text-[13.5px]";
 
 const dropdownItem =
   "flex items-center gap-[10px] rounded-[9px] px-3 py-[10px] text-[14px] text-body cursor-pointer hover:bg-chip hover:text-ink";
