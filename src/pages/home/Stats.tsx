@@ -57,8 +57,9 @@ const Stats = () => {
 
   return (
     <section className="pb-10 pt-2" aria-label="Community statistics">
-      <div className="container border-t border-line pt-6">
-        <div className="grid grid-cols-3 gap-6 max-[820px]:grid-cols-2 max-[820px]:gap-4 max-[560px]:grid-cols-1">
+      <div className="container">
+        <div className="border-t border-line pt-6">
+          <div className="grid grid-cols-3 gap-6 max-[820px]:grid-cols-2 max-[820px]:gap-4 max-[560px]:grid-cols-1">
           <div
             className="flex items-center gap-[14px] border-0 bg-transparent p-0 shadow-none"
             role="article"
@@ -114,6 +115,7 @@ const Stats = () => {
                 </>
               )}
             </div>
+          </div>
           </div>
         </div>
       </div>

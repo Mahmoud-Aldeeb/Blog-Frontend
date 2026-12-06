@@ -3561,7 +3561,11 @@ html::-webkit-scrollbar-thumb {
   .profile-container,
   .create-post-container,
   .admin-dashboard-container,
-  .admin-table-container,
+  .admin-table-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   .page-title,
   .category-title {
     font-size: 28px;
