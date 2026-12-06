@@ -25,11 +25,11 @@ const ForgotPassword = () => {
         <div className="mb-[22px]">
           <div className="mb-5 flex items-center gap-[10px]">
             <div className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[10px] bg-accent text-[15px] text-white">
-              <i className="bi bi-key"></i>
+              B
             </div>
             <div>
-              <h1 className="text-[17px] font-bold tracking-[-0.02em]">SecureAuth</h1>
-              <p className="text-[12.5px] text-muted">Enterprise Security Platform</p>
+              <h1 className="text-[17px] font-bold tracking-[-0.02em]">Blog</h1>
+              <p className="text-[12.5px] text-muted">Notes from real projects</p>
             </div>
           </div>
           <h2 className="mb-[6px] text-[28px] font-bold tracking-[-0.03em] max-[820px]:text-[24px]">Reset Password</h2>

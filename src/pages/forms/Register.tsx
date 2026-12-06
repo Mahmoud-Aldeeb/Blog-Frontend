@@ -179,7 +179,7 @@ const Register = () => {
           </button>
 
           <div className="form-divider">
-            <span>Or sign up with</span>
+            <span>Or continue with</span>
           </div>
 
           {/* <div className="mt-4">
