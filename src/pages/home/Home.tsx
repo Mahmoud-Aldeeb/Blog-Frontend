@@ -8,10 +8,11 @@ import Cta from "./Cta";
 import PostList from "../../components/posts/PostList";
 import ErrorBoundary from "./ErrorBoundary";
 import "./home.css";
+import type { AppDispatch, RootState } from "../../types";
 
 const Home = () => {
-  const dispatch = useDispatch();
-  const { posts } = useSelector((state) => state.post);
+  const dispatch = useDispatch<AppDispatch>();
+  const { posts } = useSelector((state: RootState) => state.post);
 
   useEffect(() => {
     dispatch(fetchPosts(1));

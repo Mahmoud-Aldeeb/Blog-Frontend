@@ -1,7 +1,14 @@
 import "./PostList.css";
 import PostItem from "./PostItem";
+import type { Post } from "../../types";
 
-const PostList = ({ posts, emptyTitle, emptyBody }) => {
+interface PostListProps {
+  posts?: Post[] | null;
+  emptyTitle?: string;
+  emptyBody?: string;
+}
+
+const PostList = ({ posts, emptyTitle, emptyBody }: PostListProps) => {
   if (!posts || posts.length === 0) {
     return (
       <div className="empty-posts">

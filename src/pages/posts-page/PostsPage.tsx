@@ -7,15 +7,17 @@ import Pagination from "../../components/pagination/Pagination";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchPosts, getPostsCount } from "../../redux/apiCalls/postApiCall";
 import { SkeletonFeed, ErrorState } from "../../components/ui/States";
+import type { AppDispatch, RootState } from "../../types";
 
 const POST_PER_PAGE = 6;
 const PostsPage = () => {
-  const dispatch = useDispatch();
-  const [currentPage, setCurrentPage] = useState(1);
-  const { postsCount, posts, error } = useSelector((state) => state.post);
-  // const [filteredPosts, setFilteredPosts] = useState(posts);
-  const [loading, setLoading] = useState(true);
-  const pages = Math.ceil(postsCount / POST_PER_PAGE);
+  const dispatch = useDispatch<AppDispatch>();
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const { postsCount, posts, error } = useSelector(
+    (state: RootState) => state.post
+  );
+  const [loading, setLoading] = useState<boolean>(true);
+  const pages = Math.ceil((postsCount ?? 0) / POST_PER_PAGE);
 
   useEffect(() => {
     setLoading(true);
