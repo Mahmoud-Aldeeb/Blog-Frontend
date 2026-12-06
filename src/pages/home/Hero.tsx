@@ -54,7 +54,7 @@ const Hero = ({ featured }: HeroProps) => {
           {featured ? (
             <Link
               to={`/posts/details/${featured._id}`}
-              className="block overflow-hidden rounded-lg border border-line bg-surface shadow-[0_1px_2px_rgba(23,24,26,0.04)]"
+              className="block overflow-hidden rounded-lg border border-line bg-surface [box-shadow:0_1px_2px_rgba(23,24,26,0.04)]"
             >
               <div className="aspect-[4/3] min-h-[180px] overflow-hidden bg-chip">
                 {cover ? <img src={cover} alt={featured.title} className="h-full w-full object-cover" /> : null}
@@ -80,7 +80,7 @@ const Hero = ({ featured }: HeroProps) => {
               </div>
             </Link>
           ) : (
-            <div className="block overflow-hidden rounded-lg border border-line bg-surface shadow-[0_1px_2px_rgba(23,24,26,0.04)]">
+            <div className="block overflow-hidden rounded-lg border border-line bg-surface [box-shadow:0_1px_2px_rgba(23,24,26,0.04)]">
               <div className="aspect-[4/3] min-h-[180px] overflow-hidden bg-chip" />
               <div className="px-[18px] pb-[18px] pt-4">
                 <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">
