@@ -1033,10 +1033,6 @@ html::-webkit-scrollbar-thumb {
   color: var(--like);
 }
 
-.post-actions {
-  display: none;
-}
-
 .profile-posts-container {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

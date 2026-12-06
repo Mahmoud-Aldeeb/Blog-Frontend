@@ -155,7 +155,7 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
                     ))}
                 </div>
 
-                <div className="post-actions">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
                   <div className="like-section">
                     <button
                       className={`like-btn ${
