@@ -2,14 +2,16 @@ import "./form.css";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { useDispatch } from "react-redux";
 import { forgotPassword } from "../../redux/apiCalls/passwordApiCall";
+import type { AppDispatch } from "../../types";
 const ForgotPassword = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const [email, setEmail] = useState("");
 
   // From Submit Handler
-  const formSubmitHandler = (e) => {
+  const formSubmitHandler = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (email.trim() === "") return toast.error("Email is required");
 

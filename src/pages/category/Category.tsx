@@ -4,19 +4,20 @@ import PostList from "../../components/posts/PostList";
 import "./category.css";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchPostsBasedOnCategory } from "../../redux/apiCalls/postApiCall";
+import type { AppDispatch, RootState } from "../../types";
 
 const Category = () => {
-  const dispatch = useDispatch();
-  const { postsCate } = useSelector((state) => state.post);
-  const { category } = useParams();
+  const dispatch = useDispatch<AppDispatch>();
+  const { postsCate } = useSelector((state: RootState) => state.post);
+  const { category } = useParams<{ category: string }>();
 
   useEffect(() => {
-    dispatch(fetchPostsBasedOnCategory(category));
+    if (category) dispatch(fetchPostsBasedOnCategory(category));
     window.scrollTo(0, 0);
   }, [category, dispatch]);
 
   // Format category name for display
-  const formatCategoryName = (cat) => {
+  const formatCategoryName = (cat?: string) => {
     if (!cat) return "Category";
     return cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
   };

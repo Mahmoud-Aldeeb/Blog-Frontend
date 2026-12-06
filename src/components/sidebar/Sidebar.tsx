@@ -3,10 +3,11 @@ import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { useEffect } from "react";
 import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
+import type { AppDispatch, RootState } from "../../types";
 
 const Sidebar = () => {
-  const dispatch = useDispatch();
-  const { categories } = useSelector((state) => state.category);
+  const dispatch = useDispatch<AppDispatch>();
+  const { categories } = useSelector((state: RootState) => state.category);
 
   useEffect(() => {
     // Dispatch an action to fetch categories when the component mounts

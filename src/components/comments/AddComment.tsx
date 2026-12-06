@@ -1,16 +1,22 @@
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { toast } from "react-toastify";
 import "./add-comment.css";
 import { useDispatch } from "react-redux";
 import { createComment } from "../../redux/apiCalls/commentApiCall";
+import type { AppDispatch } from "../../types";
 
-const AddComment = ({ postId }) => {
-  const dispatch = useDispatch();
+interface AddCommentProps {
+  postId: string;
+}
+
+const AddComment = ({ postId }: AddCommentProps) => {
+  const dispatch = useDispatch<AppDispatch>();
   const [text, setText] = useState("");
   const [isFocused, setIsFocused] = useState(false);
 
   // Form Submit Handler
-  const formSubmitHandler = (e) => {
+  const formSubmitHandler = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (text.trim() === "") return toast.error("Please write something");
 
@@ -40,7 +46,7 @@ const AddComment = ({ postId }) => {
             onChange={(e) => setText(e.target.value)}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            rows="4"
+            rows={4}
           />
 
           <div className="textarea-decoration">

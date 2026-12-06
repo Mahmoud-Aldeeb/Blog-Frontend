@@ -1,8 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./hero.css";
+import type { Post } from "../../types";
 
-const Hero = ({ featured }) => {
+interface HeroProps {
+  featured?: Post;
+}
+
+const Hero = ({ featured }: HeroProps) => {
   const cover = featured?.image?.url;
 
   return (

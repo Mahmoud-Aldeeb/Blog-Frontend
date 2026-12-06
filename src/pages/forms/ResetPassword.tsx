@@ -2,32 +2,35 @@ import "./form.css";
 import { toast } from "react-toastify";
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   getResetPassword,
   resetPassword,
 } from "../../redux/apiCalls/passwordApiCall";
+import type { AppDispatch, RootState } from "../../types";
 
 const ResetPassword = () => {
-  const dispatch = useDispatch();
-  const { isError } = useSelector((state) => state.password);
+  const dispatch = useDispatch<AppDispatch>();
+  const { isError } = useSelector((state: RootState) => state.password);
   const [password, setPassword] = useState("");
   // const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  const { userId, token } = useParams();
+  const { userId, token } = useParams<{ userId: string; token: string }>();
 
   useEffect(() => {
-    dispatch(getResetPassword(userId, token));
+    if (userId && token) dispatch(getResetPassword(userId, token));
   }, [userId, token, dispatch]);
 
   // From Submit Handler
-  const formSubmitHandler = (e) => {
+  const formSubmitHandler = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (password.trim() === "") return toast.error("Password is required");
     // if (password !== confirmPassword)
     //   return toast.error("Passwords don't match");
 
+    if (!userId || !token) return toast.error("This reset link is not valid");
     dispatch(resetPassword(password, { userId, token }));
   };
 
