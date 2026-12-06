@@ -6,63 +6,14 @@ import { useSelector, useDispatch } from "react-redux";
 import { createPost } from "../../redux/apiCalls/postApiCall";
 import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
 import { formatDate } from "../../lib/formatDate";
+import WritingLine from "../../components/ui/WritingLine";
+import { readDraft, useDraftAutosave } from "../../hooks/useDraftAutosave";
 import type { AppDispatch, RootState } from "../../types";
 
 const DRAFT_KEY = "blog-draft-v1";
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-const MAX_STORED_IMAGE = 1.4 * 1024 * 1024;
 
-// A textarea that grows with what is written in it, so the page reads
-// like a finished post instead of a box with a scrollbar.
-interface WritingLineProps {
-  value: string;
-  onChange: (event: ChangeEvent<HTMLTextAreaElement>) => void;
-  className?: string;
-  placeholder?: string;
-  autoFocus?: boolean;
-}
-
-interface Draft {
-  title: string;
-  excerpt: string;
-  description: string;
-  category: string;
-  savedAt: number;
-  image?: string;
-}
-
-type SaveState = "idle" | "saving" | "saved";
 type FieldErrors = Record<string, string>;
-
-const WritingLine = ({
-  value,
-  onChange,
-  className,
-  placeholder,
-  autoFocus,
-}: WritingLineProps) => {
-  const ref = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.height = "auto";
-    el.style.height = `${el.scrollHeight}px`;
-  }, [value]);
-
-  return (
-    <textarea
-      ref={ref}
-      rows={1}
-      className={className}
-      placeholder={placeholder}
-      value={value}
-      onChange={onChange}
-      autoFocus={autoFocus}
-      spellCheck="true"
-    />
-  );
-};
 
 const CreatePost = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -85,7 +36,6 @@ const CreatePost = () => {
   const [coverError, setCoverError] = useState("");
   const [uploadProgress, setUploadProgress] = useState<number | null>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [saveState, setSaveState] = useState<SaveState>("idle");
   const [restored, setRestored] = useState(false);
 
   const fileInput = useRef<HTMLInputElement>(null);
@@ -108,55 +58,24 @@ const CreatePost = () => {
 
   // ---------- draft autosave ----------
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(DRAFT_KEY);
-      if (!raw) {
-        hydrated.current = true;
-        return;
-      }
-      const draft = JSON.parse(raw);
-      if (draft && (draft.title || draft.description || draft.excerpt)) {
-        setTitle(draft.title || "");
-        setExcerpt(draft.excerpt || "");
-        setDescription(draft.description || "");
-        setCategory(draft.category || "");
-        if (draft.image) setPreviewImage(draft.image);
-        setRestored(true);
-      }
-    } catch (error) {
-      localStorage.removeItem(DRAFT_KEY);
+    const draft = readDraft(DRAFT_KEY);
+    if (draft) {
+      setTitle(draft.title || "");
+      setExcerpt(draft.excerpt || "");
+      setDescription(draft.description || "");
+      setCategory(draft.category || "");
+      if (draft.image) setPreviewImage(draft.image);
+      setRestored(true);
     }
     hydrated.current = true;
   }, []);
 
-  useEffect(() => {
-    if (!hydrated.current) return;
-    if (!title && !description && !excerpt && !category) {
-      localStorage.removeItem(DRAFT_KEY);
-      setSaveState("idle");
-      return;
-    }
-    setSaveState("saving");
-    const timer = setTimeout(() => {
-      try {
-        const draft: Draft = {
-          title,
-          excerpt,
-          description,
-          category,
-          savedAt: Date.now(),
-        };
-        if (previewImage && previewImage.length < MAX_STORED_IMAGE) {
-          draft.image = previewImage;
-        }
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-        setSaveState("saved");
-      } catch (error) {
-        setSaveState("idle");
-      }
-    }, 600);
-    return () => clearTimeout(timer);
-  }, [title, excerpt, description, category, previewImage]);
+  const saveState = useDraftAutosave({
+    key: DRAFT_KEY,
+    enabled: hydrated.current,
+    values: { title, excerpt, description, category },
+    image: previewImage,
+  });
 
   // ---------- cover image ----------
   const acceptFile = (selectedFile: File | null | undefined) => {
