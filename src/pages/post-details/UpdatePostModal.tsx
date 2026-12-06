@@ -145,7 +145,7 @@ const UpdatePostModal = ({ setUpdatePost, post }: UpdatePostModalProps) => {
               >
                 Cancel
               </button>
-              <button type="submit" className="update-btn" disabled={loading}>
+              <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-pill border border-solid border-accent bg-accent px-[22px] text-[15px] font-semibold text-white transition-colors hover:border-accent-ink hover:bg-accent-ink active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50" disabled={loading}>
                 {loading ? (
                   <>
                     <div className="loading-spinner"></div>

@@ -56,7 +56,7 @@ const UsersTable = () => {
         {/* Header */}
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4 max-[820px]:flex-col max-[820px]:items-start">
           <div className="header-content">
-            <h1 className="text-[24px] tracking-[-0.03em]">
+            <h1 className="inline-flex items-center gap-2 text-[24px] tracking-[-0.03em]">
               <i className="bi bi-people"></i>
               Users Management
             </h1>

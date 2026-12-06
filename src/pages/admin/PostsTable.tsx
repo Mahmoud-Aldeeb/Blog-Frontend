@@ -54,14 +54,14 @@ const PostsTable = () => {
         {/* Header */}
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4 max-[820px]:flex-col max-[820px]:items-start">
           <div className="header-content">
-            <h1 className="text-[24px] tracking-[-0.03em]">
+            <h1 className="inline-flex items-center gap-2 text-[24px] tracking-[-0.03em]">
               <i className="bi bi-journal-text"></i>
               Posts Management
             </h1>
             <p className="mt-[3px] text-[14px] text-muted">Manage and monitor all posts</p>
           </div>
           <div className="header-actions">
-            <Link to="/posts/create-post" className="create-btn">
+            <Link to="/posts/create-post" className="inline-flex h-11 items-center justify-center gap-2 rounded-pill border border-solid border-accent bg-accent px-[22px] text-[15px] font-semibold text-white transition-colors hover:border-accent-ink hover:bg-accent-ink active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 h-10 px-[18px] text-[14px]">
               <i className="bi bi-plus-circle"></i>
               New Post
             </Link>

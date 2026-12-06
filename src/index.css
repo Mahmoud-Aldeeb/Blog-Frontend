@@ -240,19 +240,14 @@ html::-webkit-scrollbar-thumb {
 /* ---------- buttons ---------- */
 
 .btn,
-.form-btn,
-.create-btn,
 .submit-btn,
 .action-btn,
-.update-btn,
 .save-btn,
 .delete-account-btn,
-.submit-comment-btn,
 .pagination-btn,
 .page-number,
 .hero-btn,
 .read-more-btn,
-.create-first-btn,
 .refresh-btn,
 .cancel-btn,
 .view-btn,
@@ -262,22 +257,14 @@ html::-webkit-scrollbar-thumb {
 .edit-btn,
 .profile-action-btn,
 .like-btn,
-.create-btn,
 .upload-submit-btn,
 .modal-close-btn,
 .password-toggle {
 
   font-family: var(--font-ui);
 }
+.submit-btn {
 
-.btn-primary,
-.form-btn,
-.create-btn,
-.submit-btn,
-.update-btn,
-.submit-comment-btn,
-.hero-btn.create-btn,
-.create-first-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -291,32 +278,6 @@ html::-webkit-scrollbar-thumb {
   font-weight: 600;
   border: 1px solid var(--accent);
   transition: background 0.15s ease, transform 0.06s ease, opacity 0.15s ease;
-}
-
-.btn-primary:hover,
-.form-btn:hover,
-.create-btn:hover,
-.submit-btn:hover,
-.update-btn:hover,
-.submit-comment-btn:hover,
-.hero-btn.create-btn:hover,
-.create-first-btn:hover {
-  background: var(--accent-ink);
-  border-color: var(--accent-ink);
-}
-
-.btn-primary:active,
-.form-btn:active,
-.create-btn:active {
-  transform: translateY(1px);
-}
-
-.btn-primary:disabled,
-.form-btn:disabled,
-.create-btn:disabled,
-.submit-comment-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .btn-secondary,
@@ -574,11 +535,6 @@ html::-webkit-scrollbar-thumb {
   border: solid #fff;
   border-width: 0 2px 2px 0;
   transform: rotate(42deg);
-}
-
-.form .form-btn {
-  width: 100%;
-  margin-top: 4px;
 }
 
 .form-divider {
@@ -1117,12 +1073,6 @@ html::-webkit-scrollbar-thumb {
   font-size: 13px;
   background: var(--chip);
   border-color: transparent;
-}
-
-.submit-comment-btn {
-  height: 40px;
-  padding: 0 18px;
-  font-size: 14px;
 }
 
 .comments-list {
@@ -1764,6 +1714,12 @@ html::-webkit-scrollbar-thumb {
   flex: none;
 }
 
+.sidebar-logo .logo-text {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
 .sidebar-logo .logo-text h3 {
   font-size: 14.5px;
   font-weight: 700;
@@ -2110,12 +2066,6 @@ html::-webkit-scrollbar-thumb {
 
 /* admin tables */
 
-.create-btn {
-  height: 40px;
-  font-size: 14px;
-  padding: 0 18px;
-}
-
 .search-input {
   height: 40px;
   width: 280px;
@@ -2318,11 +2268,6 @@ html::-webkit-scrollbar-thumb {
 .delete-selected-btn {
   height: 34px;
   font-size: 13px;
-}
-
-.create-first-btn {
-  height: 40px;
-  font-size: 14px;
 }
 
 /* ---------- modals ---------- */
