@@ -7,6 +7,15 @@ export interface PostImage {
   dimensions?: { width: number; height: number };
 }
 
+/** One page of post search results. */
+export interface SearchResults {
+  query: string;
+  results: Post[];
+  total: number;
+  page: number;
+  hasMore: boolean;
+}
+
 export interface Post {
   _id: string;
   title: string;

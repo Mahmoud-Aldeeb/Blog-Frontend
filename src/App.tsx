@@ -27,6 +27,7 @@ import type { AuthUser } from "./types";
 import VerifyEmail from "./pages/verify-email/VerifyEmail";
 import Footer from "./components/layout/Footer";
 import Notifications from "./pages/notifications/Notifications";
+import SearchPage from "./pages/search/SearchPage";
 import { PostOverlayProvider } from "./components/posts/PostOverlay";
 import { ComposerProvider } from "./components/composer/ComposerContext";
 import ComposeRoute from "./components/composer/ComposeRoute";
@@ -64,6 +65,7 @@ function App() {
           element={<ResetPassword />}
         />
         <Route path="/following" element={<FollowingPage />} />
+        <Route path="/search" element={<SearchPage />} />
         <Route
           path="/notifications"
           element={user ? <Notifications /> : <Navigate to="/login" />}

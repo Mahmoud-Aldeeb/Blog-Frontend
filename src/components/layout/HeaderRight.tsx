@@ -21,6 +21,9 @@ const HeaderRight = () => {
 
   return (
     <div className="flex flex-none items-center gap-[10px] max-[820px]:gap-2">
+      <Link to="/search" className="bell" aria-label="Search posts" title="Search">
+        <i className="bi bi-search"></i>
+      </Link>
       {user ? (
         <>
           <Link

@@ -1,5 +1,5 @@
 import { authConfig, http, uploadConfig } from "./http";
-import type { PeoplePage, Post, PostQuery } from "../types";
+import type { PeoplePage, Post, PostQuery, SearchResults } from "../types";
 
 /** How many posts a feed request returns. */
 export const POST_PER_PAGE = 6;
@@ -10,6 +10,13 @@ export const fetchPostsPage = async (query: PostQuery): Promise<Post[]> => {
   if (query.pageNumber) params.set("pageNumber", String(query.pageNumber));
   if (query.category) params.set("category", query.category);
   const { data } = await http.get<Post[]>(`/api/posts?${params.toString()}`);
+  return data;
+};
+
+/** One page of post search results: title, body or writer name. */
+export const fetchSearchPage = async (q: string, pageNumber: number): Promise<SearchResults> => {
+  const params = new URLSearchParams({ q, pageNumber: String(pageNumber) });
+  const { data } = await http.get<SearchResults>(`/api/posts/search?${params.toString()}`);
   return data;
 };
 

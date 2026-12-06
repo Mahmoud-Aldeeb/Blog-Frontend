@@ -1,6 +1,6 @@
 export type { User, AuthUser, ProfilePhoto } from "./user";
 export type { GoogleLoginResult } from "./auth";
-export type { Post, PostImage, Comment, Category } from "./post";
+export type { Post, PostImage, Comment, Category, SearchResults } from "./post";
 export type {
   ApiErrorBody,
   AppNotification,
