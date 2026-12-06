@@ -23,6 +23,8 @@ const PostDetails = () => {
   // const post = posts.find((p) => p._id === parseInt(id));
 
   const [updatePost, setUpdatePost] = useState(false);
+  const wordCount = post?.description ? post.description.trim().split(/\s+/).length : 0;
+  const readTime = Math.max(1, Math.round(wordCount / 200));
   const [file, setFile] = useState(null);
   // const [likes, setLikes] = useState(post.likes?.length || 0);
   // const [isLiked, setIsLiked] = useState(false);
@@ -132,7 +134,7 @@ const PostDetails = () => {
               </div>
               <div className="post-read-time">
                 <i className="bi bi-clock"></i>
-                <span>5 min read</span>
+                <span>{readTime} min read</span>
               </div>
             </div>
 
@@ -157,41 +159,35 @@ const PostDetails = () => {
 
           {/* Post Description */}
           <div className="post-description">
-            <h1 className="post-title">Title: {post?.title}</h1>
-            <p>{post?.description}</p>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt
-              quis a omnis aut sit earum atque eveniet ratione sint animi illo
-              id accusamus obcaecati dolore voluptatibus aperiam qui, provident
-              fuga? Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-            </p>
-            <p>
-              Quibusdam neque odit soluta? Fugiat, dolores! Laboriosam rem quod,
-              explicabo similique aliquam unde sed vel distinctio, fugiat ab
-              aperiam odio nesciunt quas?
-            </p>
+            <h1 className="post-title">{post?.title}</h1>
+            {post?.description
+              ?.split("\n")
+              .filter((paragraph) => paragraph.trim() !== "")
+              .map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
           </div>
 
           {/* Post Actions */}
           <div className="post-actions">
             <div className="like-section">
-              {user && (
-                <button
-                  className={`like-btn ${
-                    post?.likes.includes(user?._id) ? "liked" : ""
+              <button
+                className={`like-btn ${
+                  user && post?.likes?.includes(user?._id) ? "liked" : ""
+                }`}
+                onClick={() =>
+                  user ? dispatch(toggleLikePost(post?._id)) : navigate("/login")
+                }
+              >
+                <i
+                  className={`bi ${
+                    user && post?.likes?.includes(user?._id)
+                      ? "bi-heart-fill"
+                      : "bi-heart"
                   }`}
-                  onClick={() => dispatch(toggleLikePost(post?._id))}
-                >
-                  <i
-                    className={`bi ${
-                      post?.likes.includes(user?._id)
-                        ? "bi-heart-fill"
-                        : "bi-heart"
-                    }`}
-                  ></i>
-                  <span>{post?.likes.length} Likes</span>
-                </button>
-              )}
+                ></i>
+                <span>{post?.likes?.length || 0} Likes</span>
+              </button>
 
               {/* <div className="share-section">
                 <span>Share:</span>

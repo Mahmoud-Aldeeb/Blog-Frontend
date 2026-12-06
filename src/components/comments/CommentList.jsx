@@ -4,6 +4,7 @@ import UpdateCommentModal from "./UpdateCommentModal";
 import swal from "sweetalert";
 import { formatDistanceToNow } from "date-fns";
 import { useSelector, useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import {
   deleteComment,
   toggleLikeComment,
@@ -11,6 +12,7 @@ import {
 
 const CommentList = ({ comments }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const { user } = useSelector((state) => state.auth);
 
@@ -97,22 +99,23 @@ const CommentList = ({ comments }) => {
 
                 <div className="comment-actions">
                   <button
-                    // className={`like-btn ${
-                    //   comment.likes.length === 0 ? "liked" : ""
-                    // }`}
                     className={`like-btn ${
-                      comment?.likes.includes(user?._id) ? "liked" : ""
+                      user && comment?.likes?.includes(user?._id) ? "liked" : ""
                     }`}
-                    onClick={() => dispatch(toggleLikeComment(comment?._id))}
+                    onClick={() =>
+                      user
+                        ? dispatch(toggleLikeComment(comment?._id))
+                        : navigate("/login")
+                    }
                   >
                     <i
                       className={`bi ${
-                        comment?.likes.includes(user?._id)
+                        user && comment?.likes?.includes(user?._id)
                           ? "bi-heart-fill"
                           : "bi-heart"
                       }`}
                     ></i>
-                    <span>{comment?.likes.length} Likes</span>
+                    <span>{comment?.likes?.length || 0} Likes</span>
                   </button>
 
                   {/* <button

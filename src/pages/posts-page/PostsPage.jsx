@@ -7,7 +7,7 @@ import Pagination from "../../components/pagination/Pagination";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchPosts, getPostsCount } from "../../redux/apiCalls/postApiCall";
 
-const POST_PER_PAGE = 3;
+const POST_PER_PAGE = 6;
 const PostsPage = () => {
   const dispatch = useDispatch();
   const [currentPage, setCurrentPage] = useState(1);
@@ -27,7 +27,7 @@ const PostsPage = () => {
 
   useEffect(() => {
     dispatch(getPostsCount());
-  });
+  }, [dispatch]);
 
   if (loading) {
     return (
