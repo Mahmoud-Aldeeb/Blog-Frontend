@@ -73,18 +73,14 @@ const Register = () => {
       <div className="form-container">
         <div className="form-header">
           <div className="form-brand">
-            <div className="brand-icon">
-              <i className="fas fa-user-plus"></i>
-            </div>
+            <div className="brand-icon">B</div>
             <div className="brand-text">
-              <h1>SecureAuth</h1>
-              <p>Enterprise Security Platform</p>
+              <h1>Blog</h1>
+              <p>Notes from real projects</p>
             </div>
           </div>
-          <h2 className="form-title">Create Account</h2>
-          <p className="form-subtitle">
-            Join our platform and unlock exclusive features
-          </p>
+          <h2 className="form-title">Create your account</h2>
+          <p className="form-subtitle">Free. It takes a minute.</p>
         </div>
 
         <form onSubmit={formSubmitHandler} className="form">
@@ -94,7 +90,7 @@ const Register = () => {
             </label>
             <div className="form-input-wrapper">
               <div className="form-input-icon">
-                <i className="fas fa-user"></i>
+                <i className="bi bi-person"></i>
               </div>
               <input
                 onChange={(e) => setUsername(e.target.value)}
@@ -113,7 +109,7 @@ const Register = () => {
             </label>
             <div className="form-input-wrapper">
               <div className="form-input-icon">
-                <i className="fas fa-envelope"></i>
+                <i className="bi bi-envelope"></i>
               </div>
               <input
                 onChange={(e) => setEmail(e.target.value)}
@@ -132,7 +128,7 @@ const Register = () => {
             </label>
             <div className="form-input-wrapper">
               <div className="form-input-icon">
-                <i className="fas fa-lock"></i>
+                <i className="bi bi-lock"></i>
               </div>
               <input
                 onChange={(e) => setPassword(e.target.value)}
@@ -147,7 +143,7 @@ const Register = () => {
                 className="password-toggle"
                 onClick={() => setShowPassword(!showPassword)}
               >
-                <i className={`fas fa-eye${showPassword ? "" : "-slash"}`}></i>
+                <i className={`bi bi-eye${showPassword ? "" : "-slash"}`}></i>
               </button>
             </div>
           </div>
@@ -158,7 +154,7 @@ const Register = () => {
             </label>
             <div className="form-input-wrapper">
               <div className="form-input-icon">
-                <i className="fas fa-lock"></i>
+                <i className="bi bi-lock"></i>
               </div>
               <input
                 onChange={(e) => setConfirmPassword(e.target.value)}
@@ -182,20 +178,14 @@ const Register = () => {
                 }`}
               ></div>
               <span>
-                I agree to the{" "}
-                <Link to="/terms" style={{ color: "#4ecdc4" }}>
-                  Terms & Conditions
-                </Link>{" "}
-                and{" "}
-                <Link to="/privacy" style={{ color: "#4ecdc4" }}>
-                  Privacy Policy
-                </Link>
+                I agree to the <Link to="/terms">Terms &amp; Conditions</Link>{" "}
+                and <Link to="/privacy">Privacy Policy</Link>
               </span>
             </div>
           </div>
 
           <button type="submit" className="form-btn">
-            <i className="fas fa-user-plus"></i> Create Account
+            Create account
           </button>
 
           <div className="form-divider">
@@ -204,10 +194,10 @@ const Register = () => {
 
           {/* <div className="social-login">
             <button type="button" className="social-btn google">
-              <i className="fab fa-google"></i> Google
+              <i className="bi bi-google"></i> Google
             </button>
             <button type="button" className="social-btn github">
-              <i className="fab fa-github"></i> GitHub
+              <i className="bi bi-github"></i> GitHub
             </button>
           </div> */}
         </form>
@@ -220,14 +210,19 @@ const Register = () => {
             />
           ) : (
             <div className="google-loading-placeholder">
-              <i className="fas fa-spinner fa-spin"></i>
+              <i className="bi bi-arrow-repeat"></i>
               Loading Google authentication...
             </div>
           )}
         </div>
 
+        <p className="form-note">
+          Your email is only used to verify the account. It is never shown on
+          your profile or on your posts.
+        </p>
+
         <div className="form-footer">
-          Already have an account? <Link to="/login">Sign In</Link>
+          Already have an account? <Link to="/login">Sign in</Link>
         </div>
       </div>
     </div>

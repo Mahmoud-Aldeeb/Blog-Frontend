@@ -4,6 +4,8 @@ import AddComment from "../../components/comments/AddComment";
 import CommentList from "../../components/comments/CommentList";
 import "./post-details.css";
 import UpdatePostModal from "./UpdatePostModal";
+import { SkeletonFeed } from "../../components/ui/States";
+import { formatDate } from "../../utils/formatDate";
 import { toast } from "react-toastify";
 import swal from "sweetalert";
 import { useSelector, useDispatch } from "react-redux";
@@ -74,6 +76,19 @@ const PostDetails = () => {
   //   }
   // };
 
+  if (!post) {
+    return (
+      <div className="post-details-wrapper page-wrapper">
+        <div className="post-hero-section">
+          <div className="post-image-container" />
+        </div>
+        <div className="post-content-container">
+          <SkeletonFeed count={1} />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="post-details-wrapper page-wrapper">
       <div className="post-details-container">
@@ -130,7 +145,7 @@ const PostDetails = () => {
             <div className="post-meta">
               <div className="post-date">
                 <i className="bi bi-calendar3"></i>
-                <span>{new Date(post?.createdAt).toDateString()}</span>
+                <span>{formatDate(post?.createdAt)}</span>
               </div>
               <div className="post-read-time">
                 <i className="bi bi-clock"></i>
@@ -140,10 +155,16 @@ const PostDetails = () => {
 
             <div className="author-section">
               <div className="author-avatar">
-                <img
-                  src={post?.user?.profilePhoto?.url}
-                  alt={post?.user.username}
-                />
+                {post?.user?.profilePhoto?.url ? (
+                  <img
+                    src={post.user.profilePhoto.url}
+                    alt={post?.user?.username}
+                  />
+                ) : (
+                  <span className="author-avatar-fallback">
+                    {(post?.user?.username || "?").charAt(0).toUpperCase()}
+                  </span>
+                )}
               </div>
               <div className="author-info">
                 <Link
@@ -152,7 +173,9 @@ const PostDetails = () => {
                 >
                   {post?.user.username}
                 </Link>
-                <span className="author-bio">Writer & Content Creator</span>
+                <span className="author-bio">
+                  {post?.user?.bio || "Writes on Blog"}
+                </span>
               </div>
             </div>
           </div>
@@ -240,19 +263,6 @@ const PostDetails = () => {
         <CommentList comments={post?.comments} />
       </div>
 
-      {/* Related Posts Section */}
-      <div className="related-posts-section">
-        <div className="section-header">
-          <h3 className="section-title">
-            <i className="bi bi-newspaper"></i>
-            You Might Also Like
-          </h3>
-          <Link to="/posts" className="view-all-link">
-            View All
-            <i className="bi bi-arrow-right"></i>
-          </Link>
-        </div>
-      </div>
 
       {updatePost && (
         <UpdatePostModal post={post} setUpdatePost={setUpdatePost} />

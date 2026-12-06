@@ -51,17 +51,15 @@ const Login = () => {
       <div className="form-container">
         <div className="form-header">
           <div className="form-brand">
-            <div className="brand-icon">
-              <i className="fas fa-lock"></i>
-            </div>
+            <div className="brand-icon">B</div>
             <div className="brand-text">
-              <h1>SecureAuth</h1>
-              <p>Enterprise Security Platform</p>
+              <h1>Blog</h1>
+              <p>Notes from real projects</p>
             </div>
           </div>
-          <h2 className="form-title">Welcome Back</h2>
+          <h2 className="form-title">Welcome back</h2>
           <p className="form-subtitle">
-            Sign in to access your dashboard and manage your account
+            Sign in to like posts, reply and publish your own.
           </p>
         </div>
 
@@ -72,7 +70,7 @@ const Login = () => {
             </label>
             <div className="form-input-wrapper">
               <div className="form-input-icon">
-                <i className="fas fa-envelope"></i>
+                <i className="bi bi-envelope"></i>
               </div>
               <input
                 onChange={(e) => setEmail(e.target.value)}
@@ -91,7 +89,7 @@ const Login = () => {
             </label>
             <div className="form-input-wrapper">
               <div className="form-input-icon">
-                <i className="fas fa-key"></i>
+                <i className="bi bi-key"></i>
               </div>
               <input
                 onChange={(e) => setPassword(e.target.value)}
@@ -106,7 +104,7 @@ const Login = () => {
                 className="password-toggle"
                 onClick={() => setShowPassword(!showPassword)}
               >
-                <i className={`fas fa-eye${showPassword ? "" : "-slash"}`}></i>
+                <i className={`bi bi-eye${showPassword ? "" : "-slash"}`}></i>
               </button>
             </div>
           </div>
@@ -127,7 +125,7 @@ const Login = () => {
           </div>
 
           <button type="submit" className="form-btn">
-            <i className="fas fa-sign-in-alt"></i> Sign In
+            Sign in
           </button>
         </form>
         <div className="social-login ">
@@ -139,14 +137,14 @@ const Login = () => {
             />
           ) : (
             <div className="google-loading-placeholder">
-              <i className="fas fa-spinner fa-spin"></i>
+              <i className="bi bi-arrow-repeat"></i>
               Loading Google authentication...
             </div>
           )}
         </div>
 
         <div className="form-footer">
-          Don't have an account? <Link to="/register">Create Account</Link>
+          Don't have an account? <Link to="/register">Create an account</Link>
         </div>
       </div>
     </div>

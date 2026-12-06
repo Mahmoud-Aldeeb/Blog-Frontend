@@ -151,7 +151,7 @@ const GoogleLoginButton = ({ mode = "login", onSuccess, onError }) => {
       >
         {isLoading ? (
           <div className="google-loading">
-            <i className="fas fa-spinner fa-spin"></i>
+            <i className="bi bi-arrow-repeat"></i>
             Signing in... Please wait
           </div>
         ) : !sdkStatus.loaded ? (
@@ -195,7 +195,7 @@ const GoogleLoginButton = ({ mode = "login", onSuccess, onError }) => {
       {/* Error message */}
       {error && (
         <div className="google-error-message">
-          <i className="fas fa-exclamation-circle"></i>
+          <i className="bi bi-exclamation-circle"></i>
           {error}
         </div>
       )}

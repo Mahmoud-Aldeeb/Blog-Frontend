@@ -40,7 +40,7 @@ const ResetPassword = () => {
           <div className="form-header">
             <div className="form-brand">
               <div className="brand-icon">
-                <i className="fas fa-lock"></i>
+                <i className="bi bi-lock"></i>
               </div>
               <div className="brand-text">
                 <h1>SecureAuth</h1>
@@ -60,7 +60,7 @@ const ResetPassword = () => {
               </label>
               <div className="form-input-wrapper">
                 <div className="form-input-icon">
-                  <i className="fas fa-lock"></i>
+                  <i className="bi bi-lock"></i>
                 </div>
                 <input
                   onChange={(e) => setPassword(e.target.value)}
@@ -76,7 +76,7 @@ const ResetPassword = () => {
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   <i
-                    className={`fas fa-eye${showPassword ? "" : "-slash"}`}
+                    className={`bi bi-eye${showPassword ? "" : "-slash"}`}
                   ></i>
                 </button>
               </div>
@@ -88,7 +88,7 @@ const ResetPassword = () => {
               </label>
               <div className="form-input-wrapper">
                 <div className="form-input-icon">
-                  <i className="fas fa-lock"></i>
+                  <i className="bi bi-lock"></i>
                 </div>
                 <input
                   onChange={(e) => setConfirmPassword(e.target.value)}
@@ -102,7 +102,7 @@ const ResetPassword = () => {
             </div> */}
 
             <button type="submit" className="form-btn">
-              <i className="fas fa-check-circle"></i> Reset Password
+              <i className="bi bi-check-circle"></i> Reset Password
             </button>
           </form>
 

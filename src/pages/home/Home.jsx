@@ -39,13 +39,19 @@ const Home = () => {
       <div className="home-wrapper page-wrapper">
         <ErrorBoundary>
           {/* Hero Section */}
-          <Hero />
+          <Hero featured={posts?.[0]} />
 
           {/* Stats Section */}
           <Stats />
 
           {/* Posts List */}
           <div className="post-list">
+            <div className="section-header">
+              <h2 className="section-title">Latest</h2>
+              <p className="section-subtitle">
+                The newest posts from the writers here
+              </p>
+            </div>
             <PostList posts={posts} />
           </div>
 

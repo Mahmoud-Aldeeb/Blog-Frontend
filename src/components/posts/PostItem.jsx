@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "./PostItem.css";
+import { formatDate } from "../../utils/formatDate";
 
 const PostItem = ({ post, username, userId }) => {
   const profileLink = userId
@@ -64,7 +65,7 @@ const PostItem = ({ post, username, userId }) => {
             </div>
             <div className="post-date">
               <i className="bi bi-calendar3"></i>
-              <span>{new Date(post?.createdAt).toDateString()}</span>
+              <span>{formatDate(post?.createdAt)}</span>
             </div>
           </div>
 

@@ -25,6 +25,7 @@ import ResetPassword from "./pages/forms/ResetPassword";
 import NotFound from "./pages/not-found/NotFound";
 import { useSelector } from "react-redux";
 import VerifyEmail from "./pages/verify-email/VerifyEmail";
+import Footer from "./components/footer/Footer";
 
 function App() {
   const { user } = useSelector((state) => state.auth);
@@ -85,6 +86,7 @@ function App() {
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <Footer />
     </Router>
   );
 }

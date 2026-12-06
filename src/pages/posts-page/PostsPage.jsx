@@ -6,23 +6,27 @@ import Sidebar from "../../components/sidebar/Sidebar";
 import Pagination from "../../components/pagination/Pagination";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchPosts, getPostsCount } from "../../redux/apiCalls/postApiCall";
+import { SkeletonFeed, ErrorState } from "../../components/ui/States";
 
 const POST_PER_PAGE = 6;
 const PostsPage = () => {
   const dispatch = useDispatch();
   const [currentPage, setCurrentPage] = useState(1);
-  const { postsCount, posts } = useSelector((state) => state.post);
+  const { postsCount, posts, error } = useSelector((state) => state.post);
   // const [filteredPosts, setFilteredPosts] = useState(posts);
   const [loading, setLoading] = useState(true);
   const pages = Math.ceil(postsCount / POST_PER_PAGE);
 
   useEffect(() => {
+    setLoading(true);
     dispatch(fetchPosts(currentPage));
     window.scrollTo(0, 0);
 
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       setLoading(false);
-    }, 500);
+    }, 400);
+
+    return () => clearTimeout(timer);
   }, [currentPage, dispatch]);
 
   useEffect(() => {
@@ -31,9 +35,45 @@ const PostsPage = () => {
 
   if (loading) {
     return (
-      <div className="posts-loading-container">
-        <div className="loading-spinner"></div>
-        <p>Loading posts...</p>
+      <div className="posts-page-wrapper page-wrapper">
+        <div className="posts-page-header">
+          <div className="header-content">
+            <h1 className="page-title">All posts</h1>
+            <p className="page-subtitle">
+              Discover amazing content from our community of writers
+            </p>
+          </div>
+        </div>
+        <div className="posts-page-container">
+          <div className="main-content">
+            <SkeletonFeed count={4} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="posts-page-wrapper page-wrapper">
+        <div className="posts-page-header">
+          <div className="header-content">
+            <h1 className="page-title">All posts</h1>
+            <p className="page-subtitle">
+              Discover amazing content from our community of writers
+            </p>
+          </div>
+        </div>
+        <div className="posts-page-container">
+          <div className="main-content">
+            <ErrorState
+              title="We couldn't load the posts"
+              body="The server did not answer. Your connection looks fine, so it is on our side."
+              note="Nothing was lost. Every post is still saved."
+              onRetry={() => dispatch(fetchPosts(currentPage))}
+            />
+          </div>
+        </div>
       </div>
     );
   }
@@ -42,13 +82,13 @@ const PostsPage = () => {
     <div className="posts-page-wrapper page-wrapper">
       <div className="posts-page-header">
         <div className="header-content">
-          <h1 className="page-title">All Posts</h1>
+          <h1 className="page-title">All posts</h1>
           <p className="page-subtitle">
             Discover amazing content from our community of writers
           </p>
           <div className="posts-count">
             <i className="bi bi-journal-text"></i>
-            <span>{postsCount} Posts Available</span>
+            <span>{postsCount} posts</span>
           </div>
         </div>
 

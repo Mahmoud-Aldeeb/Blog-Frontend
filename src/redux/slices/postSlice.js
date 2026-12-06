@@ -7,6 +7,7 @@ const postSlice = createSlice({
     postsCount: null,
     postsCate: [],
     loading: false,
+    error: null,
     isPostCreated: false,
     post: null,
   },
@@ -25,6 +26,13 @@ const postSlice = createSlice({
     },
     clearLoading(state) {
       state.loading = false;
+    },
+    setError(state, action) {
+      state.error = action.payload;
+      state.loading = false;
+    },
+    clearError(state) {
+      state.error = null;
     },
     setIsPostsCreated(state) {
       state.isPostCreated = true;

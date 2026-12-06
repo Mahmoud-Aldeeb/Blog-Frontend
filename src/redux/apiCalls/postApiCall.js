@@ -6,10 +6,14 @@ import { toast } from "react-toastify";
 export function fetchPosts(pageNumber) {
   return async (dispatch) => {
     try {
+      dispatch(postActions.clearError());
       const { data } = await request.get(`/api/posts?pageNumber=${pageNumber}`);
 
       dispatch(postActions.setPosts(data));
     } catch (error) {
+      dispatch(
+        postActions.setError(error.response?.data?.message || "load-failed")
+      );
       toast.error(error.response?.data?.message);
     }
   };

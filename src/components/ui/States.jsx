@@ -1,0 +1,61 @@
+// Shared loading, empty and error blocks so every page fails the same way.
+
+export const SkeletonFeed = ({ count = 2 }) => (
+  <div className="skeleton-feed" aria-hidden="true">
+    {Array.from({ length: count }).map((_, i) => (
+      <div className="skeleton-card" key={i}>
+        <div className="skeleton-cover" />
+        <div className="skeleton-body">
+          <div className="skeleton-row">
+            <div className="skeleton-avatar" />
+            <div className="skeleton-line" style={{ width: "38%" }} />
+          </div>
+          <div className="skeleton-line" style={{ width: "82%", height: 18 }} />
+          <div className="skeleton-line" style={{ width: "94%" }} />
+          <div className="skeleton-line" style={{ width: "64%" }} />
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+export const EmptyState = ({
+  icon = "bi-journal-x",
+  title = "Nothing here yet",
+  body = "",
+  action = null,
+  note = "",
+}) => (
+  <div className="state-block">
+    <div className="state-icon">
+      <i className={`bi ${icon}`} />
+    </div>
+    <h3>{title}</h3>
+    {body ? <p>{body}</p> : null}
+    {action ? <div className="state-actions">{action}</div> : null}
+    {note ? <div className="state-note">{note}</div> : null}
+  </div>
+);
+
+export const ErrorState = ({
+  title = "We couldn't load this page",
+  body = "The server did not answer. Your connection looks fine, so it is on our side.",
+  onRetry = null,
+  note = "",
+}) => (
+  <div className="state-block">
+    <div className="state-icon">
+      <i className="bi bi-exclamation-triangle" />
+    </div>
+    <h3>{title}</h3>
+    <p>{body}</p>
+    {onRetry ? (
+      <div className="state-actions">
+        <button type="button" className="btn-primary" onClick={onRetry}>
+          Try again
+        </button>
+      </div>
+    ) : null}
+    {note ? <div className="state-note">{note}</div> : null}
+  </div>
+);

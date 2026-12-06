@@ -9,47 +9,27 @@ const Cta = () => {
       <div className="container">
         <div className="cta-content">
           <div className="cta-text">
-            <h2 className="cta-title">Ready to Share Your Story?</h2>
+            <h2 className="cta-title">Got something you just fixed?</h2>
             <p className="cta-description">
-              Join our community today and start creating amazing content. It's
-              free, easy, and fun!
+              Write it down while it is fresh. A short post saves the next
+              person the same afternoon.
             </p>
           </div>
           <div className="cta-buttons">
             <Link
               to="/register"
               className="btn btn-primary cta-btn"
-              aria-label="Join our community"
+              aria-label="Create an account"
             >
-              <span className="btn-icon">
-                <i className="bi bi-person-plus-fill"></i>
-              </span>
-              <span className="btn-text">Join Now</span>
+              <span className="btn-text">Create an account</span>
             </Link>
             <Link
-              to="/about"
+              to="/posts"
               className="btn btn-secondary cta-btn"
-              aria-label="Learn more about our community"
+              aria-label="Read the posts"
             >
-              <span className="btn-icon">
-                <i className="bi bi-info-circle-fill"></i>
-              </span>
-              <span className="btn-text">Learn More</span>
+              <span className="btn-text">Read the posts</span>
             </Link>
-          </div>
-        </div>
-
-        <div className="cta-decoration" aria-hidden="true">
-          <div className="cta-orbits">
-            <div className="orbit orbit-1">
-              <div className="orbit-dot dot-1"></div>
-            </div>
-            <div className="orbit orbit-2">
-              <div className="orbit-dot dot-2"></div>
-            </div>
-            <div className="orbit orbit-3">
-              <div className="orbit-dot dot-3"></div>
-            </div>
           </div>
         </div>
       </div>

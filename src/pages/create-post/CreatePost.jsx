@@ -94,9 +94,9 @@ const CreatePost = () => {
               <i className="bi bi-plus-circle-fill"></i>
             </div>
             <div className="header-content">
-              <h1 className="create-post-title">Create New Post</h1>
+              <h1 className="create-post-title">New post</h1>
               <p className="create-post-subtitle">
-                Share your thoughts with the community
+                Title, a cover, then what you learned.
               </p>
             </div>
           </div>
@@ -182,7 +182,7 @@ const CreatePost = () => {
                     <i className="bi bi-cloud-arrow-up"></i>
                   </div>
                   <div className="upload-text">
-                    <span className="upload-title">Click to upload</span>
+                    <span className="upload-title">Add a cover image</span>
                     <span className="upload-subtitle">
                       PNG, JPG, WEBP up to 5MB
                     </span>

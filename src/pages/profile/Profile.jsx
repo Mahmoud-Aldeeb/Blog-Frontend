@@ -106,6 +106,22 @@ const Profile = () => {
     });
   };
 
+  const profilePosts = profile?.posts || [];
+  const likesReceived = profilePosts.reduce(
+    (total, post) => total + (post?.likes?.length || 0),
+    0
+  );
+  const repliesReceived = profilePosts.reduce(
+    (total, post) => total + (post?.commentCount || 0),
+    0
+  );
+  const initials = (profile?.username || "?")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join("");
+
   return (
     <div className="profile-wrapper">
       <div className="profile-hero">
@@ -123,11 +139,15 @@ const Profile = () => {
             <div className="profile-header-section">
               <div className="profile-avatar-wrapper">
                 <div className="profile-avatar-container">
-                  <img
-                    src={preview || profile?.profilePhoto?.url || ""}
-                    alt="Profile Avatar"
-                    className="profile-avatar-image"
-                  />
+                  {preview || profile?.profilePhoto?.url ? (
+                    <img
+                      src={preview || profile?.profilePhoto?.url}
+                      alt="Profile Avatar"
+                      className="profile-avatar-image"
+                    />
+                  ) : (
+                    <span className="profile-avatar-initials">{initials}</span>
+                  )}
                   {user?._id === profile?._id && (
                     <form
                       onSubmit={formSubmitHandler}
@@ -185,17 +205,19 @@ const Profile = () => {
                   </div>
                 </div>
 
-                <p className="profile-bio">{profile?.bio}</p>
+                <p className="profile-bio">
+                  {profile?.bio || "No bio yet."}
+                </p>
 
                 <div className="profile-meta">
                   <div className="profile-meta-item">
-                    <i className="bi bi-envelope-fill"></i>
-                    <span>{profile?.email}</span>
-                  </div>
-                  <div className="profile-meta-item">
-                    <i className="bi bi-calendar-check-fill"></i>
+                    <i className="bi bi-calendar-check"></i>
                     <span>
-                      Joined {new Date(profile?.createdAt).toDateString()}
+                      Joined{" "}
+                      {new Date(profile?.createdAt).toLocaleDateString("en-GB", {
+                        month: "long",
+                        year: "numeric",
+                      })}
                     </span>
                   </div>
                 </div>
@@ -204,46 +226,23 @@ const Profile = () => {
 
             <div className="profile-stats">
               <div className="stat-card">
-                <div className="stat-icon">
-                  <i className="bi bi-file-text-fill"></i>
-                </div>
                 <div className="stat-content">
-                  {/* <span className="stat-number">{userData.stats.posts}</span> */}
-                  <span className="stat-label"> Posts</span>
+                  <span className="stat-number">{profilePosts.length}</span>
+                  <span className="stat-label">posts</span>
                 </div>
               </div>
 
               <div className="stat-card">
-                <div className="stat-icon">
-                  <i className="bi bi-people-fill"></i>
-                </div>
                 <div className="stat-content">
-                  <span className="stat-number">
-                    {/* {userData.stats.followers} */}
-                  </span>
-                  <span className="stat-label">Followers</span>
+                  <span className="stat-number">{likesReceived}</span>
+                  <span className="stat-label">likes received</span>
                 </div>
               </div>
 
               <div className="stat-card">
-                <div className="stat-icon">
-                  <i className="bi bi-person-check-fill"></i>
-                </div>
                 <div className="stat-content">
-                  <span className="stat-number">
-                    {/* {userData.stats.following} */}
-                  </span>
-                  <span className="stat-label">Following</span>
-                </div>
-              </div>
-
-              <div className="stat-card">
-                <div className="stat-icon">
-                  <i className="bi bi-heart-fill"></i>
-                </div>
-                <div className="stat-content">
-                  {/* <span className="stat-number">{userData.stats.likes}</span> */}
-                  <span className="stat-label">Likes</span>
+                  <span className="stat-number">{repliesReceived}</span>
+                  <span className="stat-label">replies received</span>
                 </div>
               </div>
             </div>
@@ -254,12 +253,9 @@ const Profile = () => {
       <div className="profile-posts-section">
         <div className="profile-container">
           <div className="section-header">
-            <h2 className="section-title">
-              <span className="title-text">My</span>
-              <span className="title-highlight">Posts</span>
-            </h2>
+            <h2 className="section-title">Posts</h2>
             <p className="section-subtitle">
-              Discover all my published posts and articles
+              Everything {profile?.username} has published
             </p>
           </div>
 

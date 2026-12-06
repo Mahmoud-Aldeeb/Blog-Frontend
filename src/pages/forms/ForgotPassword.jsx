@@ -23,7 +23,7 @@ const ForgotPassword = () => {
         <div className="form-header">
           <div className="form-brand">
             <div className="brand-icon">
-              <i className="fas fa-key"></i>
+              <i className="bi bi-key"></i>
             </div>
             <div className="brand-text">
               <h1>SecureAuth</h1>
@@ -43,7 +43,7 @@ const ForgotPassword = () => {
             </label>
             <div className="form-input-wrapper">
               <div className="form-input-icon">
-                <i className="fas fa-envelope"></i>
+                <i className="bi bi-envelope"></i>
               </div>
               <input
                 onChange={(e) => setEmail(e.target.value)}
@@ -57,7 +57,7 @@ const ForgotPassword = () => {
           </div>
 
           <button type="submit" className="form-btn">
-            <i className="fas fa-paper-plane"></i> Send Reset Link
+            <i className="bi bi-send"></i> Send Reset Link
           </button>
         </form>
 

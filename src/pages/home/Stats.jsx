@@ -86,8 +86,8 @@ const Stats = () => {
                 <LoadingSkeleton />
               ) : (
                 <>
-                  <h3 className="stat-number">{postsCount || 0}+</h3>
-                  <p className="stat-label">Published Posts</p>
+                  <h3 className="stat-number">{postsCount || 0}</h3>
+                  <p className="stat-label">posts</p>
                 </>
               )}
             </div>
@@ -110,8 +110,8 @@ const Stats = () => {
                 <LoadingSkeleton />
               ) : (
                 <>
-                  <h3 className="stat-number">{usersCountAll || 0}+</h3>
-                  <p className="stat-label">Active Users</p>
+                  <h3 className="stat-number">{usersCountAll || 0}</h3>
+                  <p className="stat-label">writers</p>
                 </>
               )}
             </div>
@@ -134,8 +134,8 @@ const Stats = () => {
                 <LoadingSkeleton />
               ) : (
                 <>
-                  <h3 className="stat-number">{categoriesCount || 0}+</h3>
-                  <p className="stat-label">Categories</p>
+                  <h3 className="stat-number">{categoriesCount || 0}</h3>
+                  <p className="stat-label">topics</p>
                 </>
               )}
             </div>
