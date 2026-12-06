@@ -13,15 +13,25 @@ const VerifyEmail = () => {
   const { userId, token } = useParams();
 
   useEffect(() => {
-    try {
+    let active = true;
+
+    const run = async () => {
       setIsLoading(true);
       setError(null);
-      dispatch(verifyEmail(userId, token));
-    } catch (err) {
-      setError("Failed to verify email. Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
+      try {
+        await dispatch(verifyEmail(userId, token));
+      } catch (err) {
+        if (active) setError("Failed to verify email. Please try again.");
+      } finally {
+        if (active) setIsLoading(false);
+      }
+    };
+
+    run();
+
+    return () => {
+      active = false;
+    };
   }, [userId, token, dispatch]);
 
   return (
