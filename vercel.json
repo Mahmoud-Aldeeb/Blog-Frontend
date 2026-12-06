@@ -11,9 +11,17 @@
     {
       "src": "api/sitemap.js",
       "use": "@vercel/node"
+    },
+    {
+      "src": "api/post-meta.js",
+      "use": "@vercel/node"
     }
   ],
   "routes": [
+    {
+      "src": "/posts/details/(.*)",
+      "dest": "/api/post-meta.js?id=$1"
+    },
     {
       "src": "/sitemap.xml",
       "dest": "/api/sitemap.js"
