@@ -252,30 +252,26 @@ const AdminMain = () => {
             </h3>
           </div>
           <div className="quick-actions">
-            <button className="action-btn">
+            <Link to="/posts/create-post" className="action-btn">
               <i className="bi bi-plus-circle"></i>
-              <span>Create Post</span>
-            </button>
-            <button className="action-btn">
-              <i className="bi bi-person-plus"></i>
-              <span>Add User</span>
-            </button>
-            <button className="action-btn">
+              <span>Write a post</span>
+            </Link>
+            <Link to="/admin-dashboard/categories-table" className="action-btn">
               <i className="bi bi-tag"></i>
-              <span>Add Category</span>
-            </button>
-            <button className="action-btn">
-              <i className="bi bi-bar-chart"></i>
-              <span>View Analytics</span>
-            </button>
-            <button className="action-btn">
-              <i className="bi bi-gear"></i>
-              <span>Settings</span>
-            </button>
-            <button className="action-btn">
-              <i className="bi bi-bell"></i>
-              <span>Notifications</span>
-            </button>
+              <span>New category</span>
+            </Link>
+            <Link to="/admin-dashboard/posts-table" className="action-btn">
+              <i className="bi bi-journal-text"></i>
+              <span>All posts</span>
+            </Link>
+            <Link to="/admin-dashboard/comments-table" className="action-btn">
+              <i className="bi bi-chat-left-text"></i>
+              <span>All comments</span>
+            </Link>
+            <Link to="/admin-dashboard/users-table" className="action-btn">
+              <i className="bi bi-people"></i>
+              <span>All users</span>
+            </Link>
           </div>
         </div>
       </div>
