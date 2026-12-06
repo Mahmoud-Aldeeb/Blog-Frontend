@@ -69,28 +69,28 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
   const readTime = Math.max(1, Math.round(wordCount / 200));
 
   return (
-    <div className="post-overlay" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-[120] flex items-start justify-center px-4 py-8 max-[720px]:p-0" role="dialog" aria-modal="true">
       <button
         type="button"
-        className="post-overlay-backdrop"
+        className="absolute inset-0 cursor-pointer border-0 bg-[rgba(23,24,26,0.42)]"
         aria-label="Close post"
         onClick={onClose}
       />
-      <div className="post-overlay-panel">
-        <div className="post-overlay-top">
-          <button type="button" className="post-overlay-close" onClick={onClose}>
+      <div className="relative flex max-h-[calc(100vh-64px)] w-[min(760px,100%)] flex-col overflow-hidden rounded-lg bg-paper [box-shadow:0_30px_80px_rgba(23,24,26,0.25)] max-[720px]:h-screen max-[720px]:max-h-screen max-[720px]:w-full max-[720px]:rounded-none">
+        <div className="flex justify-end px-3 pt-[10px]">
+          <button type="button" className="inline-flex h-[34px] cursor-pointer items-center gap-[6px] rounded-pill border border-line bg-surface px-3 font-ui text-[13px] font-semibold text-ink" onClick={onClose}>
             <i className="bi bi-x-lg"></i>
             Close
           </button>
         </div>
 
-        <div className="post-overlay-scroll">
+        <div className="overflow-y-auto pb-8">
           {!loaded ? (
-            <div className="post-overlay-loading">Loading the post...</div>
+            <div className="px-6 py-[60px] text-center text-muted">Loading the post...</div>
           ) : (
             <>
               {loaded?.image?.url && (
-                <div className="post-overlay-cover">
+                <div className="relative mx-6 aspect-[21/9] overflow-hidden rounded bg-chip max-[720px]:mx-4 max-[720px]:aspect-[16/10]">
                   <img src={loaded.image.url} alt={loaded.title} />
                   <div className="post-category-badge">
                     <Link to={`/posts/categories/${loaded.category}`}>
@@ -100,7 +100,7 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
                 </div>
               )}
 
-              <div className="post-overlay-body">
+              <div className="mx-auto max-w-[640px] px-6 pt-6 max-[720px]:px-4 max-[720px]:pb-0 max-[720px]:pt-[18px]">
                 <div className="post-meta post-overlay-meta">
                   <div className="post-author">
                     <div className="author-avatar">
@@ -129,7 +129,7 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
                   </div>
                   <Link
                     to={`/posts/details/${loaded?._id}`}
-                    className="post-overlay-open-page"
+                    className="inline-flex items-center gap-[6px] text-[13px] text-muted"
                     onClick={onClose}
                   >
                     Open full page
@@ -142,7 +142,7 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
                   <p className="post-excerpt">{loaded.excerpt}</p>
                 ) : null}
 
-                <div className="post-description post-overlay-text">
+                <div className="post-description mt-[18px]">
                   {loaded.description
                     ?.split("\n")
                     .filter((paragraph) => paragraph.trim() !== "")
@@ -173,12 +173,12 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
                       <span>{loaded?.likes?.length || 0} Likes</span>
                     </button>
                   </div>
-                  <span className="post-overlay-comment-count">
+                  <span className="text-[13px] text-muted">
                     {loaded?.comments?.length || 0} Comments
                   </span>
                 </div>
 
-                <div className="post-overlay-comments">
+                <div className="mt-[26px] border-t border-line pt-[22px]">
                   {user ? (
                     <AddComment postId={loaded?._id} />
                   ) : (
