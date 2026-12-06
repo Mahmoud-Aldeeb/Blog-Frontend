@@ -16,6 +16,14 @@ import {
 } from "../../utils/imageUpload";
 import { useParams, useNavigate } from "react-router-dom";
 import PostItem from "../../components/posts/PostItem";
+import PeopleModal from "../../components/people/PeopleModal";
+import {
+  fetchFollowState,
+  fetchFollowers,
+  fetchFollowing,
+  followUser,
+  unfollowUser,
+} from "../../lib/followApi";
 import { logoutUser } from "../../redux/apiCalls/authApiCall";
 import type { FormEvent } from "react";
 import type { AppDispatch, RootState } from "../../types";
@@ -34,12 +42,54 @@ const Profile = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { id } = useParams<{ id: string }>();
+
+  // Follow state for someone else's profile. Counts come with the profile and
+  // are adjusted from the server's answer after each click.
+  const [isFollowing, setIsFollowing] = useState(false);
+  const [followBusy, setFollowBusy] = useState(false);
+  const [followersCount, setFollowersCount] = useState(0);
+  const [people, setPeople] = useState<"followers" | "following" | null>(null);
   useEffect(() => {
     if (id) dispatch(getUserProfile(id));
     window.scrollTo(0, 0);
   }, [dispatch, id]);
 
   const navigate = useNavigate();
+
+  useEffect(() => {
+    setFollowersCount(profile?.followersCount ?? 0);
+  }, [profile?._id, profile?.followersCount]);
+
+  useEffect(() => {
+    setIsFollowing(false);
+    if (user?.token && id && user._id !== id) {
+      fetchFollowState(id, user.token)
+        .then(setIsFollowing)
+        .catch(() => undefined);
+    }
+  }, [id, user?._id, user?.token]);
+
+  const toggleFollow = async () => {
+    if (!user?.token) return navigate("/login");
+    if (!profile || profile._id !== id || followBusy) return;
+    setFollowBusy(true);
+    const wasFollowing = isFollowing;
+    setIsFollowing(!wasFollowing);
+    setFollowersCount((n) => Math.max(0, n + (wasFollowing ? -1 : 1)));
+    try {
+      const result = wasFollowing
+        ? await unfollowUser(profile._id, user.token)
+        : await followUser(profile._id, user.token);
+      setIsFollowing(result.isFollowing);
+      setFollowersCount(result.followersCount);
+    } catch {
+      setIsFollowing(wasFollowing);
+      setFollowersCount((n) => Math.max(0, n + (wasFollowing ? 1 : -1)));
+      toast.error("Could not update follow. Try again.");
+    } finally {
+      setFollowBusy(false);
+    }
+  };
 
   useEffect(() => {
     if (isProfileDeleted) {
@@ -207,6 +257,20 @@ const Profile = () => {
                         Edit profile
                       </button>
                     )}
+                    {profile?._id === id && user?._id !== profile?._id && (
+                      <button
+                        type="button"
+                        className={`profile-action-btn ${
+                          isFollowing ? "follow-btn is-following" : "follow-btn"
+                        }`}
+                        onClick={toggleFollow}
+                        disabled={followBusy}
+                        aria-pressed={isFollowing}
+                      >
+                        <i className={`bi ${isFollowing ? "bi-person-check-fill" : "bi-person-plus-fill"}`}></i>
+                        {isFollowing ? "Following" : "Follow"}
+                      </button>
+                    )}
                     <button className="profile-action-btn share-btn">
                       <i className="bi bi-share-fill"></i>
                       Share
@@ -240,6 +304,20 @@ const Profile = () => {
                   <span className="stat-label">posts</span>
                 </div>
               </div>
+
+              <button type="button" className="stat-card cursor-pointer" onClick={() => setPeople("followers")}>
+                <div className="stat-content">
+                  <span className="stat-number">{followersCount}</span>
+                  <span className="stat-label">{followersCount === 1 ? "follower" : "followers"}</span>
+                </div>
+              </button>
+
+              <button type="button" className="stat-card cursor-pointer" onClick={() => setPeople("following")}>
+                <div className="stat-content">
+                  <span className="stat-number">{profile?.followingCount ?? 0}</span>
+                  <span className="stat-label">following</span>
+                </div>
+              </button>
 
               <div className="stat-card">
                 <div className="stat-content">
@@ -302,6 +380,23 @@ const Profile = () => {
             </button>
           </div>
         </div>
+      )}
+
+      {people && profile && (
+        <PeopleModal
+          title={people === "followers" ? "Followers" : "Following"}
+          emptyText={
+            people === "followers"
+              ? `No one follows ${profile.username} yet.`
+              : `${profile.username} is not following anyone yet.`
+          }
+          load={(page) =>
+            people === "followers"
+              ? fetchFollowers(profile._id, page)
+              : fetchFollowing(profile._id, page)
+          }
+          onClose={() => setPeople(null)}
+        />
       )}
 
       {updateProfile && profile && (

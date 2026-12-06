@@ -9,6 +9,8 @@ import type { AuthUser, ProfilePhoto, User } from "./user";
 export interface ProfileUser extends Omit<User, "posts"> {
   posts?: Post[];
   repliesReceived?: number;
+  followersCount?: number;
+  followingCount?: number;
   fullName?: string;
   authMethod?: string;
 }
