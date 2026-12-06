@@ -129,7 +129,7 @@ const CategoriesTable = () => {
             </div>
           ) : (
             <>
-              <table className="w-full min-w-[760px] border-collapse">
+              <table className="admin-table w-full min-w-[760px] border-collapse">
                 <thead>
                   <tr>
                     <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">#</th>
@@ -162,7 +162,7 @@ const CategoriesTable = () => {
                       {/* كولوم التاريخ */}
                       <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
                         <div className="flex min-w-0 items-center gap-[10px]">
-                          <div className="flex min-w-0 flex-col">
+                          <div className="flex min-w-0 flex-col max-[820px]:flex-row max-[820px]:items-center max-[820px]:gap-[6px]">
                             <i className="bi bi-calendar"></i>
                             <span>
                               {category?.createdAt

@@ -159,7 +159,7 @@ const CommentsTable = () => {
               <p>Try adjusting your search</p>
             </div>
           ) : (
-            <table className="w-full min-w-[760px] border-collapse">
+            <table className="admin-table w-full min-w-[760px] border-collapse">
               <thead>
                 <tr>
                   <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">count</th>
@@ -191,10 +191,10 @@ const CommentsTable = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
-                      <div className="flex min-w-0 items-center gap-[10px]">
-                        <p className="mt-0 max-w-[420px] pl-0">{comment?.text}</p>
-                        <div className="mt-1 flex gap-3 text-[12.5px] text-muted">
+                    <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body max-[820px]:min-w-0 max-[820px]:basis-full">
+                      <div className="flex min-w-0 items-center gap-[10px] max-[820px]:w-full max-[820px]:flex-col max-[820px]:items-start max-[820px]:gap-1 [overflow-wrap:anywhere]">
+                        <p className="mt-0 max-w-[420px] pl-0 max-[820px]:max-w-full">{comment?.text}</p>
+                        <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted">
                           <span className="inline-flex items-center gap-[5px]">
                             <i className="bi bi-heart-fill"></i>
                             {comment?.likes}

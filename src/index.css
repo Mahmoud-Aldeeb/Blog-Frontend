@@ -2459,3 +2459,119 @@ a.activity-item:hover .activity-content p {
   overflow-wrap: anywhere;
   line-height: 1.35;
 }
+
+/* ---------- phone pass: header, profile, admin nav ---------- */
+
+@media (max-width: 820px) {
+  /* The header cluster has to share one row with the wordmark and the menu
+     button, so the avatar comes down a size and keeps its edge spacing. */
+  .user-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Avatar and name share a row instead of the photo taking one of its own. */
+  .profile-header-section {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .profile-avatar-container {
+    width: 72px;
+    height: 72px;
+  }
+
+  .profile-avatar-initials {
+    font-size: 26px;
+  }
+
+  .profile-username {
+    font-size: 21px;
+    line-height: 1.2;
+  }
+
+  .profile-header-top {
+    gap: 10px;
+  }
+
+  /* Admin: the sidebar becomes a scrolling strip of section links so the
+     content starts on the first screen. */
+  .admin-sidebar {
+    position: static;
+    padding: 8px;
+    border-radius: 14px;
+  }
+
+  .admin-sidebar .sidebar-header,
+  .admin-sidebar .sidebar-divider,
+  .admin-sidebar .sidebar-footer {
+    display: none;
+  }
+
+  .sidebar-nav .nav-list {
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .sidebar-nav .nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-nav .nav-list li {
+    flex: none;
+  }
+
+  .sidebar-nav .nav-link {
+    padding: 7px 11px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- phone pass: admin tables become stacked rows ---------- */
+
+@media (max-width: 820px) {
+  .admin-table {
+    min-width: 0;
+    display: block;
+  }
+
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-table tbody {
+    display: block;
+  }
+
+  .admin-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line-soft, #efeae0);
+  }
+
+  .admin-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .admin-table tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .admin-table tbody td:first-child {
+    display: none;
+  }
+
+  .admin-table tbody td:nth-child(2) {
+    flex: 1 1 100%;
+  }
+}

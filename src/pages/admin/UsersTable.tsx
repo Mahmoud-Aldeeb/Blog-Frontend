@@ -104,7 +104,7 @@ const UsersTable = () => {
               <p>Try adjusting your search</p>
             </div>
           ) : (
-            <table className="w-full min-w-[760px] border-collapse">
+            <table className="admin-table w-full min-w-[760px] border-collapse">
               <thead>
                 <tr>
                   <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Count</th>
