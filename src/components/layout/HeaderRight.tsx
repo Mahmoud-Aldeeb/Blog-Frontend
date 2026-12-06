@@ -5,7 +5,11 @@ import { initialsOf } from "../../lib/formatDate";
 import type { AppDispatch, RootState } from "../../types";
 
 const authButton =
-  "inline-flex items-center gap-2 rounded-pill px-4 py-[9px] text-[14px] font-semibold transition-colors max-[820px]:h-[34px] max-[820px]:px-[14px] max-[820px]:text-[13.5px]";
+  "inline-flex items-center gap-2 rounded-pill px-4 py-[9px] text-[14px] font-semibold transition-colors";
+
+// On a phone the two auth links shrink to 34px; the Write pill keeps its size.
+const authButtonCompact =
+  "max-[820px]:h-[34px] max-[820px]:px-[14px] max-[820px]:text-[13.5px]";
 
 const dropdownItem =
   "flex items-center gap-[10px] rounded-[9px] px-3 py-[10px] text-[14px] text-body cursor-pointer hover:bg-chip hover:text-ink";
@@ -66,13 +70,13 @@ const HeaderRight = () => {
         <div className="flex items-center gap-2">
           <Link
             to="/login"
-            className={`${authButton} border border-line bg-surface text-ink hover:border-[#d9d1c4]`}
+            className={`${authButton} ${authButtonCompact} border border-line bg-surface text-ink hover:border-[#d9d1c4]`}
           >
             <span className="btn-text">Log in</span>
           </Link>
           <Link
             to="/register"
-            className={`${authButton} bg-accent text-white hover:bg-accent-ink`}
+            className={`${authButton} ${authButtonCompact} bg-accent text-white hover:bg-accent-ink`}
           >
             <span className="btn-text">Get started</span>
           </Link>
