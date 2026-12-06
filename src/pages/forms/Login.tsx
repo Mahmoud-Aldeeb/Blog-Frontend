@@ -66,34 +66,34 @@ const Login = () => {
         </div>
 
         <form onSubmit={formSubmitHandler} className="form">
-          <div className="form-group">
-            <label htmlFor="email" className="form-label">
+          <div className="mb-4">
+            <label htmlFor="email" className="block mb-[7px] text-[13px] font-semibold text-body tracking-[0.01em] [&_i]:hidden">
               Email Address
             </label>
-            <div className="form-input-wrapper">
+            <div className="relative flex items-center">
               <input
                 onChange={(e) => setEmail(e.target.value)}
                 value={email}
                 type="email"
                 id="email"
                 placeholder="Enter your email"
-                className="form-input"
+                className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)] pr-[46px]"
               />
             </div>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="password" className="form-label">
+          <div className="mb-4">
+            <label htmlFor="password" className="block mb-[7px] text-[13px] font-semibold text-body tracking-[0.01em] [&_i]:hidden">
               Password
             </label>
-            <div className="form-input-wrapper">
+            <div className="relative flex items-center">
               <input
                 onChange={(e) => setPassword(e.target.value)}
                 value={password}
                 type={showPassword ? "text" : "password"}
                 id="password"
                 placeholder="Enter your password"
-                className="form-input"
+                className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)] pr-[46px]"
               />
               <button
                 type="button"

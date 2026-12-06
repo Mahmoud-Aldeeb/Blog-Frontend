@@ -75,8 +75,8 @@ const AddCategoryForm = ({
               <h3>Category Information</h3>
             </div>
 
-            <div className="form-group">
-              <label htmlFor="title" className="form-label">
+            <div className="mb-4">
+              <label htmlFor="title" className="block mb-[7px] text-[13px] font-semibold text-body tracking-[0.01em] [&_i]:hidden">
                 <i className="bi bi-tag"></i>
                 Category Title *
               </label>
@@ -86,7 +86,7 @@ const AddCategoryForm = ({
                 type="text"
                 id="title"
                 placeholder="Enter category title (e.g., Technology, Sports)"
-                className="form-input"
+                className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)]"
                 disabled={isLoading}
                 required
                 autoFocus
@@ -94,8 +94,8 @@ const AddCategoryForm = ({
               <div className="char-count">{title.length}/50 characters</div>
             </div>
 
-            {/* <div className="form-group">
-                <label htmlFor="description" className="form-label">
+            {/* <div className="mb-4">
+                <label htmlFor="description" className="block mb-[7px] text-[13px] font-semibold text-body tracking-[0.01em] [&_i]:hidden">
                   <i className="bi bi-text-paragraph"></i>
                   Description (Optional)
                 </label>
@@ -104,7 +104,7 @@ const AddCategoryForm = ({
                   onChange={(e) => setDescription(e.target.value)}
                   id="description"
                   placeholder="Add a brief description for this category..."
-                  className="form-input form-textarea"
+                  className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)] min-h-[120px] resize-y leading-[1.6]"
                   disabled={isLoading}
                   rows="4"
                 />
@@ -113,7 +113,7 @@ const AddCategoryForm = ({
                 </div>
               </div> */}
 
-            <div className="form-group">
+            <div className="mb-4">
               <div className="password-note">
                 <i className="bi bi-info-circle"></i>
                 <span>

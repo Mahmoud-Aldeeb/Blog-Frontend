@@ -388,67 +388,6 @@ html::-webkit-scrollbar-thumb {
   color: var(--muted);
 }
 
-.form-group {
-  margin-bottom: 16px;
-}
-
-.form-label {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--body-text);
-  letter-spacing: 0.01em;
-}
-
-.form-label i {
-  display: none;
-}
-
-.form-input-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-.form-input,
-.form-select,
-.form-textarea,
-.comment-textarea,
-.search-input {
-
-  width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  font-size: 15px;
-  color: var(--ink);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.form-input::placeholder,
-.form-textarea::placeholder,
-.comment-textarea::placeholder,
-.search-input::placeholder {
-
-  color: #9a9ea2;
-}
-.form-input:focus,
-.form-select:focus,
-.form-textarea:focus,
-.comment-textarea:focus,
-.search-input:focus {
-
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(14, 92, 74, 0.12);
-}
-.form-textarea,
-.comment-textarea {
-
-  min-height: 120px;
-  resize: vertical;
-  line-height: 1.6;
-}
-
 .password-toggle {
   position: absolute;
   right: 6px;
@@ -464,10 +403,6 @@ html::-webkit-scrollbar-thumb {
 .password-toggle:hover {
   background: var(--chip);
   color: var(--ink);
-}
-
-.form-input-wrapper .form-input {
-  padding-right: 46px;
 }
 
 .remember-checkbox {
@@ -1973,12 +1908,6 @@ html::-webkit-scrollbar-thumb {
 
 /* admin tables */
 
-.search-input {
-  height: 40px;
-  width: 280px;
-  padding-left: 36px;
-}
-
 .filter-buttons {
   display: flex;
   gap: 6px;
@@ -2430,10 +2359,6 @@ html::-webkit-scrollbar-thumb {
 
   .category {
     padding: 24px 0 16px;
-  }
-
-  .search-input {
-    width: 100%;
   }
 
   .modal-backdrop,

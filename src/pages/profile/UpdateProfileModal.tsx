@@ -118,8 +118,8 @@ const UpdateProfileModal = ({
                 <h3>Personal Information</h3>
               </div>
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="username">
+              <div className="mb-4">
+                <label className="block mb-[7px] text-[13px] font-semibold text-body tracking-[0.01em] [&_i]:hidden" htmlFor="username">
                   <i className="bi bi-person-fill"></i>
                   Username
                 </label>
@@ -129,13 +129,13 @@ const UpdateProfileModal = ({
                   value={formData.username}
                   type="text"
                   id="username"
-                  className="form-input"
+                  className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)]"
                   placeholder="Enter your username"
                 />
               </div>
 
-              {/* <div className="form-group">
-                <label className="form-label" htmlFor="email">
+              {/* <div className="mb-4">
+                <label className="block mb-[7px] text-[13px] font-semibold text-body tracking-[0.01em] [&_i]:hidden" htmlFor="email">
                   <i className="bi bi-envelope-fill"></i>
                   Email Address
                 </label>
@@ -145,13 +145,13 @@ const UpdateProfileModal = ({
                   value={formData.email}
                   type="email"
                   id="email"
-                  className="form-input"
+                  className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)]"
                   placeholder="Enter your email"
                 />
               </div> */}
 
-              {/* <div className="form-group">
-                <label className="form-label" htmlFor="location">
+              {/* <div className="mb-4">
+                <label className="block mb-[7px] text-[13px] font-semibold text-body tracking-[0.01em] [&_i]:hidden" htmlFor="location">
                   <i className="bi bi-geo-alt-fill"></i>
                   Location
                 </label>
@@ -161,13 +161,13 @@ const UpdateProfileModal = ({
                   value={formData.location}
                   type="text"
                   id="location"
-                  className="form-input"
+                  className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)]"
                   placeholder="Enter your location"
                 />
               </div> */}
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="bio">
+              <div className="mb-4">
+                <label className="block mb-[7px] text-[13px] font-semibold text-body tracking-[0.01em] [&_i]:hidden" htmlFor="bio">
                   <i className="bi bi-card-text"></i>
                   Bio
                 </label>
@@ -176,7 +176,7 @@ const UpdateProfileModal = ({
                   onChange={handleChange}
                   value={formData.bio}
                   id="bio"
-                  className="form-input form-textarea"
+                  className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)] min-h-[120px] resize-y leading-[1.6]"
                   placeholder="Tell us about yourself..."
                   rows={4}
                 />
@@ -198,8 +198,8 @@ const UpdateProfileModal = ({
                 Leave blank if you don't want to change your password
               </div>
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="currentPassword">
+              <div className="mb-4">
+                <label className="block mb-[7px] text-[13px] font-semibold text-body tracking-[0.01em] [&_i]:hidden" htmlFor="currentPassword">
                   <i className="bi bi-key-fill"></i>
                   Current Password
                 </label>
@@ -210,15 +210,15 @@ const UpdateProfileModal = ({
                     value={formData.currentPassword}
                     type="password"
                     id="currentPassword"
-                    className="form-input"
+                    className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)]"
                     placeholder="Enter current password"
                   />
                   <i className="bi bi-eye-fill password-toggle"></i>
                 </div>
               </div>
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="newPassword">
+              <div className="mb-4">
+                <label className="block mb-[7px] text-[13px] font-semibold text-body tracking-[0.01em] [&_i]:hidden" htmlFor="newPassword">
                   <i className="bi bi-key"></i>
                   New Password
                 </label>
@@ -229,15 +229,15 @@ const UpdateProfileModal = ({
                     value={formData.newPassword}
                     type="password"
                     id="newPassword"
-                    className="form-input"
+                    className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)]"
                     placeholder="Enter new password"
                   />
                   <i className="bi bi-eye-fill password-toggle"></i>
                 </div>
               </div>
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="confirmPassword">
+              <div className="mb-4">
+                <label className="block mb-[7px] text-[13px] font-semibold text-body tracking-[0.01em] [&_i]:hidden" htmlFor="confirmPassword">
                   <i className="bi bi-key"></i>
                   Confirm New Password
                 </label>
@@ -248,7 +248,7 @@ const UpdateProfileModal = ({
                     value={formData.confirmPassword}
                     type="password"
                     id="confirmPassword"
-                    className="form-input"
+                    className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)]"
                     placeholder="Confirm new password"
                   />
                   <i className="bi bi-eye-fill password-toggle"></i>

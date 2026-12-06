@@ -70,14 +70,14 @@ const UpdateCommentModal = ({
 
           <form onSubmit={formSubmitHandler} className="update-comment-form">
             {/* Comment Input */}
-            <div className="form-group">
-              <label className="form-label">
+            <div className="mb-4">
+              <label className="block mb-[7px] text-[13px] font-semibold text-body tracking-[0.01em] [&_i]:hidden">
                 <i className="bi bi-pencil"></i>
                 Your Comment
               </label>
               <div className="textarea-wrapper">
                 <textarea
-                  className="form-textarea"
+                  className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)] min-h-[120px] resize-y leading-[1.6]"
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Update your comment..."
