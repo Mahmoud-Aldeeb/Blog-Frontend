@@ -77,8 +77,14 @@ const CommentList = ({ comments }) => {
                 <div className="comment-user-info">
                   <div className="user-avatar">
                     <img
-                      // src={user?.profilePhoto?.url}
-                      src={comment?.profilePhoto}
+                      // The live photo from the author's profile first, so a
+                      // changed photo shows on old comments too. The URL saved
+                      // on the comment is only a fallback.
+                      src={
+                        comment?.user?.profilePhoto?.url ||
+                        comment?.profilePhoto ||
+                        ""
+                      }
                       alt={comment?.username}
                     />
                     <div className="user-status"></div>

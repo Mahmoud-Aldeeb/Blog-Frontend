@@ -1,6 +1,6 @@
 import "./profile.css";
 // import { posts } from "../../dummyData";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import UpdateProfileModal from "./UpdateProfileModal";
 import swal from "sweetalert";
 import { toast } from "react-toastify";
@@ -10,6 +10,10 @@ import {
   getUserProfile,
   uploadProfilePhoto,
 } from "../../redux/apiCalls/profileApiCall";
+import {
+  getErrorMessage,
+  prepareProfilePhoto,
+} from "../../utils/imageUpload";
 import { useParams, useNavigate } from "react-router-dom";
 import PostItem from "../../components/posts/PostItem";
 import { logoutUser } from "../../redux/apiCalls/authApiCall";
@@ -23,6 +27,9 @@ const Profile = () => {
   // const { postsCount } = useSelector((state) => state.post);
   const [updateProfile, setUpdateProfile] = useState(false);
   const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef(null);
 
   const { id } = useParams();
   useEffect(() => {
@@ -38,14 +45,49 @@ const Profile = () => {
     }
   }, [isProfileDeleted, navigate]);
 
+  // One object URL per picked file, released when the file changes.
+  useEffect(() => {
+    if (!file) {
+      setPreview(null);
+      return undefined;
+    }
+    const url = URL.createObjectURL(file);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+
+  const clearSelectedFile = () => {
+    setFile(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
   // Form Submit Handler
-  const formSubmitHandler = (e) => {
+  const formSubmitHandler = async (e) => {
     e.preventDefault();
     if (!file) return toast.warning("Please select an image first!");
+    if (uploading) return undefined;
 
-    const formData = new FormData();
-    formData.append("image", file);
-    dispatch(uploadProfilePhoto(formData));
+    setUploading(true);
+    try {
+      // Shrink the photo in the browser first: the API (behind Vercel) rejects
+      // any request body over 4.5 MB, which is smaller than most phone photos.
+      const prepared = await prepareProfilePhoto(file);
+
+      const formData = new FormData();
+      formData.append("image", prepared);
+
+      const result = await dispatch(uploadProfilePhoto(formData));
+
+      if (result && result.ok) {
+        clearSelectedFile();
+        // Read the photo back from the server so the page shows the stored file.
+        dispatch(getUserProfile(id));
+      }
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    } finally {
+      setUploading(false);
+    }
   };
 
   // Delete Account Handler
@@ -82,11 +124,7 @@ const Profile = () => {
               <div className="profile-avatar-wrapper">
                 <div className="profile-avatar-container">
                   <img
-                    src={
-                      file
-                        ? URL.createObjectURL(file)
-                        : profile?.profilePhoto.url
-                    }
+                    src={preview || profile?.profilePhoto?.url || ""}
                     alt="Profile Avatar"
                     className="profile-avatar-image"
                   />
@@ -105,16 +143,18 @@ const Profile = () => {
                       <input
                         type="file"
                         id="profile-avatar-input"
+                        ref={fileInputRef}
                         accept="image/*"
-                        onChange={(e) => setFile(e.target.files[0])}
+                        onChange={(e) => setFile(e.target.files[0] || null)}
                       />
                       {file && (
                         <button
                           type="submit"
                           className="profile-avatar-save-btn"
+                          disabled={uploading}
                         >
                           <i className="bi bi-check-lg"></i>
-                          Save
+                          {uploading ? "Saving..." : "Save"}
                         </button>
                       )}
                     </form>

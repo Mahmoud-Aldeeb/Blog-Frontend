@@ -2,6 +2,7 @@ import { profileActions } from "../slices/profileSlice";
 import request from "../../utils/request";
 import { toast } from "react-toastify";
 import { authActions } from "../slices/authSlice";
+import { getErrorMessage } from "../../utils/imageUpload";
 
 // Get User profile
 export function getUserProfile(userId) {
@@ -20,13 +21,14 @@ export function getUserProfile(userId) {
 export function uploadProfilePhoto(newPhoto) {
   return async (dispatch, getState) => {
     try {
+      // Content-Type is left to the browser so axios can set the multipart
+      // boundary; setting it by hand strips the boundary and multer sees no file.
       const { data } = await request.post(
         `/api/users/profile/profile-photo-upload`,
         newPhoto,
         {
           headers: {
             Authorization: "Bearer " + getState().auth.user.token,
-            "Content-Type": "multipart/form-data",
           },
         }
       );
@@ -35,13 +37,19 @@ export function uploadProfilePhoto(newPhoto) {
       dispatch(authActions.setUserPhoto(data.profilePhoto));
 
       // modify localStorage userInfo
-      const user = JSON.parse(localStorage.getItem("userInfo"));
-      user.profilePhoto = data?.profilePhoto;
-      localStorage.setItem("userInfo", JSON.stringify(user));
+      const user = JSON.parse(localStorage.getItem("userInfo") || "null");
+      if (user) {
+        user.profilePhoto = data?.profilePhoto;
+        localStorage.setItem("userInfo", JSON.stringify(user));
+      }
 
-      toast.success(data.message);
+      toast.success(data?.message || "Profile photo updated");
+      return { ok: true, profilePhoto: data.profilePhoto };
     } catch (error) {
-      toast.error(error.response?.data?.message);
+      // Never swallow the reason: a plain-text 413 or a blocked request used to
+      // leave the toast empty, so the upload failed with nothing on screen.
+      toast.error(getErrorMessage(error));
+      return { ok: false };
     }
   };
 }

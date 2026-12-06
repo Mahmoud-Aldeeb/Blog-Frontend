@@ -1,12 +1,10 @@
 import { Link } from "react-router-dom";
 import "./PostItem.css";
-import { useSelector } from "react-redux";
 
 const PostItem = ({ post, username, userId }) => {
   const profileLink = userId
     ? `/profile/${userId}`
     : `/profile/${post?.user?._id}`;
-  const { user } = useSelector((state) => state.auth);
 
   return (
     <div className="post-item">
@@ -37,12 +35,21 @@ const PostItem = ({ post, username, userId }) => {
           <div className="post-meta">
             <div className="post-author">
               <div className="author-avatar">
-                {/* <i className="bi bi-person-circle"></i> */}
-                <img
-                  src={post?.user?.profilePhoto?.url || user?.profilePhoto?.url}
-                  alt={post?.title}
-                  className="post-item-image"
-                />
+                {/* Only the author's own photo. Falling back to the logged-in
+                    reader's photo put someone else's face on this post. */}
+                {post?.user?.profilePhoto?.url ? (
+                  <img
+                    src={post.user.profilePhoto.url}
+                    alt={post?.user?.username || "Author"}
+                    className="post-item-image"
+                  />
+                ) : (
+                  <span className="author-avatar-fallback">
+                    {(post?.user?.username || username || "?")
+                      .charAt(0)
+                      .toUpperCase()}
+                  </span>
+                )}
               </div>
               <div className="author-info">
                 <span className="author-label">Written by</span>
