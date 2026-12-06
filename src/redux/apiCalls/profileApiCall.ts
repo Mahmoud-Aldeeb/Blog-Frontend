@@ -16,6 +16,8 @@ export interface UpdateProfilePayload {
   username?: string;
   bio?: string;
   email?: string;
+  /** Only sent when the profile form also changes the password. */
+  password?: string;
 }
 
 export interface ProfilePhotoResult {

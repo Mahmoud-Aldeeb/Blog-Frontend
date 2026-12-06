@@ -1,8 +1,23 @@
 import "./update-profile-modal.css";
 import { toast } from "react-toastify";
 import { useState } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 import { useDispatch } from "react-redux";
 import { updateProfile } from "../../redux/apiCalls/profileApiCall";
+import type { AppDispatch, ProfileUser } from "../../types";
+
+interface UpdateProfileModalProps {
+  setUpdateProfile: (value: boolean) => void;
+  profile: ProfileUser;
+}
+
+interface ProfileFormData {
+  username: string;
+  bio: string;
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}
 
 // const user = {
 //   username: "Youssef Abbas",
@@ -11,17 +26,22 @@ import { updateProfile } from "../../redux/apiCalls/profileApiCall";
 //   location: "Cairo, Egypt",
 // };
 
-const UpdateProfileModal = ({ setUpdateProfile, profile }) => {
-  const dispatch = useDispatch();
-  const [formData, setFormData] = useState({
+const UpdateProfileModal = ({
+  setUpdateProfile,
+  profile,
+}: UpdateProfileModalProps) => {
+  const dispatch = useDispatch<AppDispatch>();
+  const [formData, setFormData] = useState<ProfileFormData>({
     username: profile.username,
-    bio: profile.bio,
+    bio: profile.bio ?? "",
     currentPassword: "",
     newPassword: "",
     confirmPassword: "",
   });
 
-  const handleChange = (e) => {
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -30,7 +50,7 @@ const UpdateProfileModal = ({ setUpdateProfile, profile }) => {
   };
 
   // Form Submit Handler
-  const formSubmitHandler = (e) => {
+  const formSubmitHandler = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     // التحقق من كلمات المرور
@@ -47,7 +67,7 @@ const UpdateProfileModal = ({ setUpdateProfile, profile }) => {
       return;
     }
 
-    const updatedUser = {
+    const updatedUser: { username: string; bio: string; password?: string } = {
       username: formData.username,
       bio: formData.bio,
     };
@@ -59,7 +79,8 @@ const UpdateProfileModal = ({ setUpdateProfile, profile }) => {
     console.log("Updated User:", updatedUser);
     toast.success("Profile updated successfully!");
 
-    dispatch(updateProfile(profile?._id, updatedUser));
+    if (!profile?._id) return;
+    dispatch(updateProfile(profile._id, updatedUser));
 
     // إغلاق المودال بعد ثانية
     setUpdateProfile(false);
@@ -157,7 +178,7 @@ const UpdateProfileModal = ({ setUpdateProfile, profile }) => {
                   id="bio"
                   className="form-input form-textarea"
                   placeholder="Tell us about yourself..."
-                  rows="4"
+                  rows={4}
                 />
                 <div className="char-count">
                   {formData?.bio?.length}/500 characters
