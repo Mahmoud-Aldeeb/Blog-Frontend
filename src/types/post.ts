@@ -25,9 +25,14 @@ export interface Post {
 export interface Comment {
   _id: string;
   text: string;
-  user: User;
+  /** The author's id. The name and photo are stored on the comment itself. */
+  user: string;
+  username: string;
+  profilePhoto?: string;
   postId: string;
+  likes: string[];
   createdAt: string;
+  updatedAt?: string;
 }
 
 export interface Category {

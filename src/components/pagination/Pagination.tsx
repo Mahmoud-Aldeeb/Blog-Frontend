@@ -1,7 +1,13 @@
 import "./pagination.css";
 
-const Pagination = ({ pages, currentPage, setCurrentPage }) => {
-  const generatedPages = [];
+interface PaginationProps {
+  pages: number;
+  currentPage: number;
+  setCurrentPage: (page: number) => void;
+}
+
+const Pagination = ({ pages, currentPage, setCurrentPage }: PaginationProps) => {
+  const generatedPages: number[] = [];
   for (let i = 1; i <= pages; i++) {
     generatedPages.push(i);
   }
@@ -74,7 +80,7 @@ const Pagination = ({ pages, currentPage, setCurrentPage }) => {
   //   return pages;
   // };
 
-  const handlePageClick = (page) => {
+  const handlePageClick = (page: number) => {
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
