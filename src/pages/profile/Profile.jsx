@@ -112,7 +112,8 @@ const Profile = () => {
     0
   );
   const repliesReceived = profilePosts.reduce(
-    (total, post) => total + (post?.commentCount || 0),
+    (total, post) =>
+      total + (post?.commentCount ?? post?.comments?.length ?? 0),
     0
   );
   const initials = (profile?.username || "?")
@@ -191,13 +192,15 @@ const Profile = () => {
                 <div className="profile-header-top">
                   <h1 className="profile-username">{profile?.username}</h1>
                   <div className="profile-actions">
-                    <button
-                      className="profile-action-btn edit-btn"
-                      onClick={() => setUpdateProfile(true)}
-                    >
-                      <i className="bi bi-pencil-fill"></i>
-                      Edit Profile
-                    </button>
+                    {user?._id === profile?._id && (
+                      <button
+                        className="profile-action-btn edit-btn"
+                        onClick={() => setUpdateProfile(true)}
+                      >
+                        <i className="bi bi-pencil-fill"></i>
+                        Edit profile
+                      </button>
+                    )}
                     <button className="profile-action-btn share-btn">
                       <i className="bi bi-share-fill"></i>
                       Share

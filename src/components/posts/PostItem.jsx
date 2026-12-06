@@ -90,7 +90,7 @@ const PostItem = ({ post, username, userId }) => {
             <div className="stat-item">
               <i className="bi bi-chat-left-fill"></i>
               {/* <span>{comments?.length || 0}</span> */}
-              <span>{post?.commentCount || 0}</span>
+              <span>{post?.commentCount ?? post?.comments?.length ?? 0}</span>
             </div>
           </div>
 
