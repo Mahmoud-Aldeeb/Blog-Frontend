@@ -1535,11 +1535,6 @@ html::-webkit-scrollbar-thumb {
   max-width: 60ch;
 }
 
-.orbit,
-.orbit-dot {
-  display: none;
-}
-
 /* ---------- category ---------- */
 
 .category {
@@ -1565,75 +1560,6 @@ html::-webkit-scrollbar-thumb {
   margin-top: 6px;
   font-size: 15.5px;
   color: var(--muted);
-}
-
-/* ---------- not found ---------- */
-
-.not-found {
-  min-height: 70vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 24px;
-  position: relative;
-  overflow: hidden;
-}
-
-.particles-container,
-.floating-elements,
-.mouse-follower,
-.orbiting-dot,
-.rotating-element,
-.floating-element,
-.error-number-container,
-.error-number,
-.error-number-center,
-.error-number-1,
-.error-number-2 {
-  display: none;
-}
-
-.not-found-content {
-  text-align: center;
-  max-width: 520px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.not-found-title {
-  font-size: 34px;
-  letter-spacing: -0.03em;
-}
-
-.not-found-description {
-  font-size: 15.5px;
-  color: var(--muted);
-}
-
-.not-found-actions {
-  margin-top: 8px;
-}
-
-.magic-button,
-.home-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 22px;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.footer-note {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 6px;
 }
 
 /* ---------- verify email ---------- */
