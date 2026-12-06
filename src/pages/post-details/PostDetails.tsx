@@ -1,5 +1,6 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import AddComment from "../../components/comments/AddComment";
 import CommentList from "../../components/comments/CommentList";
 import "./post-details.css";
@@ -15,34 +16,36 @@ import {
   toggleLikePost,
   updatePostImage,
 } from "../../redux/apiCalls/postApiCall";
+import type { AppDispatch, RootState } from "../../types";
 
 const PostDetails = () => {
-  const dispatch = useDispatch();
-  const { post } = useSelector((state) => state.post);
-  const { user } = useSelector((state) => state.auth);
+  const dispatch = useDispatch<AppDispatch>();
+  const { post } = useSelector((state: RootState) => state.post);
+  const { user } = useSelector((state: RootState) => state.auth);
 
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
   // const post = posts.find((p) => p._id === parseInt(id));
 
   const [updatePost, setUpdatePost] = useState(false);
   const wordCount = post?.description ? post.description.trim().split(/\s+/).length : 0;
   const readTime = Math.max(1, Math.round(wordCount / 200));
-  const [file, setFile] = useState(null);
+  const [file, setFile] = useState<File | null>(null);
   // const [likes, setLikes] = useState(post.likes?.length || 0);
   // const [isLiked, setIsLiked] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    dispatch(fetchSinglePost(id));
+    if (id) dispatch(fetchSinglePost(id));
   }, [id, dispatch]);
 
   // Update Image Submit Handler
-  const updateImageSubmitHandler = (e) => {
+  const updateImageSubmitHandler = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!file) return toast.warning("There is no file!");
     const formData = new FormData();
     formData.append("image", file);
-    dispatch(updatePostImage(formData, post?._id));
+    if (!post?._id) return;
+    dispatch(updatePostImage(formData, post._id));
   };
 
   const navigate = useNavigate();
@@ -53,11 +56,13 @@ const PostDetails = () => {
       title: "Are you sure?",
       text: "Once deleted, you will not be able to recover this post!",
       icon: "warning",
-      buttons: true,
+      // sweetalert's types reject `true` here; it is the plain confirm pair.
+      buttons: true as unknown as (string | boolean)[],
       dangerMode: true,
     }).then((willDelete) => {
       if (willDelete) {
-        dispatch(deletePost(post?._id));
+        if (!post?._id) return;
+        dispatch(deletePost(post._id));
         navigate(`/profile/${user?._id}`);
       } else {
         swal("Action cancelled!");
@@ -96,7 +101,7 @@ const PostDetails = () => {
         <div className="post-hero-section">
           <div className="post-image-container">
             <img
-              src={file ? URL.createObjectURL(file) : post?.image.url}
+              src={file ? URL.createObjectURL(file) : post?.image?.url}
               alt={post?.title}
               className="post-hero-image"
             />
@@ -117,7 +122,7 @@ const PostDetails = () => {
                   id="file"
                   name="file"
                   accept="image/*"
-                  onChange={(e) => setFile(e.target.files[0])}
+                  onChange={(e) => setFile(e.target.files?.[0] ?? null)}
                   style={{ display: "none" }}
                 />
                 {file && (
