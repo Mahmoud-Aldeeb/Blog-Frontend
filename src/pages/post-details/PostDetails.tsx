@@ -84,7 +84,7 @@ const PostDetails = () => {
   if (!post) {
     return (
       <div className="page-wrapper pb-6">
-        <div className="post-hero-section relative mx-auto max-w-wide px-6 pt-6 max-[820px]:px-4 max-[820px]:pt-0">
+        <div className="post-hero-section relative mx-auto max-w-wide px-6 pt-6 max-[820px]:px-0 max-[820px]:pt-0">
           <div className="relative aspect-[21/9] overflow-hidden rounded-lg bg-chip max-[820px]:aspect-[4/3] max-[820px]:rounded-none" />
         </div>
         <div className="mx-auto max-w-col px-6 pt-7 max-[820px]:px-4 max-[820px]:pt-5">
@@ -96,9 +96,9 @@ const PostDetails = () => {
 
   return (
     <div className="page-wrapper pb-6">
-      <div className="mx-auto max-w-wide">
+      <div className="mx-auto max-w-wide max-[820px]:px-4">
         {/* Post Hero Section */}
-        <div className="post-hero-section relative mx-auto max-w-wide px-6 pt-6 max-[820px]:px-4 max-[820px]:pt-0">
+        <div className="post-hero-section relative mx-auto max-w-wide px-6 pt-6 max-[820px]:px-0 max-[820px]:pt-0">
           <div className="relative aspect-[21/9] overflow-hidden rounded-lg bg-chip max-[820px]:aspect-[4/3] max-[820px]:rounded-none">
             <img
               src={file ? URL.createObjectURL(file) : post?.image?.url}
