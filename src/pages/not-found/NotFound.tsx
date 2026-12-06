@@ -1,39 +1,40 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const NotFound = () => {
+  const navigate = useNavigate();
+
   return (
-    <section className="relative flex min-h-[70vh] w-full items-center justify-center overflow-hidden px-6 py-12">
-      <div className="flex max-w-[520px] flex-col items-center gap-3 text-center">
-        <h1 className="text-[34px] tracking-[-0.03em]">Page Not Found</h1>
-        <p className="text-[15.5px] text-muted">
-          Oops! The page you're looking for seems to have wandered off into the
-          digital void.
+    <section className="flex min-h-[70vh] w-full items-center justify-center px-6 py-16">
+      <div className="w-full max-w-[520px]">
+        <p className="font-display text-[96px] font-bold leading-none tracking-[-0.04em] text-accent max-[820px]:text-[72px]">
+          404
         </p>
 
-        <div className="mt-2">
+        <h1 className="mt-5 text-[28px] font-bold tracking-[-0.02em] text-ink max-[820px]:text-[24px]">
+          This page is not here.
+        </h1>
+
+        <p className="mt-3 text-[16px] leading-[1.6] text-muted">
+          The address may be out of date, or the page may have moved. The posts
+          are still where they were.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
             to="/"
-            className="inline-flex h-11 items-center gap-2 rounded-pill bg-accent px-[22px] text-[15px] font-semibold text-white"
+            className="inline-flex h-11 items-center rounded-pill bg-accent px-[22px] text-[15px] font-semibold text-white"
           >
-            <span>🏠</span>
-            Back to Home
+            Back to home
           </Link>
 
           <button
-            className="inline-flex h-11 items-center gap-2 rounded-pill bg-accent px-[22px] text-[15px] font-semibold text-white"
-            onClick={() => window.history.back()}
+            type="button"
+            onClick={() => navigate(-1)}
+            className="inline-flex h-11 items-center px-2 text-[15px] font-semibold text-muted hover:text-ink"
           >
-            <span>🔙</span>
-            Go Back
+            Go back
           </button>
         </div>
-      </div>
-
-      <div className="mt-[6px] text-[13px] text-muted">
-        <p>
-          If you believe this is an error, please{" "}
-          <Link to="/contact">contact us</Link>
-        </p>
       </div>
     </section>
   );
