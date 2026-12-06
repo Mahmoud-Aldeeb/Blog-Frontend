@@ -4,22 +4,33 @@ import { logoutUser } from "../../redux/apiCalls/authApiCall";
 import { initialsOf } from "../../lib/formatDate";
 import type { AppDispatch, RootState } from "../../types";
 
+const authButton =
+  "inline-flex items-center gap-2 rounded-pill px-4 py-[9px] text-[14px] font-semibold transition-colors max-[820px]:h-[34px] max-[820px]:px-[14px] max-[820px]:text-[13.5px]";
+
+const dropdownItem =
+  "flex items-center gap-[10px] rounded-[9px] px-3 py-[10px] text-[14px] text-body cursor-pointer hover:bg-chip hover:text-ink";
+
 const HeaderRight = () => {
   const { user } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch<AppDispatch>();
 
   return (
-    <div className="header-right">
+    <div className="flex flex-none items-center gap-[10px]">
       {user ? (
         <>
-          <Link to="/posts/create-post" className="register-btn write-pill">
+          <Link
+            to="/posts/create-post"
+            className={`${authButton} h-9 bg-accent px-4 text-[14px] text-white hover:bg-accent-ink`}
+          >
             <i className="bi bi-pencil"></i>
             <span className="btn-text">Write</span>
           </Link>
-          <div className="user-dropdown">
-            <div className="user-info-wrapper">
-              <div className="username-container">
-                <span className="username-text">{user.username}</span>
+          <div className="group relative flex items-center">
+            <div className="flex cursor-pointer items-center gap-[10px]">
+              <div className="block max-[820px]:hidden">
+                <span className="text-[14px] font-medium text-body">
+                  {user.username}
+                </span>
               </div>
               <div className="user-avatar">
                 {user?.profilePhoto?.url ? (
@@ -30,36 +41,39 @@ const HeaderRight = () => {
                     loading="lazy"
                   />
                 ) : (
-                  <span className="avatar-initials">
+                  <span className="font-display text-[13px] font-bold tracking-normal text-accent">
                     {initialsOf(user.username)}
                   </span>
                 )}
               </div>
             </div>
-            <div className="dropdown-menu">
-              <Link to={`/profile/${user?._id}`} className="dropdown-item">
+            <div className="invisible absolute right-0 top-[calc(100%+10px)] min-w-[180px] -translate-y-1 rounded border border-line bg-surface p-[6px] opacity-0 shadow transition-[opacity,transform,visibility] duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <Link to={`/profile/${user?._id}`} className={dropdownItem}>
                 <i className="bi bi-person"></i> Profile
               </Link>
               {user?.isAdmin ? (
-                <Link to="/admin-dashboard" className="dropdown-item">
+                <Link to="/admin-dashboard" className={dropdownItem}>
                   <i className="bi bi-shield-check"></i> Dashboard
                 </Link>
               ) : null}
-              <div
-                onClick={() => dispatch(logoutUser())}
-                className="dropdown-item"
-              >
+              <div onClick={() => dispatch(logoutUser())} className={dropdownItem}>
                 <i className="bi bi-box-arrow-right"></i> Logout
               </div>
             </div>
           </div>
         </>
       ) : (
-        <div className="auth-buttons">
-          <Link to="/login" className="login-btn">
+        <div className="flex items-center gap-2">
+          <Link
+            to="/login"
+            className={`${authButton} border border-line bg-surface text-ink hover:border-[#d9d1c4]`}
+          >
             <span className="btn-text">Log in</span>
           </Link>
-          <Link to="/register" className="register-btn">
+          <Link
+            to="/register"
+            className={`${authButton} bg-accent text-white hover:bg-accent-ink`}
+          >
             <span className="btn-text">Get started</span>
           </Link>
         </div>
