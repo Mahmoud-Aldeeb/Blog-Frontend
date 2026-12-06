@@ -944,16 +944,6 @@ html::-webkit-scrollbar-thumb {
 
 /* ---------- post cards ---------- */
 
-.post-list-container {
-  width: 100%;
-}
-
-.post-list-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-}
-
 .post-item {
   min-width: 0;
 }
@@ -3502,10 +3492,6 @@ html::-webkit-scrollbar-thumb {
 /* ---------- responsive ---------- */
 
 @media (max-width: 1080px) {
-  .post-list-grid {
-    grid-template-columns: 1fr;
-  }
-
   .posts-page-container {
     grid-template-columns: 1fr;
     gap: 28px;

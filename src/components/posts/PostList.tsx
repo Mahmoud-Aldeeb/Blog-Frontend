@@ -22,8 +22,8 @@ const PostList = ({ posts, emptyTitle, emptyBody }: PostListProps) => {
   }
 
   return (
-    <div className="post-list-container">
-      <div className="post-list-grid">
+    <div className="w-full">
+      <div className="grid grid-cols-2 gap-7 max-[1080px]:grid-cols-1">
         {posts.map((post, index) => (
           <PostItem key={post?._id || index} post={post} />
         ))}
