@@ -1,3 +1,4 @@
+import LikersButton from "../people/LikersButton";
 import {
   createContext,
   useCallback,
@@ -174,6 +175,12 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
                       ></i>
                       <span>{loaded?.likes?.length || 0} Likes</span>
                     </button>
+                    <LikersButton
+                      kind="posts"
+                      id={loaded?._id}
+                      count={loaded?.likes?.length || 0}
+                      className="ml-3 cursor-pointer border-0 bg-transparent p-0 text-[13px] font-medium text-muted underline-offset-2 hover:text-ink hover:underline"
+                    />
                   </div>
                   <span className="text-[13px] text-muted">
                     {loaded?.comments?.length || 0} Comments

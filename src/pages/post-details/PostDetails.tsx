@@ -1,3 +1,4 @@
+import LikersButton from "../../components/people/LikersButton";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
@@ -217,6 +218,8 @@ const PostDetails = () => {
                 ></i>
                 <span className="inline-flex items-baseline gap-[4px]"><span>{post?.likes?.length || 0}</span><span>Likes</span></span>
               </button>
+
+              <LikersButton kind="posts" id={post?._id} count={post?.likes?.length || 0} />
 
               {/* <div className="share-section">
                 <span>Share:</span>

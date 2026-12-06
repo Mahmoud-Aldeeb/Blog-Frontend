@@ -1,3 +1,4 @@
+import LikersButton from "../people/LikersButton";
 import { useState } from "react";
 import "./comment-list.css";
 import UpdateCommentModal from "./UpdateCommentModal";
@@ -165,6 +166,15 @@ const CommentList = ({ comments }: CommentListProps) => {
                     )}
                   {comment?.text}
                 </p>
+              </div>
+
+              <div className="mt-1 pl-[2px]">
+                <LikersButton
+                  kind="comments"
+                  id={comment?._id}
+                  count={comment?.likes?.length || 0}
+                  className="cursor-pointer border-0 bg-transparent p-0 text-[12.5px] font-medium text-muted underline-offset-2 hover:text-ink hover:underline"
+                />
               </div>
 
               {replyingTo === comment._id && (
