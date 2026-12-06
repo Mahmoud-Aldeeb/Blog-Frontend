@@ -17,23 +17,25 @@ import {
 import { useParams, useNavigate } from "react-router-dom";
 import PostItem from "../../components/posts/PostItem";
 import { logoutUser } from "../../redux/apiCalls/authApiCall";
+import type { FormEvent } from "react";
+import type { AppDispatch, RootState } from "../../types";
 
 const Profile = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const { profile, loading, isProfileDeleted } = useSelector(
-    (state) => state.profile
+    (state: RootState) => state.profile
   );
-  const { user } = useSelector((state) => state.auth);
+  const { user } = useSelector((state: RootState) => state.auth);
   // const { postsCount } = useSelector((state) => state.post);
   const [updateProfile, setUpdateProfile] = useState(false);
-  const [file, setFile] = useState(null);
-  const [preview, setPreview] = useState(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
-  const fileInputRef = useRef(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
   useEffect(() => {
-    dispatch(getUserProfile(id));
+    if (id) dispatch(getUserProfile(id));
     window.scrollTo(0, 0);
   }, [dispatch, id]);
 
@@ -62,7 +64,7 @@ const Profile = () => {
   };
 
   // Form Submit Handler
-  const formSubmitHandler = async (e) => {
+  const formSubmitHandler = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!file) return toast.warning("Please select an image first!");
     if (uploading) return undefined;
@@ -81,7 +83,7 @@ const Profile = () => {
       if (result && result.ok) {
         clearSelectedFile();
         // Read the photo back from the server so the page shows the stored file.
-        dispatch(getUserProfile(id));
+        if (id) dispatch(getUserProfile(id));
       }
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -96,11 +98,12 @@ const Profile = () => {
       title: "Are you sure?",
       text: "Once deleted, you will not be able to recover your account!",
       icon: "warning",
-      buttons: true,
+      buttons: true as unknown as (string | boolean)[],
       dangerMode: true,
     }).then((isOk) => {
       if (isOk) {
-        dispatch(deleteProfile(user?._id));
+        if (!user?._id) return;
+        dispatch(deleteProfile(user._id));
         dispatch(logoutUser());
       }
     });
@@ -169,7 +172,7 @@ const Profile = () => {
                         id="profile-avatar-input"
                         ref={fileInputRef}
                         accept="image/*"
-                        onChange={(e) => setFile(e.target.files[0] || null)}
+                        onChange={(e) => setFile(e.target.files?.[0] || null)}
                       />
                       {file && (
                         <button
@@ -220,7 +223,7 @@ const Profile = () => {
                     <i className="bi bi-calendar-check"></i>
                     <span>
                       Joined{" "}
-                      {new Date(profile?.createdAt).toLocaleDateString("en-GB", {
+                      {new Date(profile?.createdAt ?? "").toLocaleDateString("en-GB", {
                         month: "long",
                         year: "numeric",
                       })}
@@ -301,7 +304,7 @@ const Profile = () => {
         </div>
       )}
 
-      {updateProfile && (
+      {updateProfile && profile && (
         <UpdateProfileModal
           profile={profile}
           setUpdateProfile={setUpdateProfile}
