@@ -2466,8 +2466,8 @@ a.activity-item:hover .activity-content p {
   /* The header cluster has to share one row with the wordmark and the menu
      button, so the avatar comes down a size and keeps its edge spacing. */
   .user-avatar {
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 36px;
   }
 
   /* Avatar and name share a row instead of the photo taking one of its own. */

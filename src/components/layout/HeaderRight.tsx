@@ -24,7 +24,7 @@ const HeaderRight = () => {
         <>
           <Link
             to="/posts/create-post"
-            className={`${authButton} h-9 bg-accent px-4 py-0 text-[14px] text-white hover:bg-accent-ink max-[820px]:h-8 max-[820px]:gap-[6px] max-[820px]:px-3 max-[820px]:text-[13px]`}
+            className={`${authButton} h-9 max-[820px]:hidden bg-accent px-4 py-0 text-[14px] text-white hover:bg-accent-ink max-[820px]:h-8 max-[820px]:gap-[6px] max-[820px]:px-3 max-[820px]:text-[13px]`}
           >
             <i className="bi bi-pencil"></i>
             <span className="btn-text">Write</span>

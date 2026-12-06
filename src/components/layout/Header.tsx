@@ -34,44 +34,21 @@ const Header = () => {
   return (
     <>
       <header className="sticky top-0 z-[60] flex h-[68px] items-center border-b border-line bg-[rgba(250,248,244,0.94)] backdrop-blur-[8px] backdrop-saturate-[1.4] max-[820px]:h-14">
-        <div className="mx-auto flex w-full max-w-wide items-center gap-7 px-6 max-[820px]:gap-2 max-[820px]:px-3">
-          <div className="flex flex-none items-center gap-3">
+        <div className="mx-auto flex w-full max-w-wide items-center gap-7 px-6 max-[820px]:gap-3 max-[820px]:px-4">
+          <div className="flex flex-none items-center gap-3 max-[820px]:mr-auto">
             <Link
               to="/"
               className="inline-flex items-center gap-[10px] max-[820px]:mr-auto max-[820px]:gap-2"
               aria-label="Blog home"
             >
-              <span className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-[9px] bg-accent font-display text-[16px] font-extrabold tracking-normal text-white max-[820px]:h-[26px] max-[820px]:w-[26px] max-[820px]:rounded-[8px] max-[820px]:text-[14px]">
+              <span className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-[9px] bg-accent font-display text-[16px] font-extrabold tracking-normal text-white max-[820px]:h-[30px] max-[820px]:w-[30px] max-[820px]:rounded-[9px] max-[820px]:text-[16px]">
                 B
               </span>
-              <span className="font-display text-[20px] font-bold tracking-[-0.02em] text-ink max-[820px]:text-[17px]">
+              <span className="font-display text-[20px] font-bold tracking-[-0.02em] text-ink max-[820px]:text-[19px]">
                 Blog
               </span>
             </Link>
 
-            <button
-              type="button"
-              className="hidden h-10 w-10 items-center justify-center rounded-pill border-0 bg-transparent p-0 text-[20px] text-ink max-[820px]:flex max-[820px]:h-9 max-[820px]:w-9"
-              aria-label="Menu"
-              aria-expanded={toggle}
-              onClick={() => setToggle(!toggle)}
-            >
-              <div className="relative h-[14px] w-5">
-                <span
-                  className={`${menuBar} top-0 ${
-                    toggle ? "translate-y-[6px] rotate-45" : ""
-                  }`}
-                ></span>
-                <span
-                  className={`${menuBar} top-[6px] ${toggle ? "opacity-0" : ""}`}
-                ></span>
-                <span
-                  className={`${menuBar} top-[12px] ${
-                    toggle ? "-translate-y-[6px] -rotate-45" : ""
-                  }`}
-                ></span>
-              </div>
-            </button>
           </div>
 
           <Navbar
@@ -82,6 +59,29 @@ const Header = () => {
           />
 
           <HeaderRight />
+          <button
+            type="button"
+            className="hidden h-10 w-10 items-center justify-center rounded-pill border-0 bg-transparent p-0 text-[20px] text-ink max-[820px]:flex max-[820px]:h-10 max-[820px]:w-10 max-[820px]:bg-chip"
+            aria-label="Menu"
+            aria-expanded={toggle}
+            onClick={() => setToggle(!toggle)}
+          >
+            <div className="relative h-[14px] w-5">
+              <span
+                className={`${menuBar} top-0 ${
+                  toggle ? "translate-y-[6px] rotate-45" : ""
+                }`}
+              ></span>
+              <span
+                className={`${menuBar} top-[6px] ${toggle ? "opacity-0" : ""}`}
+              ></span>
+              <span
+                className={`${menuBar} top-[12px] ${
+                  toggle ? "-translate-y-[6px] -rotate-45" : ""
+                }`}
+              ></span>
+            </div>
+          </button>
         </div>
       </header>
       <Tabbar />
