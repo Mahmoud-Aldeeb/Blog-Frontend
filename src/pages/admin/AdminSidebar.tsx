@@ -51,6 +51,11 @@ const AdminSidebar = () => {
       icon: "bi bi-chat-left-text",
       label: "Comments",
     },
+    {
+      path: "/admin-dashboard/newsletter-table",
+      icon: "bi bi-envelope-paper",
+      label: "Newsletter",
+    },
   ];
 
 
