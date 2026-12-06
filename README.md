@@ -71,8 +71,9 @@ src/
   index.css                  the whole stylesheet: fonts, tokens, layout, pages
   images/                    images bundled by the build
   pages/                     one folder per screen
-    home/                    Home plus its sections: Hero, Stats, Cta, ErrorBoundary
-    posts-page/              the all-posts feed
+    home/                    Home plus its sections: Hero, Stats, Cta
+    posts/                   the all-posts feed
+    following/               the feed of writers you follow
     post-details/            a post, its comments and the edit modal
     create-post/             the compose page
     profile/                 a writer's profile and the profile edit modal
@@ -82,8 +83,8 @@ src/
     not-found/               the 404 page
     admin/                   the admin area
       AdminSidebar.tsx       the admin navigation rail
-      AdminMain.tsx          dashboard cards, recent activity, profile summary
-      AdminDashboard.tsx     dashboard layout: sidebar plus main
+      AdminOverview.tsx      dashboard cards, recent activity, profile summary
+      AdminLayout.tsx        the admin shell: sidebar plus overview
       UsersTable.tsx         users list, delete user
       PostsTable.tsx         posts list, delete post
       CategoriesTable.tsx    categories list, delete category
@@ -92,10 +93,9 @@ src/
   components/                pieces shared by more than one page
     layout/                  Header, HeaderRight, Navbar, Tabbar, Footer
     posts/                   PostItem, PostList, PostOverlay (the read overlay)
-    comments/                AddComment, CommentList, UpdateCommentModal
-    pagination/              Pagination: the page switcher under the all-posts feed
-    sidebar/                 the filter sidebar on the all-posts page
-    ui/                      States: loading, empty and error blocks
+    comments/                AddComment, CommentList, CommentItem, UpdateCommentModal
+    people/                  LikersButton, PeopleModal (likers, followers, following)
+    ui/                      States, WritingLine, ErrorBoundary
     GoogleLoginButton.tsx    the Google sign-in button
   redux/
     store.ts                 the store
@@ -113,12 +113,17 @@ src/
     auth.ts                  login, register, verify email, Google sign-in
     categories.ts            list, count, create, delete
     password.ts              reset link, check link, set new password
+  hooks/                     React logic a screen shares or needs out of its JSX
+    useFollow.ts             follow state and toggle on a profile
+    useConfirmDelete.ts      the confirm-then-delete dialog used by admin and comments
+    useProfileForm.ts        profile edit form state and submit
+    useRecentActivity.ts     the admin dashboard activity list
+    useDraftAutosave.ts      compose page draft saving
   lib/                       small functions with no React and no state
-    formatDate.ts            the date format used across the site
-    apiError.ts              pull a readable message out of an axios failure
+    formatDate.ts            date format, avatar letter and initials
+    apiError.ts              readable messages out of axios failures
     commentAuthor.ts         read a comment's author from either payload shape
-  utils/                     browser-facing helpers
-    imageUpload.ts           resize a picked photo in the browser, read upload errors
+    imageUpload.ts           resize a picked photo in the browser
   config/
     googleConfig.ts          load the Google SDK, initialise and render the button
   types/                     every shared type
@@ -133,7 +138,7 @@ public/                      index.html, favicon, images that are served as file
 ```
 
 Two rules keep the folders honest: a file lives in `components/` only when more
-than one page uses it, and anything under `lib/` or `utils/` is a function, not a
+than one page uses it, and anything under `lib/` is a function, not a
 screen. Admin styles, like every other style, are in `src/index.css`.
 
 ## Architecture
@@ -166,3 +171,19 @@ page or component  ->  redux thunk  ->  services/  ->  http.ts  ->  API
 | A block two screens use | `src/components/` |
 | A shape the API or the store returns | `src/types/` |
 | A pure helper (formatting, parsing) | `src/lib/` |
+| Stateful logic a component should not carry | `src/hooks/` |
+
+## Status and what is claimed
+
+Nothing here has been released from this branch yet. The refactor changes
+structure only. It was checked by capturing 14 pages at 390 and 1280 pixels
+against the pre-refactor build (text, overflow and pixels identical) and by a
+logged-in flow script (login, comment, reply, like, follow and unfollow, admin
+dashboard and four admin tables). One bug was fixed separately: a liked comment
+now shows its new count.
+
+Earlier performance numbers (CLS 0.178 on desktop, and per-post metadata as a
+future fix) are a dated baseline from before this work. No after-release
+numbers are recorded, so none are claimed. The feed is rendered in the browser,
+not on the server. Search visibility comes from the sitemap, the links between
+pages, and the per-post metadata function.
