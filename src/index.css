@@ -3364,3 +3364,107 @@ a.activity-item:hover .activity-content p {
     padding: 20px 16px 16px;
   }
 }
+
+/* ---------- newsletter ---------- */
+
+.subscribe {
+  max-width: 460px;
+  padding-bottom: 22px;
+}
+
+.subscribe-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.subscribe-form {
+  display: flex;
+  gap: 8px;
+}
+
+.subscribe-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  color: var(--ink);
+  outline: none;
+}
+
+.subscribe-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.subscribe-form button {
+  height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.subscribe-form button:hover {
+  background: var(--accent-ink);
+}
+
+.subscribe-form button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.subscribe-note {
+  margin: 8px 2px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.subscribe-note.is-error {
+  color: var(--like);
+}
+
+.newsletter-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 48px 24px 24px;
+}
+
+.newsletter-note {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--body-text);
+}
+
+.newsletter-back {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .subscribe {
+    max-width: none;
+  }
+
+  .newsletter-page {
+    padding: 32px 16px 16px;
+  }
+}

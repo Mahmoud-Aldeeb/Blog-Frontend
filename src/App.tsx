@@ -32,6 +32,7 @@ import { PostOverlayProvider } from "./components/posts/PostOverlay";
 import { ComposerProvider } from "./components/composer/ComposerContext";
 import { BookmarksProvider } from "./components/posts/BookmarksContext";
 import BookmarksPage from "./pages/bookmarks/BookmarksPage";
+import NewsletterResult from "./pages/newsletter/NewsletterResult";
 import ComposeRoute from "./components/composer/ComposeRoute";
 
 interface AuthState {
@@ -69,6 +70,8 @@ function App() {
         />
         <Route path="/following" element={<FollowingPage />} />
         <Route path="/search" element={<SearchPage />} />
+        <Route path="/newsletter/confirm/:token" element={<NewsletterResult kind="confirm" />} />
+        <Route path="/newsletter/unsubscribe/:token" element={<NewsletterResult kind="unsubscribe" />} />
         <Route
           path="/bookmarks"
           element={user ? <BookmarksPage /> : <Navigate to="/login" />}
