@@ -30,6 +30,8 @@ import Notifications from "./pages/notifications/Notifications";
 import SearchPage from "./pages/search/SearchPage";
 import { PostOverlayProvider } from "./components/posts/PostOverlay";
 import { ComposerProvider } from "./components/composer/ComposerContext";
+import { BookmarksProvider } from "./components/posts/BookmarksContext";
+import BookmarksPage from "./pages/bookmarks/BookmarksPage";
 import ComposeRoute from "./components/composer/ComposeRoute";
 
 interface AuthState {
@@ -43,6 +45,7 @@ function App() {
       <ToastContainer theme="colored" position="top-center" />
       <PostOverlayProvider>
       <ComposerProvider>
+      <BookmarksProvider>
       <Header />
       <Routes>
         <Route path="/" element={<PostsPage />} />
@@ -66,6 +69,10 @@ function App() {
         />
         <Route path="/following" element={<FollowingPage />} />
         <Route path="/search" element={<SearchPage />} />
+        <Route
+          path="/bookmarks"
+          element={user ? <BookmarksPage /> : <Navigate to="/login" />}
+        />
         <Route
           path="/notifications"
           element={user ? <Notifications /> : <Navigate to="/login" />}
@@ -104,6 +111,7 @@ function App() {
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </BookmarksProvider>
       <Footer />
       </ComposerProvider>
       </PostOverlayProvider>

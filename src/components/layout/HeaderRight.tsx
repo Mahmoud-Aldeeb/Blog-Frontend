@@ -60,6 +60,9 @@ const HeaderRight = () => {
               <Link to={`/profile/${user?._id}`} className={dropdownItem}>
                 <i className="bi bi-person"></i> Profile
               </Link>
+              <Link to="/bookmarks" className={dropdownItem}>
+                <i className="bi bi-bookmark"></i> Saved
+              </Link>
               {user?.isAdmin ? (
                 <Link to="/admin-dashboard" className={dropdownItem}>
                   <i className="bi bi-shield-check"></i> Dashboard

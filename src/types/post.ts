@@ -16,6 +16,20 @@ export interface SearchResults {
   hasMore: boolean;
 }
 
+/** One page of the reader's saved posts. */
+export interface BookmarksPage {
+  page: number;
+  total: number;
+  hasMore: boolean;
+  results: Post[];
+}
+
+/** What saving or unsaving a post returns. */
+export interface BookmarkToggle {
+  bookmarked: boolean;
+  savedCount: number;
+}
+
 export interface Post {
   _id: string;
   title: string;

@@ -1,5 +1,6 @@
 import ComposerBox from "../../components/composer/ComposerBox";
 import LikersButton from "../../components/people/LikersButton";
+import BookmarkButton from "../../components/posts/BookmarkButton";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
@@ -221,6 +222,8 @@ const PostDetails = () => {
               </button>
 
               <LikersButton kind="posts" id={post?._id} count={post?.likes?.length || 0} />
+
+              <BookmarkButton postId={post?._id} withLabel />
 
               {/* <div className="share-section">
                 <span>Share:</span>

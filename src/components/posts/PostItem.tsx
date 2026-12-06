@@ -4,6 +4,7 @@ import type { MouseEvent } from "react";
 import "./PostItem.css";
 import { firstLetter, formatDate } from "../../lib/formatDate";
 import { usePostOverlay } from "./PostOverlay";
+import BookmarkButton from "./BookmarkButton";
 import type { Post } from "../../types";
 
 interface PostItemProps {
@@ -121,6 +122,9 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
               <i className="bi bi-chat-left-fill text-[12.5px] text-muted"></i>
               <span>{post?.commentCount ?? post?.comments?.length ?? 0}</span>
             </button>
+            <span className="ml-auto">
+              <BookmarkButton postId={post?._id} />
+            </span>
           </div>
 
         </div>

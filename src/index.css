@@ -3283,3 +3283,84 @@ a.activity-item:hover .activity-content p {
     font-size: 15px;
   }
 }
+
+/* ---------- saved posts ---------- */
+
+.bookmark-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--body-text);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.bookmark-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.bookmark-btn.is-saved {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.bookmark-btn.with-label {
+  width: auto;
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+
+.bookmarks-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 24px 24px;
+}
+
+.bookmarks-intro {
+  margin: -8px 0 20px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.bookmarks-empty {
+  padding: 56px 20px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--muted);
+}
+
+.bookmarks-empty i {
+  font-size: 26px;
+  color: var(--accent);
+}
+
+.bookmarks-empty h3 {
+  margin: 10px 0 6px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.bookmarks-empty p {
+  margin: 0;
+  font-size: 14.5px;
+}
+
+@media (max-width: 720px) {
+  .bookmarks-page {
+    padding: 20px 16px 16px;
+  }
+}

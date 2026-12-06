@@ -1,5 +1,12 @@
 import { authConfig, http, uploadConfig } from "./http";
-import type { PeoplePage, Post, PostQuery, SearchResults } from "../types";
+import type {
+  BookmarkToggle,
+  BookmarksPage,
+  PeoplePage,
+  Post,
+  PostQuery,
+  SearchResults,
+} from "../types";
 
 /** How many posts a feed request returns. */
 export const POST_PER_PAGE = 6;
@@ -10,6 +17,31 @@ export const fetchPostsPage = async (query: PostQuery): Promise<Post[]> => {
   if (query.pageNumber) params.set("pageNumber", String(query.pageNumber));
   if (query.category) params.set("category", query.category);
   const { data } = await http.get<Post[]>(`/api/posts?${params.toString()}`);
+  return data;
+};
+
+/** The post ids this reader has saved, for the bookmark buttons. */
+export const fetchBookmarkIds = async (token: string): Promise<string[]> => {
+  const { data } = await http.get<{ ids: string[] }>("/api/posts/bookmarks/ids", authConfig(token));
+  return data.ids;
+};
+
+/** Saves a post, or unsaves it when it was already saved. */
+export const toggleBookmarkPost = async (postId: string, token: string): Promise<BookmarkToggle> => {
+  const { data } = await http.put<BookmarkToggle>(
+    `/api/posts/${postId}/bookmark`,
+    {},
+    authConfig(token)
+  );
+  return data;
+};
+
+/** One page of the reader's saved posts, newest save first. */
+export const fetchBookmarksPage = async (pageNumber: number, token: string): Promise<BookmarksPage> => {
+  const { data } = await http.get<BookmarksPage>(
+    `/api/posts/bookmarks?pageNumber=${pageNumber}`,
+    authConfig(token)
+  );
   return data;
 };
 
