@@ -791,7 +791,7 @@ html::-webkit-scrollbar-thumb {
   margin: 0 auto;
   padding: 0 24px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 40px;
   align-items: start;
 }

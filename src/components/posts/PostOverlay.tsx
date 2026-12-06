@@ -97,7 +97,7 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
                     className="h-full w-full object-cover"
                   />
                   <div className="post-category-badge">
-                    <Link to={`/posts/categories/${loaded.category}`}>
+                    <Link to={`/posts?category=${encodeURIComponent(loaded.category)}`}>
                       {loaded.category}
                     </Link>
                   </div>

@@ -137,7 +137,7 @@ const PostDetails = () => {
 
           {/* Category Badge */}
           <div className="post-category-badge">
-            <Link to={`/posts/categories/${post?.category}`}>
+            <Link to={`/posts?category=${encodeURIComponent(post?.category)}`}>
               {post?.category}
             </Link>
           </div>

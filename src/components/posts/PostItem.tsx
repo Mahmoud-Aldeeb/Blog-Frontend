@@ -32,7 +32,7 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
             className="h-full w-full object-cover transition-transform duration-[400ms] ease-[ease] group-hover:scale-[1.02]"
           />
           <div className="post-category-badge">
-            <Link to={`/posts/categories/${post?.category}`}>
+            <Link to={`/posts?category=${encodeURIComponent(post?.category)}`}>
               {post?.category}
             </Link>
           </div>

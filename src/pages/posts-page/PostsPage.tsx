@@ -1,120 +1,215 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import "./posts-page.css";
-// import { posts } from "../../dummyData";
 import PostList from "../../components/posts/PostList";
-import Sidebar from "../../components/sidebar/Sidebar";
-import Pagination from "../../components/pagination/Pagination";
+import CategoryFilter from "../../components/posts/CategoryFilter";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchPosts, getPostsCount } from "../../redux/apiCalls/postApiCall";
+import { getPostsCount } from "../../redux/apiCalls/postApiCall";
+import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
 import { SkeletonFeed, ErrorState } from "../../components/ui/States";
-import type { AppDispatch, RootState } from "../../types";
+import request from "../../utils/request";
+import type { AppDispatch, Post, RootState } from "../../types";
 
 const POST_PER_PAGE = 6;
+
+// Survives a trip to a post and back, so Back lands where he left off.
+interface FeedCache {
+  key: string;
+  posts: Post[];
+  page: number;
+  hasMore: boolean;
+  scrollY: number;
+}
+let cache: FeedCache | null = null;
+
 const PostsPage = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const { postsCount, posts, error } = useSelector(
-    (state: RootState) => state.post
+  const [params, setParams] = useSearchParams();
+  const category = params.get("category");
+  const key = category ?? "";
+
+  const { postsCount } = useSelector((state: RootState) => state.post);
+  const { categories } = useSelector((state: RootState) => state.category);
+
+  const restored = cache && cache.key === key ? cache : null;
+  const [posts, setPosts] = useState<Post[]>(restored?.posts ?? []);
+  const [page, setPage] = useState<number>(restored?.page ?? 0);
+  const [hasMore, setHasMore] = useState<boolean>(restored?.hasMore ?? true);
+  const [loading, setLoading] = useState<boolean>(!restored);
+  const [failed, setFailed] = useState<boolean>(false);
+  const requestId = useRef(0);
+  const busy = useRef(false);
+  const sentinel = useRef<HTMLDivElement>(null);
+  const live = useRef({ key, posts, page, hasMore });
+  live.current = { key, posts, page, hasMore };
+
+  const loadPage = useCallback(
+    async (nextPage: number, reset: boolean) => {
+      if (busy.current && !reset) return;
+      busy.current = true;
+      const id = ++requestId.current;
+      setFailed(false);
+      if (reset) setLoading(true);
+      try {
+        const q = new URLSearchParams({ pageNumber: String(nextPage) });
+        if (category) q.set("category", category);
+        const { data } = await request.get<Post[]>(`/api/posts?${q.toString()}`);
+        if (id !== requestId.current) return;
+        setPosts((prev) => {
+          const base = reset ? [] : prev;
+          const seen = new Set(base.map((p) => p._id));
+          return [...base, ...data.filter((p) => !seen.has(p._id))];
+        });
+        setPage(nextPage);
+        setHasMore(data.length === POST_PER_PAGE);
+      } catch {
+        if (id === requestId.current) setFailed(true);
+      } finally {
+        if (id === requestId.current) {
+          busy.current = false;
+          setLoading(false);
+        }
+      }
+    },
+    [category]
   );
-  const [loading, setLoading] = useState<boolean>(true);
-  const pages = Math.ceil((postsCount ?? 0) / POST_PER_PAGE);
 
+  // First page, and again whenever the filter changes.
+  const firstRun = useRef(true);
   useEffect(() => {
-    setLoading(true);
-    dispatch(fetchPosts(currentPage));
+    if (firstRun.current && restored) {
+      firstRun.current = false;
+      requestAnimationFrame(() => window.scrollTo(0, restored.scrollY));
+      return;
+    }
+    firstRun.current = false;
+    busy.current = false;
+    setPosts([]);
+    setPage(0);
+    setHasMore(true);
     window.scrollTo(0, 0);
-
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 400);
-
-    return () => clearTimeout(timer);
-  }, [currentPage, dispatch]);
+    loadPage(1, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
   useEffect(() => {
     dispatch(getPostsCount());
+    dispatch(fetchCategory());
   }, [dispatch]);
 
-  if (loading) {
-    return (
-      <div className="posts-page-wrapper page-wrapper">
-        <div className="posts-page-header">
-          <div className="header-content">
-            <h1 className="page-title">All posts</h1>
-            <p className="page-subtitle">
-              Discover amazing content from our community of writers
-            </p>
-          </div>
-        </div>
-        <div className="posts-page-container">
-          <div className="main-content">
-            <SkeletonFeed count={4} />
-          </div>
-        </div>
-      </div>
-    );
-  }
+  // Remember the feed on the way out.
+  useEffect(() => {
+    return () => {
+      const l = live.current;
+      cache = {
+        key: l.key,
+        posts: l.posts,
+        page: l.page,
+        hasMore: l.hasMore,
+        scrollY: window.scrollY,
+      };
+    };
+  }, []);
 
-  if (error) {
-    return (
-      <div className="posts-page-wrapper page-wrapper">
-        <div className="posts-page-header">
-          <div className="header-content">
-            <h1 className="page-title">All posts</h1>
-            <p className="page-subtitle">
-              Discover amazing content from our community of writers
-            </p>
-          </div>
-        </div>
-        <div className="posts-page-container">
-          <div className="main-content">
-            <ErrorState
-              title="We couldn't load the posts"
-              body="The server did not answer. Your connection looks fine, so it is on our side."
-              note="Nothing was lost. Every post is still saved."
-              onRetry={() => dispatch(fetchPosts(currentPage))}
-            />
-          </div>
-        </div>
-      </div>
+  // Load the next page as the bottom comes into view.
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el || loading || !hasMore || failed) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !busy.current) loadPage(page + 1, false);
+      },
+      { rootMargin: "500px 0px" }
     );
-  }
+    io.observe(el);
+    return () => io.disconnect();
+  }, [loading, hasMore, failed, page, loadPage]);
 
-  return (
-    <div className="posts-page-wrapper page-wrapper">
-      <div className="posts-page-header">
-        <div className="header-content">
-          <h1 className="page-title">All posts</h1>
-          <p className="page-subtitle">
-            Discover amazing content from our community of writers
-          </p>
+  const choose = (next: string | null) => {
+    if (next) setParams({ category: next });
+    else setParams({});
+  };
+
+  const header = (
+    <div className="posts-page-header">
+      <div className="header-content">
+        <h1 className="page-title">{category ? category : "All posts"}</h1>
+        <p className="page-subtitle">
+          {category
+            ? `Posts filed under ${category}`
+            : "Discover amazing content from our community of writers"}
+        </p>
+        {!category && postsCount !== null && (
           <div className="inline-flex h-[30px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid border-transparent bg-chip px-[14px] text-[13px] font-medium text-body self-start mt-1">
             <i className="bi bi-journal-text"></i>
             <span>{postsCount} posts</span>
           </div>
-        </div>
-
-        <div className="header-decoration">
-          <div className="decoration-dot dot-1"></div>
-          <div className="decoration-dot dot-2"></div>
-          <div className="decoration-line"></div>
-        </div>
+        )}
       </div>
+
+      <div className="header-decoration">
+        <div className="decoration-dot dot-1"></div>
+        <div className="decoration-dot dot-2"></div>
+        <div className="decoration-line"></div>
+      </div>
+    </div>
+  );
+
+  const showInitialError = failed && posts.length === 0;
+
+  return (
+    <div className="posts-page-wrapper page-wrapper">
+      {header}
 
       <section className="posts-page-container">
         <div className="main-content">
-          <PostList posts={posts} />
-        </div>
+          <CategoryFilter categories={categories} active={category} onChange={choose} />
 
-        <div className="sticky top-[92px] max-[1080px]:static max-[1080px]:order-2">
-          <Sidebar />
-        </div>
-        <div>
-          <Pagination
-            pages={pages}
-            currentPage={currentPage}
-            setCurrentPage={setCurrentPage}
-          />
+          <div className="pt-6 max-[820px]:pt-4">
+            {loading ? (
+              <SkeletonFeed count={4} />
+            ) : showInitialError ? (
+              <ErrorState
+                title="We couldn't load the posts"
+                body="The server did not answer. Your connection looks fine, so it is on our side."
+                note="Nothing was lost. Every post is still saved."
+                onRetry={() => loadPage(1, true)}
+              />
+            ) : (
+              <>
+                <PostList
+                  posts={posts}
+                  emptyTitle={category ? `Nothing in ${category} yet` : undefined}
+                  emptyBody={category ? "Try another category, or write the first one." : undefined}
+                />
+
+                {hasMore && !failed && posts.length > 0 && (
+                  <div ref={sentinel} className="mt-7" aria-live="polite">
+                    <SkeletonFeed count={1} />
+                  </div>
+                )}
+
+                {failed && posts.length > 0 && (
+                  <div className="mt-8 flex flex-col items-center gap-3 text-[14px] text-muted">
+                    <span>We couldn't load more posts.</span>
+                    <button
+                      type="button"
+                      onClick={() => loadPage(page + 1, false)}
+                      className="h-10 cursor-pointer rounded-pill border border-solid border-line bg-surface px-5 text-[14px] font-medium text-ink"
+                    >
+                      Try again
+                    </button>
+                  </div>
+                )}
+
+                {!hasMore && posts.length > 0 && (
+                  <p className="mb-2 mt-10 text-center text-[14px] text-muted">
+                    You're all caught up. That's every post{category ? ` in ${category}` : ""}.
+                  </p>
+                )}
+              </>
+            )}
+          </div>
         </div>
       </section>
     </div>

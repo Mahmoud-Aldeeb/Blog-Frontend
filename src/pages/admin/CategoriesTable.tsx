@@ -183,7 +183,7 @@ const CategoriesTable = () => {
                       <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
                         <div className="flex items-center gap-[6px]">
                           <Link
-                            to={`/posts/categories/${category.title}`}
+                            to={`/posts?category=${encodeURIComponent(category.title)}`}
                             className="inline-flex items-center justify-center gap-2 h-[30px] px-[11px] rounded-pill border border-solid border-line bg-surface text-[12.5px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white"
                             title="View Category"
                           >
