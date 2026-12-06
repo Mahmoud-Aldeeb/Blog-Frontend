@@ -1,22 +1,13 @@
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 // import AddCategoryForm from "./AddCategoryForm";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
 import { getUsersCount } from "../../redux/apiCalls/profileApiCall";
 import { fetchPosts, getPostsCount } from "../../redux/apiCalls/postApiCall";
-import { formatDistanceToNow } from "date-fns";
 import { fetchAllComments } from "../../redux/apiCalls/commentApiCall";
+import { useRecentActivity } from "../../hooks/useRecentActivity";
 import type { AppDispatch, RootState } from "../../types";
-
-interface ActivityEvent {
-  key: string;
-  at: Date;
-  icon: string;
-  who: string;
-  what: string;
-  href: string;
-}
 
 const AdminMain = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -35,43 +26,7 @@ const AdminMain = () => {
 
   const categoriesCount = categories?.length || 0;
 
-  // Real recent events, newest first: the newest posts and the newest replies.
-  const recentActivity = useMemo(() => {
-    const events: ActivityEvent[] = [];
-
-    (posts || []).forEach((post) => {
-      if (!post?.createdAt) return;
-      events.push({
-        key: `post-${post._id}`,
-        at: new Date(post.createdAt),
-        icon: "journal-text",
-        who: post?.user?.username || "Someone",
-        what: "published a post",
-        href: `/posts/details/${post._id}`,
-      });
-    });
-
-    (comments || []).forEach((comment) => {
-      if (!comment?.createdAt) return;
-      events.push({
-        key: `comment-${comment._id}`,
-        at: new Date(comment.createdAt),
-        icon: "chat-left",
-        who: comment?.username || "Someone",
-        what: "replied to a post",
-        href: comment?.postId ? `/posts/details/${comment.postId}` : "/posts",
-      });
-    });
-
-    return events
-      .filter((event) => !Number.isNaN(event.at.getTime()))
-      .sort((a, b) => b.at.getTime() - a.at.getTime())
-      .slice(0, 6)
-      .map((event) => ({
-        ...event,
-        when: formatDistanceToNow(event.at, { addSuffix: true }),
-      }));
-  }, [posts, comments]);
+  const recentActivity = useRecentActivity(posts, comments);
 
   return (
     <div className="admin-main">
