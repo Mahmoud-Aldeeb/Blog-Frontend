@@ -1124,82 +1124,9 @@ html::-webkit-scrollbar-thumb {
   min-width: 0;
 }
 
-.sidebar-container {
-  position: sticky;
-  top: 92px;
-}
-
-/* ---------- sidebar ---------- */
-
-.sidebar {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 18px;
-}
-
 .sidebar-header {
   margin-bottom: 12px;
 }
-
-.sidebar-title {
-  font-size: 15px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.sidebar-title i {
-  color: var(--accent);
-  font-size: 14px;
-}
-
-.sidebar-subtitle {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-.categories-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.category-link {
-  display: block;
-  border-radius: var(--radius-sm);
-  padding: 9px 10px;
-}
-
-.category-link:hover {
-  background: var(--chip);
-}
-
-.category-content {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.category-icon {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.category-name {
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--body-text);
-}
-
-.category-arrow,
-.category-hover-effect,
-.category-count {
-  display: none;
-}
-
 
 .pagination-btn {
   height: 38px;
@@ -3361,11 +3288,6 @@ html::-webkit-scrollbar-thumb {
   .posts-page-container {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-
-  .sidebar-container {
-    position: static;
-    order: 2;
   }
 
   .admin-main .stats-grid {

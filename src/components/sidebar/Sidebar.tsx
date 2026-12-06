@@ -14,38 +14,34 @@ const Sidebar = () => {
     dispatch(fetchCategory());
   }, [dispatch]);
   return (
-    <div className="sidebar">
+    <div className="rounded-lg border border-line bg-surface p-[18px]">
       <div className="sidebar-header">
-        <h3 className="sidebar-title">
-          <i className="bi bi-tags-fill"></i>
+        <h3 className="flex items-center gap-2 text-[15px] font-bold">
+          <i className="bi bi-tags-fill text-[14px] text-accent"></i>
           Categories
         </h3>
-        <div className="sidebar-subtitle">Browse posts by category</div>
+        <div className="mt-[2px] text-[13px] text-muted">Browse posts by category</div>
       </div>
 
       <div className="categories-container">
-        <ul className="categories-list">
+        <ul className="flex flex-col gap-[2px]">
           {categories.map((category) => (
             <li key={category._id} className="category-item">
               <Link
                 to={`/posts/categories/${category?.title}`}
-                className="category-link"
+                className="block rounded-sm px-[10px] py-[9px] hover:bg-chip"
               >
-                <div className="category-content">
-                  <div className="category-icon">
+                <div className="flex items-center gap-[10px]">
+                  <div className="text-[13px] text-muted">
                     <i className="bi bi-hash"></i>
                   </div>
                   <div className="category-details">
-                    <span className="category-name">{category?.title}</span>
+                    <span className="text-[14.5px] font-medium text-body">{category?.title}</span>
                     {/* <span className="category-count">
                       {category.count || 0} posts
                     </span> */}
                   </div>
-                  <div className="category-arrow">
-                    <i className="bi bi-chevron-right"></i>
-                  </div>
                 </div>
-                <div className="category-hover-effect"></div>
               </Link>
             </li>
           ))}

@@ -106,7 +106,7 @@ const PostsPage = () => {
           <PostList posts={posts} />
         </div>
 
-        <div className="sidebar-container">
+        <div className="sticky top-[92px] max-[1080px]:static max-[1080px]:order-2">
           <Sidebar />
         </div>
         <div>
