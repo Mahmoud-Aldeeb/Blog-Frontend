@@ -103,12 +103,21 @@ src/
                              category, profile, password
     apiCalls/                one file per domain: the thunks that call the API
                              and dispatch into that domain's slice
+  services/                  data access: one typed function per API endpoint
+    http.ts                  the axios instance, base URL, auth and upload config
+    posts.ts                 feed, following feed, single post, likes, likers,
+                             create, update, delete
+    comments.ts              create, update, delete, list, like
+    users.ts                 profiles, profile photo, follow, followers,
+                             following, counts
+    auth.ts                  login, register, verify email, Google sign-in
+    categories.ts            list, count, create, delete
+    password.ts              reset link, check link, set new password
   lib/                       small functions with no React and no state
     formatDate.ts            the date format used across the site
     apiError.ts              pull a readable message out of an axios failure
     commentAuthor.ts         read a comment's author from either payload shape
   utils/                     browser-facing helpers
-    request.ts               the axios instance and its base URL
     imageUpload.ts           resize a picked photo in the browser, read upload errors
   config/
     googleConfig.ts          load the Google SDK, initialise and render the button
@@ -126,3 +135,34 @@ public/                      index.html, favicon, images that are served as file
 Two rules keep the folders honest: a file lives in `components/` only when more
 than one page uses it, and anything under `lib/` or `utils/` is a function, not a
 screen. Admin styles, like every other style, are in `src/index.css`.
+
+## Architecture
+
+```
+page or component  ->  redux thunk  ->  services/  ->  http.ts  ->  API
+      (view)            (dispatch)      (data)        (one client)
+```
+
+- **Services own the API.** Every endpoint is one typed function in
+  `src/services/`. No component or thunk builds a URL, sets a bearer header or
+  reads `response.data`; they call a service and get a typed value back.
+- **`http.ts` is the only axios instance.** The base URL, the auth config and
+  the multipart config live there. Nothing else imports axios.
+- **Thunks own state.** `redux/apiCalls/` keeps what belongs to redux: dispatch
+  into the slice, toast, and the copy of the signed-in user in localStorage.
+- **Components own presentation.** A page reads state, calls thunks and renders
+  components from `components/`, so two screens cannot drift apart.
+- **Types are shared, not redefined.** Domain shapes in `types/post.ts` and
+  `types/user.ts`, API shapes in `types/api.ts`, state shapes in `types/state.ts`,
+  all re-exported from `types/index.ts`.
+
+**Where a change goes**
+
+| Change | File |
+| --- | --- |
+| A new API call, or a changed endpoint | `src/services/<domain>.ts` |
+| Anything that dispatches, toasts or touches localStorage | `src/redux/apiCalls/<domain>ApiCall.ts` |
+| A screen's layout | `src/pages/<screen>/` |
+| A block two screens use | `src/components/` |
+| A shape the API or the store returns | `src/types/` |
+| A pure helper (formatting, parsing) | `src/lib/` |
