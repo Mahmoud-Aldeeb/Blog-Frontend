@@ -9,11 +9,15 @@ import {
   getAllUsersProfile,
   getUsersCount,
 } from "../../redux/apiCalls/profileApiCall";
+import type { AppDispatch, RootState } from "../../types";
+import { formatDate } from "../../lib/formatDate";
 
 const UsersTable = () => {
-  const dispatch = useDispatch();
-  const { profiles, isProfileDeleted } = useSelector((state) => state.profile);
-  const { usersCount } = useSelector((state) => state.profile);
+  const dispatch = useDispatch<AppDispatch>();
+  const { profiles, isProfileDeleted } = useSelector(
+    (state: RootState) => state.profile
+  );
+  const { usersCount } = useSelector((state: RootState) => state.profile);
   const [loading, setLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -30,12 +34,12 @@ const UsersTable = () => {
       user.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const deleteUserHandler = (userId) => {
+  const deleteUserHandler = (userId: string) => {
     swal({
       title: "Delete User?",
       text: "This action cannot be undone. The user account and all their content will be permanently removed.",
       icon: "warning",
-      buttons: true,
+      buttons: true as unknown as (string | boolean)[],
       dangerMode: true,
     }).then((willDelete) => {
       if (willDelete) {
@@ -131,11 +135,11 @@ const UsersTable = () => {
                           <div className="user-meta">
                             <span className="user-posts">
                               <i className="bi bi-journal-text"></i>
-                              {user?.posts} posts
+                              {user?.posts?.length ?? 0} posts
                             </span>
                             <span className="user-joined">
                               <i className="bi bi-calendar"></i>
-                              Joined {user?.createAt}
+                              Joined {formatDate(user?.createdAt)}
                             </span>
                           </div>
                         </div>
@@ -147,7 +151,7 @@ const UsersTable = () => {
                           {/* <i className="bi bi-clock"></i> */}
                           <span>
                             Created At:{" "}
-                            {new Date(user?.createdAt).toDateString()}
+                            {new Date(user?.createdAt ?? "").toDateString()}
                           </span>
                         </div>
                       </div>

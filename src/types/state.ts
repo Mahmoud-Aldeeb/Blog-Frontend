@@ -1,8 +1,12 @@
 import type { Category, Comment, Post } from "./post";
 import type { AuthUser, ProfilePhoto, User } from "./user";
 
-/** The profile endpoint returns a user plus their posts and reply count. */
-export interface ProfileUser extends User {
+/**
+ * The profile endpoint returns a user plus their populated posts and reply
+ * count. `posts` is Post[] here and string[] (ids) on the users list, so the
+ * base field is replaced rather than widened.
+ */
+export interface ProfileUser extends Omit<User, "posts"> {
   posts?: Post[];
   repliesReceived?: number;
   fullName?: string;

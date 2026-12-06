@@ -7,6 +7,8 @@ export interface User {
   _id: string;
   username: string;
   email: string;
+  /** Post ids the account owns, as the users list returns them. */
+  posts?: string[];
   bio?: string;
   profilePhoto?: ProfilePhoto;
   isAdmin?: boolean;
