@@ -1,10 +1,10 @@
 import { initialsOf } from "../../lib/formatDate";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import swal from "sweetalert";
 import AdminSidebar from "./AdminSidebar";
 import "./admin-table.css";
 import { useDispatch, useSelector } from "react-redux";
+import { useConfirmDelete } from "../../hooks/useConfirmDelete";
 import {
   deleteProfile,
   getAllUsersProfile,
@@ -15,6 +15,7 @@ import { formatDate } from "../../lib/formatDate";
 
 const UsersTable = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const confirmDelete = useConfirmDelete();
   const { profiles, isProfileDeleted } = useSelector(
     (state: RootState) => state.profile
   );
@@ -35,20 +36,12 @@ const UsersTable = () => {
       user.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const deleteUserHandler = (userId: string) => {
-    swal({
+  const deleteUserHandler = (userId: string) =>
+    confirmDelete({
       title: "Delete User?",
       text: "This action cannot be undone. The user account and all their content will be permanently removed.",
-      icon: "warning",
-      buttons: true as unknown as (string | boolean)[],
-      dangerMode: true,
-    }).then((willDelete) => {
-      if (willDelete) {
-        dispatch(deleteProfile(userId));
-        //)
-      }
+      onConfirm: () => dispatch(deleteProfile(userId)),
     });
-  };
 
   return (
     <div className="mx-auto grid max-w-[1320px] grid-cols-[248px_minmax(0,1fr)] items-start gap-7 p-6 max-[980px]:grid-cols-1 max-[980px]:p-4">

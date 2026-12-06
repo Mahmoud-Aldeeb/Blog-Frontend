@@ -1,10 +1,10 @@
 import { initialsOf } from "../../lib/formatDate";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import swal from "sweetalert";
 import AdminSidebar from "./AdminSidebar";
 import "./admin-table.css";
 import { useDispatch, useSelector } from "react-redux";
+import { useConfirmDelete } from "../../hooks/useConfirmDelete";
 import {
   getAllPosts,
   getPostsCount,
@@ -14,6 +14,7 @@ import type { AppDispatch, RootState } from "../../types";
 
 const PostsTable = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const confirmDelete = useConfirmDelete();
   const { postsCount } = useSelector((state: RootState) => state.post);
   const { posts } = useSelector((state: RootState) => state.post);
 
@@ -34,19 +35,12 @@ const PostsTable = () => {
       post.category.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const deletePostHandler = (postId: string) => {
-    swal({
+  const deletePostHandler = (postId: string) =>
+    confirmDelete({
       title: "Delete Post?",
       text: "This action cannot be undone. The post and all its comments will be permanently removed.",
-      icon: "warning",
-      buttons: true as unknown as (string | boolean)[],
-      dangerMode: true,
-    }).then((willDelete) => {
-      if (willDelete) {
-        dispatch(deletePost(postId));
-      }
+      onConfirm: () => dispatch(deletePost(postId)),
     });
-  };
 
   return (
     <div className="mx-auto grid max-w-[1320px] grid-cols-[248px_minmax(0,1fr)] items-start gap-7 p-6 max-[980px]:grid-cols-1 max-[980px]:p-4">

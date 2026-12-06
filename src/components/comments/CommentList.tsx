@@ -1,9 +1,9 @@
 import { useState } from "react";
 import "./comment-list.css";
-import swal from "sweetalert";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import CommentItem from "./CommentItem";
+import { useConfirmDelete } from "../../hooks/useConfirmDelete";
 import UpdateCommentModal from "./UpdateCommentModal";
 import { createComment, deleteComment, toggleLikeComment } from "../../redux/apiCalls/commentApiCall";
 import type { AppDispatch, AuthUser, Comment } from "../../types";
@@ -26,6 +26,7 @@ const CommentList = ({ comments }: CommentListProps) => {
 
   const { user } = useSelector((state: { auth: AuthState }) => state.auth);
 
+  const confirmDelete = useConfirmDelete();
   const [updateComment, setUpdateComment] = useState(false);
   const [commentForUpdate, setCommentForUpdate] = useState<Comment | null>(null);
 
@@ -72,21 +73,12 @@ const CommentList = ({ comments }: CommentListProps) => {
     setUpdateComment(true);
   };
 
-  const confirmDelete = (commentId: string) => {
-    swal({
+  const askDelete = (commentId: string) =>
+    confirmDelete({
       title: "Are you sure?",
       text: "Once deleted, you will not be able to recover this comment!",
-      icon: "warning",
-      // sweetalert's own types do not accept `true` here, but that is the
-      // option that renders the plain confirm/cancel pair. Runtime unchanged.
-      buttons: true as unknown as (string | boolean)[],
-      dangerMode: true,
-    }).then((isOk) => {
-      if (isOk) {
-        dispatch(deleteComment(commentId));
-      }
+      onConfirm: () => dispatch(deleteComment(commentId)),
     });
-  };
 
   const renderItem = (comment: Comment, isReply: boolean) => (
     <CommentItem
@@ -102,7 +94,7 @@ const CommentList = ({ comments }: CommentListProps) => {
       onSubmitReply={sendReply}
       onToggleLike={toggleLike}
       onEdit={startEdit}
-      onDelete={confirmDelete}
+      onDelete={askDelete}
     />
   );
 

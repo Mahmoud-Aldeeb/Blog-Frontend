@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import swal from "sweetalert";
 import AdminSidebar from "./AdminSidebar";
 import AddCategoryForm from "./AddCategoryForm";
 import "./admin-table.css";
@@ -11,9 +10,11 @@ import {
   fetchCategory,
 } from "../../redux/apiCalls/categoryApiCall";
 import type { AppDispatch, RootState } from "../../types";
+import { useConfirmDelete } from "../../hooks/useConfirmDelete";
 
 const CategoriesTable = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const confirmDelete = useConfirmDelete();
   const { categories } = useSelector(
     (state: RootState) => state.category
   );
@@ -31,19 +32,12 @@ const CategoriesTable = () => {
     category.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const deleteCategoryHandler = (id: string) => {
-    swal({
+  const deleteCategoryHandler = (id: string) =>
+    confirmDelete({
       title: "Are you sure?",
       text: "Once deleted, you will not be able to recover this category and all its posts!",
-      icon: "warning",
-      buttons: true as unknown as (string | boolean)[],
-      dangerMode: true,
-    }).then((willDelete) => {
-      if (willDelete) {
-        dispatch(deleteCategory(id));
-      }
+      onConfirm: () => dispatch(deleteCategory(id)),
     });
-  };
 
   const toggleAddForm = () => {
     setShowAddForm(!showAddForm);

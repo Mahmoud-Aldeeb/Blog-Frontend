@@ -1,10 +1,10 @@
 import { initialsOf } from "../../lib/formatDate";
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
-import swal from "sweetalert";
 import AdminSidebar from "./AdminSidebar";
 import "./admin-table.css";
 import { useDispatch, useSelector } from "react-redux";
+import { useConfirmDelete } from "../../hooks/useConfirmDelete";
 import {
   deleteComment,
   fetchAllComments,
@@ -14,6 +14,7 @@ import { commentAuthor } from "../../lib/commentAuthor";
 
 const CommentsTable = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const confirmDelete = useConfirmDelete();
   const { comments } = useSelector((state: RootState) => state.comment);
   // const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -42,19 +43,12 @@ const CommentsTable = () => {
   //   );
   // };
 
-  const deleteCommentHandler = (commentId: string) => {
-    swal({
+  const deleteCommentHandler = (commentId: string) =>
+    confirmDelete({
       title: "Delete Comment?",
       text: "This action cannot be undone. The comment will be permanently removed.",
-      icon: "warning",
-      buttons: true as unknown as (string | boolean)[],
-      dangerMode: true,
-    }).then((willDelete) => {
-      if (willDelete) {
-        dispatch(deleteComment(commentId));
-      }
+      onConfirm: () => dispatch(deleteComment(commentId)),
     });
-  };
 
   // const toggleCommentStatus = (id, currentStatus) => {
   //   // setComments(
