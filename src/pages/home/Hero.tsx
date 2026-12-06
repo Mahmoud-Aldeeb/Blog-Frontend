@@ -8,7 +8,7 @@ interface HeroProps {
 }
 
 const heroButton =
-  "inline-flex items-center justify-center gap-2 rounded-pill font-semibold transition-[background-color,border-color,transform,opacity] duration-150 h-[46px] px-[22px] text-[15px] max-[820px]:h-11 max-[820px]:px-[18px] max-[820px]:text-[14.5px]";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-pill text-[15px] font-semibold transition-[background-color,border-color,transform,opacity] duration-150";
 
 const Hero = ({ featured }: HeroProps) => {
   const cover = featured?.image?.url;
@@ -36,14 +36,14 @@ const Hero = ({ featured }: HeroProps) => {
           <div className="mt-[26px] flex flex-wrap gap-[10px]">
             <Link
               to="/posts"
-              className={`${heroButton} border border-accent bg-accent text-white hover:border-accent-ink hover:bg-accent-ink active:translate-y-px`}
+              className={`${heroButton} border border-accent bg-accent px-[22px] text-white hover:border-accent-ink hover:bg-accent-ink active:translate-y-px`}
             >
               <span>Start reading</span>
             </Link>
 
             <Link
               to="/posts/create-post"
-              className={`${heroButton} border border-line bg-surface text-ink hover:border-[#d9d1c4] hover:bg-white`}
+              className={`${heroButton} border border-line bg-surface px-5 text-ink hover:border-[#d9d1c4] hover:bg-white`}
             >
               <span>Write a post</span>
             </Link>
@@ -54,7 +54,7 @@ const Hero = ({ featured }: HeroProps) => {
           {featured ? (
             <Link
               to={`/posts/details/${featured._id}`}
-              className="block overflow-hidden rounded-lg border border-line bg-surface shadow-sm"
+              className="block overflow-hidden rounded-lg border border-line bg-surface shadow-[0_1px_2px_rgba(23,24,26,0.04)]"
             >
               <div className="aspect-[4/3] min-h-[180px] overflow-hidden bg-chip">
                 {cover ? <img src={cover} alt={featured.title} className="h-full w-full object-cover" /> : null}
@@ -80,7 +80,7 @@ const Hero = ({ featured }: HeroProps) => {
               </div>
             </Link>
           ) : (
-            <div className="block overflow-hidden rounded-lg border border-line bg-surface shadow-sm">
+            <div className="block overflow-hidden rounded-lg border border-line bg-surface shadow-[0_1px_2px_rgba(23,24,26,0.04)]">
               <div className="aspect-[4/3] min-h-[180px] overflow-hidden bg-chip" />
               <div className="px-[18px] pb-[18px] pt-4">
                 <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">
