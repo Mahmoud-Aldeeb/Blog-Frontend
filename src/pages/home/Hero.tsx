@@ -59,13 +59,11 @@ const Hero = ({ featured }: HeroProps) => {
               <div className="aspect-[4/3] min-h-[180px] overflow-hidden bg-chip">
                 {cover ? <img src={cover} alt={featured.title} className="h-full w-full object-cover" /> : null}
               </div>
-              <div className="px-[18px] pb-[18px] pt-4">
+              <div className="min-h-[142px] px-[18px] pb-[18px] pt-4">
                 <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">
                   Latest post
                 </div>
-                {/* Two lines reserved: the placeholder above is the same
-                    height, so the hero does not move when the post lands. */}
-                <h2 className="mt-[6px] min-h-[50px] text-[20px] font-bold leading-[1.25]">
+                <h2 className="mt-[6px] text-[20px] font-bold leading-[1.25]">
                   {featured.title}
                 </h2>
                 <div className="mt-[10px] flex items-center gap-2 text-[13px] text-muted">
@@ -87,7 +85,7 @@ const Hero = ({ featured }: HeroProps) => {
               {/* The placeholder keeps the height of the real card: label,
                   a two line title and the meta row. Without it the hero grows
                   when the post arrives and pushes the page down. */}
-              <div className="px-[18px] pb-[18px] pt-4">
+              <div className="min-h-[142px] px-[18px] pb-[18px] pt-4">
                 <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">
                   Latest post
                 </div>
