@@ -53,6 +53,19 @@ const Navbar = ({ toggle, setToggle }: NavbarProps) => {
           </div>
         </Link>
 
+        <Link
+          to="/following"
+          className={navLink}
+          onClick={() => setToggle(false)}
+        >
+          <div className="inline-flex items-center gap-2">
+            <span className={navIcon}>
+              <i className="bi bi-people-fill"></i>
+            </span>
+            <span className="inline">Following</span>
+          </div>
+        </Link>
+
         {user && (
           <Link
             to="/posts/create-post"

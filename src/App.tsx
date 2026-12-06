@@ -10,6 +10,7 @@ import Home from "./pages/home/Home";
 import Login from "./pages/forms/Login";
 import Register from "./pages/forms/Register";
 import PostsPage from "./pages/posts-page/PostsPage";
+import FollowingPage from "./pages/following/FollowingPage";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import CreatePosts from "./pages/create-post/CreatePost";
 import PostDetails from "./pages/post-details/PostDetails";
@@ -59,6 +60,7 @@ function App() {
           path="/reset-password/:userId/:token"
           element={<ResetPassword />}
         />
+        <Route path="/following" element={<FollowingPage />} />
         <Route path="/profile/:id" element={<Profile />} />
         <Route path="/posts">
           <Route index element={<PostsPage />} />
