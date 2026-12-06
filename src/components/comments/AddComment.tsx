@@ -13,7 +13,6 @@ interface AddCommentProps {
 const AddComment = ({ postId }: AddCommentProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const [text, setText] = useState("");
-  const [isFocused, setIsFocused] = useState(false);
 
   // Form Submit Handler
   const formSubmitHandler = (e: FormEvent<HTMLFormElement>) => {
@@ -26,42 +25,26 @@ const AddComment = ({ postId }: AddCommentProps) => {
   };
 
   return (
-    <div className="add-comment-container">
-      <div className="comment-header">
-        <div className="comment-header-icon">
-          <i className="bi bi-chat-left-dots-fill"></i>
-        </div>
-        <div className="comment-header-text">
-          <h4>Add a Comment</h4>
-          <p>Share your thoughts with the community</p>
-        </div>
-      </div>
-
-      <form onSubmit={formSubmitHandler} className="add-comment-form">
-        <div className={`comment-input-wrapper ${isFocused ? "focused" : ""}`}>
+    <div className="mb-[22px] rounded-lg border border-line bg-surface p-[18px]">
+      <form onSubmit={formSubmitHandler} className="flex flex-col gap-3">
+        <div className="relative">
           <textarea
             placeholder="Write your comment here..."
             className="comment-textarea"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
             rows={4}
           />
 
-          <div className="textarea-decoration">
-            <div className="decoration-line line-1"></div>
-            <div className="decoration-line line-2"></div>
-          </div>
         </div>
 
-        <div className="comment-form-footer">
-          <div className="comment-hints">
-            <div className="hint-item">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex gap-[14px] text-[12.5px] text-muted max-[820px]:hidden">
+            <div className="inline-flex items-center gap-[6px]">
               <i className="bi bi-type"></i>
               <span>Markdown supported</span>
             </div>
-            <div className="hint-item">
+            <div className="inline-flex items-center gap-[6px]">
               <i className="bi bi-emoji-smile"></i>
               <span>Be respectful</span>
             </div>

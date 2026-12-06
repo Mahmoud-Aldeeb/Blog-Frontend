@@ -51,24 +51,7 @@ const CommentList = ({ comments }: CommentListProps) => {
   };
 
   return (
-    <div className="comments-list-container">
-      <div className="comments-header">
-        <h3 className="comments-title">
-          <i className="bi bi-chat-left-text-fill"></i>
-          Community Comments
-        </h3>
-        <div className="comments-stats">
-          <div className="stat-item">
-            <i className="bi bi-chat-square-dots"></i>
-            <span>{comments?.length} Comments</span>
-          </div>
-          {/* <div className="stat-item">
-            <i className="bi bi-sort-down"></i>
-            <span>Sort by: Newest</span>
-          </div> */}
-        </div>
-      </div>
-
+    <div className="mt-[6px]">
       <div className="comments-list">
         {comments?.length === 0 ? (
           <div className="no-comments">

@@ -251,10 +251,10 @@ const PostDetails = () => {
       </div>
 
       {/* Comments Section */}
-      <div className="comments-section-wrapper">
-        <div className="comments-header">
-          <h3>
-            <i className="bi bi-chat-left-text"></i>
+      <div className="mx-auto mt-11 max-w-col px-6 max-[820px]:px-4">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <h3 className="inline-flex items-center gap-2 text-[20px] font-bold">
+            <i className="bi bi-chat-left-text text-[16px] text-accent"></i>
             Comments
           </h3>
           <div className="comments-count">
@@ -266,7 +266,7 @@ const PostDetails = () => {
         {user ? (
           <AddComment postId={post?._id} />
         ) : (
-          <p>Please log in to add a comment.</p>
+          <p className="mb-3 text-[14px] text-muted">Please log in to add a comment.</p>
         )}
         <CommentList comments={post?.comments} />
       </div>
