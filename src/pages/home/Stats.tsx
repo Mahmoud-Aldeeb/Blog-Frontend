@@ -7,9 +7,7 @@ import "./stats.css";
 import type { AppDispatch, RootState } from "../../types";
 
 const LoadingSkeleton = () => (
-  <div className="stat-loading">
-    <div className="loading-bar"></div>
-  </div>
+  <div className="h-[30px] w-16 animate-[skeletonPulse_1.6s_ease-in-out_infinite] rounded-lg bg-skeleton"></div>
 );
 
 const Stats = () => {
@@ -58,89 +56,64 @@ const Stats = () => {
   }, [dispatch]);
 
   return (
-    <section className="stats-section" aria-label="Community statistics">
-      <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">
-            <span className="title-text">Our Growing</span>
-            <span className="title-highlight">Community</span>
-          </h2>
-          <p className="section-subtitle">
-            Join our ever-expanding network of writers and readers
-          </p>
-        </div>
-
-        <div className="stats-grid">
+    <section className="pb-10 pt-2" aria-label="Community statistics">
+      <div className="container border-t border-line pt-6">
+        <div className="grid grid-cols-3 gap-6 max-[820px]:grid-cols-2 max-[820px]:gap-4 max-[560px]:grid-cols-1">
           <div
-            className="stat-card"
+            className="flex items-center gap-[14px] border-0 bg-transparent p-0 shadow-none"
             role="article"
             aria-label="Published posts statistic"
           >
-            <div className="stat-icon-wrapper">
-              <div className="stat-icon">
-                <i className="bi bi-journal-text" aria-hidden="true"></i>
-              </div>
-              <div className="stat-pulse"></div>
-            </div>
-            <div className="stat-content">
+            <div>
               {loadingStates.posts ? (
                 <LoadingSkeleton />
               ) : (
                 <>
-                  <h3 className="stat-number">{postsCount || 0}</h3>
-                  <p className="stat-label">posts</p>
+                  <h3 className="font-display text-[30px] font-bold leading-none tracking-[-0.03em] text-ink">
+                    {postsCount || 0}
+                  </h3>
+                  <p className="mt-[2px] text-[13.5px] text-muted">posts</p>
                 </>
               )}
             </div>
-            <div className="stat-glow"></div>
           </div>
 
           <div
-            className="stat-card"
+            className="flex items-center gap-[14px] border-0 bg-transparent p-0 shadow-none"
             role="article"
             aria-label="Active users statistic"
           >
-            <div className="stat-icon-wrapper">
-              <div className="stat-icon">
-                <i className="bi bi-people-fill" aria-hidden="true"></i>
-              </div>
-              <div className="stat-pulse"></div>
-            </div>
-            <div className="stat-content">
+            <div>
               {loadingStates.users ? (
                 <LoadingSkeleton />
               ) : (
                 <>
-                  <h3 className="stat-number">{usersCountAll || 0}</h3>
-                  <p className="stat-label">writers</p>
+                  <h3 className="font-display text-[30px] font-bold leading-none tracking-[-0.03em] text-ink">
+                    {usersCountAll || 0}
+                  </h3>
+                  <p className="mt-[2px] text-[13.5px] text-muted">writers</p>
                 </>
               )}
             </div>
-            <div className="stat-glow"></div>
           </div>
 
           <div
-            className="stat-card"
+            className="flex items-center gap-[14px] border-0 bg-transparent p-0 shadow-none"
             role="article"
             aria-label="Categories statistic"
           >
-            <div className="stat-icon-wrapper">
-              <div className="stat-icon">
-                <i className="bi bi-tags-fill" aria-hidden="true"></i>
-              </div>
-              <div className="stat-pulse"></div>
-            </div>
-            <div className="stat-content">
+            <div>
               {loadingStates.categories ? (
                 <LoadingSkeleton />
               ) : (
                 <>
-                  <h3 className="stat-number">{categoriesCount || 0}</h3>
-                  <p className="stat-label">topics</p>
+                  <h3 className="font-display text-[30px] font-bold leading-none tracking-[-0.03em] text-ink">
+                    {categoriesCount || 0}
+                  </h3>
+                  <p className="mt-[2px] text-[13.5px] text-muted">topics</p>
                 </>
               )}
             </div>
-            <div className="stat-glow"></div>
           </div>
         </div>
       </div>

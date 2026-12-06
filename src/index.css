@@ -944,10 +944,6 @@ html::-webkit-scrollbar-thumb {
 
 /* ---------- post cards ---------- */
 
-.post-list {
-  width: 100%;
-}
-
 .post-list-container {
   width: 100%;
 }
@@ -2055,75 +2051,6 @@ html::-webkit-scrollbar-thumb {
   color: var(--muted);
   margin: 6px 0 14px;
   max-width: 60ch;
-}
-
-/* ---------- home ---------- */
-
-.home-wrapper {
-  padding-bottom: 8px;
-}
-
-.stats-section {
-  padding: 8px 0 40px;
-}
-
-.stats-section .container {
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
-}
-
-.stats-section .section-header {
-  display: none;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.stats-section .stat-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: none;
-  border: none;
-  padding: 0;
-  box-shadow: none;
-}
-
-.stat-icon-wrapper,
-.stat-icon {
-  display: none;
-}
-
-.stats-section .stat-number {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.stats-section .stat-label {
-  font-size: 13.5px;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-.stat-loading .loading-bar {
-  width: 64px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--skeleton);
-  animation: skeletonPulse 1.6s ease-in-out infinite;
-}
-
-.home-wrapper .post-list {
-  max-width: var(--wide);
-  margin: 0 auto;
-  padding: 0 24px;
 }
 
 .orbit,
@@ -3627,11 +3554,6 @@ html::-webkit-scrollbar-thumb {
     display: block;
   }
 
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-
   .container,
   .posts-page-header,
   .posts-page-container,
@@ -3640,11 +3562,6 @@ html::-webkit-scrollbar-thumb {
   .create-post-container,
   .admin-dashboard-container,
   .admin-table-container,
-  .home-wrapper .post-list {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
   .page-title,
   .category-title {
     font-size: 28px;
@@ -3791,10 +3708,6 @@ html::-webkit-scrollbar-thumb {
     grid-template-columns: 1fr;
   }
 
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-
   .comment-hints {
     display: none;
   }
@@ -3825,8 +3738,7 @@ html::-webkit-scrollbar-thumb {
 .category-container,
 .posts-page-header,
 .admin-dashboard-container,
-.admin-table-container,
-.home-wrapper .post-list {
+.admin-table-container {
   width: 100%;
 }
 

@@ -37,7 +37,7 @@ const Home = () => {
         })}
       </script>
 
-      <div className="home-wrapper page-wrapper">
+      <div className="page-wrapper pb-2">
         <ErrorBoundary>
           {/* Hero Section */}
           <Hero featured={posts?.[0]} />
@@ -46,10 +46,12 @@ const Home = () => {
           <Stats />
 
           {/* Posts List */}
-          <div className="post-list">
-            <div className="section-header">
-              <h2 className="section-title">Latest</h2>
-              <p className="section-subtitle">
+          <div className="mx-auto w-full max-w-wide px-6 max-[820px]:px-4">
+            <div className="mb-[22px]">
+              <h2 className="block text-[26px] font-bold tracking-[-0.02em] text-ink">
+                Latest
+              </h2>
+              <p className="mt-[6px] text-[15px] text-muted">
                 The newest posts from the writers here
               </p>
             </div>
