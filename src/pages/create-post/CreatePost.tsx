@@ -256,9 +256,9 @@ const CreatePost = () => {
       <form onSubmit={publish} noValidate>
         <div className="post-details-container">
           {/* Cover sits where the cover sits on the published post */}
-          <div className="post-hero-section">
+          <div className="post-hero-section relative mx-auto w-full max-w-wide px-6 pt-6 max-[820px]:px-0 max-[820px]:pt-0">
             <div
-              className={`post-image-container compose-cover ${
+              className={`post-image-container relative w-full aspect-[21/9] overflow-hidden rounded-lg bg-chip max-[820px]:aspect-[4/3] max-[820px]:rounded-none compose-cover ${
                 previewImage ? "" : "is-empty"
               } ${dragging ? "is-dragging" : ""} ${
                 coverError ? "has-error" : ""
@@ -373,7 +373,7 @@ const CreatePost = () => {
           </div>
 
           {/* The page itself: date, author, then the writing */}
-          <div className="post-content-container">
+          <div className="post-content-container mx-auto max-w-col px-6 pt-7 max-[820px]:px-4 max-[820px]:pt-5">
             <div className="post-header">
               <div className="post-meta">
                 <div className="post-date">
