@@ -146,7 +146,7 @@ const PostDetails = () => {
         {/* Post Content */}
         <div className="mx-auto max-w-col px-6 pt-7 max-[820px]:px-4 max-[820px]:pt-5">
           {/* Post Header */}
-          <div className="mb-[26px] flex flex-col gap-4 border-b border-line pb-5">
+          <div className="post-header mb-[26px] flex flex-col gap-4 border-b border-line pb-5">
             <div className="post-meta">
               <div className="post-date">
                 <i className="bi bi-calendar3"></i>
