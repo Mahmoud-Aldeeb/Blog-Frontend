@@ -1,11 +1,17 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import "./PostItem.css";
 import { formatDate } from "../../utils/formatDate";
+import { usePostOverlay } from "./PostOverlay";
 
 const PostItem = ({ post, username, userId }) => {
+  const { openPost } = usePostOverlay();
+  const [expanded, setExpanded] = useState(false);
   const profileLink = userId
     ? `/profile/${userId}`
     : `/profile/${post?.user?._id}`;
+  const description = post?.description || "";
+  const canExpand = description.length > 180;
 
   return (
     <div className="post-item">
@@ -71,15 +77,34 @@ const PostItem = ({ post, username, userId }) => {
 
           {/* Post Title */}
           <h3 className="post-item-title">
-            <Link to={`/posts/details/${post?._id}`}>{post?.title}</Link>
+            <Link
+              to={`/posts/details/${post?._id}`}
+              onClick={(event) => {
+                event.preventDefault();
+                openPost(post?._id);
+              }}
+            >
+              {post?.title}
+            </Link>
           </h3>
 
-          {/* Post Description */}
-          <p className="post-item-description">
-            {post?.description.length > 150
-              ? `${post?.description.substring(0, 150)}...`
-              : post?.description}
+          {/* Post Description, opening lines then the rest in place */}
+          <p
+            className={`post-item-description ${
+              expanded ? "is-expanded" : ""
+            }`}
+          >
+            {description}
           </p>
+          {canExpand && (
+            <button
+              type="button"
+              className="see-more-btn"
+              onClick={() => setExpanded((open) => !open)}
+            >
+              {expanded ? "See less" : "See more"}
+            </button>
+          )}
 
           {/* Post Stats */}
           <div className="post-stats">
@@ -87,17 +112,28 @@ const PostItem = ({ post, username, userId }) => {
               <i className="bi bi-heart-fill"></i>
               <span>{post?.likes?.length || 0}</span>
             </div>
-            <div className="stat-item">
+            <button
+              type="button"
+              className="stat-item stat-item-btn"
+              onClick={() => openPost(post?._id)}
+              title="Read this post and its comments"
+            >
               <i className="bi bi-chat-left-fill"></i>
-              {/* <span>{comments?.length || 0}</span> */}
               <span>{post?.commentCount ?? post?.comments?.length ?? 0}</span>
-            </div>
+            </button>
           </div>
 
           {/* Read More Button */}
           <div className="post-actions">
-            <Link to={`/posts/details/${post?._id}`} className="read-more-btn">
-              <span>Read More</span>
+            <Link
+              to={`/posts/details/${post?._id}`}
+              className="read-more-btn"
+              onClick={(event) => {
+                event.preventDefault();
+                openPost(post?._id);
+              }}
+            >
+              <span>Read here</span>
               <i className="bi bi-arrow-right"></i>
             </Link>
           </div>

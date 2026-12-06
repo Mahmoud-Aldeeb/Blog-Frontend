@@ -26,12 +26,14 @@ import NotFound from "./pages/not-found/NotFound";
 import { useSelector } from "react-redux";
 import VerifyEmail from "./pages/verify-email/VerifyEmail";
 import Footer from "./components/footer/Footer";
+import { PostOverlayProvider } from "./components/posts/PostOverlay";
 
 function App() {
   const { user } = useSelector((state) => state.auth);
   return (
     <Router>
       <ToastContainer theme="colored" position="top-center" />
+      <PostOverlayProvider>
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -87,6 +89,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      </PostOverlayProvider>
     </Router>
   );
 }

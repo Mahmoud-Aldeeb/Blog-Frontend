@@ -4940,3 +4940,209 @@ a.activity-item:hover .activity-content p {
     display: none;
   }
 }
+
+/* ---------- feed reading: see more in place ---------- */
+.post-item-description.is-expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.see-more-btn {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.see-more-btn:hover {
+  text-decoration: underline;
+}
+
+.stat-item-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.stat-item-btn:hover {
+  color: var(--accent);
+}
+
+.profile-posts-container .post-item-description {
+  display: -webkit-box;
+}
+
+/* ---------- post overlay ---------- */
+.post-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.post-overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(23, 24, 26, 0.42);
+  cursor: pointer;
+}
+
+.post-overlay-panel {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: calc(100vh - 64px);
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 80px rgba(23, 24, 26, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.post-overlay-top {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 12px 0;
+}
+
+.post-overlay-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.post-overlay-scroll {
+  overflow-y: auto;
+  padding-bottom: 32px;
+}
+
+.post-overlay-cover {
+  position: relative;
+  margin: 0 24px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+  background: var(--chip);
+}
+
+.post-overlay-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-overlay-body {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 24px 0;
+}
+
+.post-overlay-meta {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.post-overlay-open-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.post-overlay-title {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.post-overlay-text {
+  margin-top: 18px;
+}
+
+.post-overlay-comments {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.post-overlay-comment-count {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.post-overlay-loading {
+  padding: 60px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- mobile: compose controls clear of the tab bar ---------- */
+@media (max-width: 720px) {
+  .compose-cover {
+    aspect-ratio: 16 / 10;
+    max-height: 200px;
+  }
+
+  .compose-bar {
+    left: 16px;
+    right: 16px;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    justify-content: flex-end;
+    z-index: 80;
+  }
+
+  .compose-bar .compose-save {
+    display: inline;
+    margin-right: auto;
+  }
+
+  .post-overlay {
+    padding: 0;
+  }
+
+  .post-overlay-panel {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .post-overlay-cover {
+    margin: 0 16px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .post-overlay-body {
+    padding: 18px 16px 0;
+  }
+
+  .post-overlay-title {
+    font-size: 24px;
+  }
+}
