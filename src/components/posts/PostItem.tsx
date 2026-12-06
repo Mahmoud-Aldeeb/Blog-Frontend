@@ -1,10 +1,18 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import type { MouseEvent } from "react";
 import "./PostItem.css";
 import { formatDate } from "../../lib/formatDate";
 import { usePostOverlay } from "./PostOverlay";
+import type { Post } from "../../types";
 
-const PostItem = ({ post, username, userId }) => {
+interface PostItemProps {
+  post: Post;
+  username?: string;
+  userId?: string;
+}
+
+const PostItem = ({ post, username, userId }: PostItemProps) => {
   const { openPost } = usePostOverlay();
   const [expanded, setExpanded] = useState(false);
   const profileLink = userId
@@ -19,7 +27,7 @@ const PostItem = ({ post, username, userId }) => {
         {/* Post Image with Hover Effect */}
         <div className="post-item-image-container">
           <img
-            src={post?.image.url}
+            src={post?.image?.url}
             alt={post?.title}
             className="post-item-image"
           />
@@ -79,7 +87,7 @@ const PostItem = ({ post, username, userId }) => {
           <h3 className="post-item-title">
             <Link
               to={`/posts/details/${post?._id}`}
-              onClick={(event) => {
+              onClick={(event: MouseEvent<HTMLAnchorElement>) => {
                 event.preventDefault();
                 openPost(post?._id);
               }}
@@ -128,7 +136,7 @@ const PostItem = ({ post, username, userId }) => {
             <Link
               to={`/posts/details/${post?._id}`}
               className="read-more-btn"
-              onClick={(event) => {
+              onClick={(event: MouseEvent<HTMLAnchorElement>) => {
                 event.preventDefault();
                 openPost(post?._id);
               }}

@@ -1,26 +1,58 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import type { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import AddComment from "../comments/AddComment";
 import CommentList from "../comments/CommentList";
 import { formatDate } from "../../lib/formatDate";
 import { fetchSinglePost, toggleLikePost } from "../../redux/apiCalls/postApiCall";
+import type { AppDispatch, AuthUser, Post } from "../../types";
 
-const PostOverlayContext = createContext({ openPost: () => {}, closePost: () => {} });
+interface PostOverlayValue {
+  postId: string | null;
+  openPost: (id: string) => void;
+  closePost: () => void;
+}
+
+const PostOverlayContext = createContext<PostOverlayValue>({
+  postId: null,
+  openPost: () => {},
+  closePost: () => {},
+});
 
 export const usePostOverlay = () => useContext(PostOverlayContext);
 
-const PostOverlayCard = ({ postId, onClose }) => {
-  const dispatch = useDispatch();
+interface PostsState {
+  post: Post | null;
+}
+
+interface AuthState {
+  user: AuthUser | null;
+}
+
+interface PostOverlayCardProps {
+  postId: string;
+  onClose: () => void;
+}
+
+const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
+  const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
-  const { post } = useSelector((state) => state.post);
-  const { user } = useSelector((state) => state.auth);
+  const { post } = useSelector((state: { post: PostsState }) => state.post);
+  const { user } = useSelector((state: { auth: AuthState }) => state.auth);
 
   useEffect(() => {
     dispatch(fetchSinglePost(postId));
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKeyDown = (event) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
@@ -168,12 +200,12 @@ const PostOverlayCard = ({ postId, onClose }) => {
   );
 };
 
-export const PostOverlayProvider = ({ children }) => {
-  const [postId, setPostId] = useState(null);
+export const PostOverlayProvider = ({ children }: { children: ReactNode }) => {
+  const [postId, setPostId] = useState<string | null>(null);
   const location = useLocation();
   const lastKey = useRef(location.key);
 
-  const openPost = useCallback((id) => {
+  const openPost = useCallback((id: string) => {
     if (!id) return;
     window.history.pushState(
       { postOverlay: String(id) },
