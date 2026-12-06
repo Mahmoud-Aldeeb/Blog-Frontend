@@ -34,6 +34,7 @@ import { BookmarksProvider } from "./components/posts/BookmarksContext";
 import BookmarksPage from "./pages/bookmarks/BookmarksPage";
 import NewsletterResult from "./pages/newsletter/NewsletterResult";
 import NewsletterTable from "./pages/admin/NewsletterTable";
+import SubscribersTable from "./pages/admin/SubscribersTable";
 import ComposeRoute from "./components/composer/ComposeRoute";
 
 interface AuthState {
@@ -115,6 +116,10 @@ function App() {
           <Route
             path="newsletter-table"
             element={user?.isAdmin ? <NewsletterTable /> : <Navigate to="/" />}
+          />
+          <Route
+            path="subscribers-table"
+            element={user?.isAdmin ? <SubscribersTable /> : <Navigate to="/" />}
           />
         </Route>
         <Route path="*" element={<NotFound />} />

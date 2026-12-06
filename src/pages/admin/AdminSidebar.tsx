@@ -56,6 +56,11 @@ const AdminSidebar = () => {
       icon: "bi bi-envelope-paper",
       label: "Newsletter",
     },
+    {
+      path: "/admin-dashboard/subscribers-table",
+      icon: "bi bi-envelope-at",
+      label: "Subscribers",
+    },
   ];
 
 

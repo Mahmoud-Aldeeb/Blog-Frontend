@@ -42,6 +42,41 @@ export const fetchSubscribers = async (page: number, token: string): Promise<Sub
   return data;
 };
 
+/** Every address on the list, however many pages it takes. */
+export const fetchAllSubscribers = async (
+  token: string
+): Promise<{ counts: SubscriberCounts; total: number; subscribers: SubscriberRow[] }> => {
+  const first = await fetchSubscribers(1, token);
+  const rows = [...first.subscribers];
+  let page = 1;
+  while (first.hasMore && page < 40) {
+    page += 1;
+    const next = await fetchSubscribers(page, token);
+    rows.push(...next.subscribers);
+    if (!next.hasMore) break;
+  }
+  return { counts: first.counts, total: first.total, subscribers: rows };
+};
+
+/** Move one address between waiting, confirmed and gone. */
+export const setSubscriberStatus = async (
+  id: string,
+  status: SubscriberRow["status"],
+  token: string
+): Promise<{ id: string; email: string; status: SubscriberRow["status"] }> => {
+  const { data } = await http.patch(`/api/newsletter/subscribers/${id}`, { status }, authConfig(token));
+  return data;
+};
+
+/** Take one address off the list for good. */
+export const removeSubscriber = async (
+  id: string,
+  token: string
+): Promise<{ removed: true; id: string; email: string }> => {
+  const { data } = await http.delete(`/api/newsletter/subscribers/${id}`, authConfig(token));
+  return data;
+};
+
 export const fetchSends = async (token: string): Promise<SendRow[]> => {
   const { data } = await http.get<{ sends: SendRow[] }>("/api/newsletter/sends", authConfig(token));
   return data.sends;

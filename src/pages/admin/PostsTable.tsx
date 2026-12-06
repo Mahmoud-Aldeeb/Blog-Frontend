@@ -1,181 +1,243 @@
-import { initialsOf } from "../../lib/formatDate";
-import { useState, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
 import AdminSidebar from "./AdminSidebar";
 import "./admin-table.css";
-import { useDispatch, useSelector } from "react-redux";
+import { EmptyBlock, PageHead, SortHead, Toolbar, useTableState } from "./adminKit";
+import { initialsOf } from "../../lib/formatDate";
+import { apiErrorMessage } from "../../lib/apiError";
 import { useConfirmDelete } from "../../hooks/useConfirmDelete";
 import {
+  deletePost,
   getAllPosts,
   getPostsCount,
-  deletePost,
 } from "../../redux/apiCalls/postApiCall";
-import type { AppDispatch, RootState } from "../../types";
+import { updatePost } from "../../services/posts";
+import { fetchCategories } from "../../services/categories";
+import type { AppDispatch, Post, RootState } from "../../types";
+
+const day = (value?: string) =>
+  value ? new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "-";
 
 const PostsTable = () => {
   const dispatch = useDispatch<AppDispatch>();
   const confirmDelete = useConfirmDelete();
-  const { postsCount } = useSelector((state: RootState) => state.post);
-  const { posts } = useSelector((state: RootState) => state.post);
+  const { posts, postsCount } = useSelector((state: RootState) => state.post);
+  const token = useSelector((state: RootState) => state.auth.user?.token);
 
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [categories, setCategories] = useState<string[]>([]);
+  const [editing, setEditing] = useState<{ id: string; title: string; category: string } | null>(null);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
-    dispatch(getAllPosts());
-    dispatch(getPostsCount());
-    setLoading(false);
+    let alive = true;
+    (async () => {
+      await Promise.resolve(dispatch(getAllPosts()));
+      await Promise.resolve(dispatch(getPostsCount()));
+      if (alive) setLoading(false);
+    })();
+    return () => {
+      alive = false;
+    };
   }, [dispatch]);
 
-  const filteredPosts = posts.filter(
-    (post) =>
-      post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.user.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.category.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  useEffect(() => {
+    fetchCategories()
+      .then((rows) => setCategories(rows.map((row) => row.title)))
+      .catch(() => setCategories([]));
+  }, []);
 
-  const deletePostHandler = (postId: string) =>
+  const table = useTableState<Post>(posts, {
+    matches: (post, needle) =>
+      post.title.toLowerCase().includes(needle) ||
+      post.user?.username?.toLowerCase().includes(needle) ||
+      post.category?.toLowerCase().includes(needle),
+    sorters: {
+      title: (post) => post.title,
+      author: (post) => post.user?.username ?? "",
+      category: (post) => post.category ?? "",
+      date: (post) => new Date(post.createdAt).getTime(),
+    },
+    initialSort: "date",
+    initialDir: "desc",
+  });
+
+  const categoryOptions = useMemo(() => {
+    const all = new Set(categories);
+    posts.forEach((post) => post.category && all.add(post.category));
+    return [...all].sort((a, b) => a.localeCompare(b));
+  }, [categories, posts]);
+
+  const startEdit = (post: Post) =>
+    setEditing({ id: post._id, title: post.title, category: post.category ?? "" });
+
+  const save = async (post: Post) => {
+    if (!editing || !token) return;
+    const title = editing.title.trim();
+    if (title.length < 3) {
+      toast.error("A title needs at least 3 characters.");
+      return;
+    }
+    setSaving(true);
+    try {
+      await updatePost(
+        {
+          title,
+          description: post.description,
+          excerpt: post.excerpt,
+          category: editing.category,
+        },
+        post._id,
+        token
+      );
+      setEditing(null);
+      toast.success("Post updated");
+      await Promise.resolve(dispatch(getAllPosts()));
+    } catch (error) {
+      toast.error(apiErrorMessage(error));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const remove = (post: Post) =>
     confirmDelete({
       title: "Delete Post?",
       text: "This action cannot be undone. The post and all its comments will be permanently removed.",
-      onConfirm: () => dispatch(deletePost(postId)),
+      onConfirm: () => dispatch(deletePost(post._id)),
     });
 
   return (
     <div className="mx-auto grid max-w-[1320px] grid-cols-[248px_minmax(0,1fr)] items-start gap-7 p-6 max-[980px]:grid-cols-1 max-[980px]:p-4">
       <AdminSidebar />
       <div className="min-w-0">
-        {/* Header */}
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-4 max-[820px]:flex-col max-[820px]:items-start">
-          <div className="header-content">
-            <h1 className="inline-flex items-center gap-2 text-[24px] tracking-[-0.03em]">
-              <i className="bi bi-journal-text"></i>
-              Posts Management
-            </h1>
-            <p className="mt-[3px] text-[14px] text-muted">Manage and monitor all posts</p>
-          </div>
-          <div className="header-actions">
-            <Link to="/posts/create-post" className="inline-flex h-11 items-center justify-center gap-2 rounded-pill border border-solid border-accent bg-accent px-[22px] text-[15px] font-semibold text-white transition-colors hover:border-accent-ink hover:bg-accent-ink active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 h-10 px-[18px] text-[14px]">
-              <i className="bi bi-plus-circle"></i>
-              New Post
-            </Link>
-          </div>
-        </div>
+        <PageHead title="Posts" subtitle={`${postsCount} posts in all. Search, sort, edit in place or remove one.`}>
+          <Link
+            to="/posts/create-post"
+            className="inline-flex h-10 items-center gap-2 rounded-pill border border-solid border-accent bg-accent px-5 text-[14px] font-semibold text-white transition-colors hover:border-accent-ink hover:bg-accent-ink"
+          >
+            <i className="bi bi-plus-circle"></i>
+            New Post
+          </Link>
+        </PageHead>
 
-        {/* Filters and Stats */}
-        <div className="mb-[14px] flex flex-wrap items-center gap-[10px]">
-          <div className="relative flex items-center max-[820px]:w-full">
-            <i className="bi bi-search pointer-events-none absolute left-[13px] text-[13px] text-muted"></i>
-            <input
-              type="text"
-              placeholder="Search posts..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="h-[40px] w-[280px] max-[820px]:w-full rounded-sm border border-solid border-line bg-surface py-3 pl-[36px] pr-[14px] text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)]"
-            />
-          </div>
-          <div className="mb-4 flex flex-wrap gap-[10px]">
-            <div className="inline-flex h-8 items-center gap-[7px] rounded-pill border border-solid border-line bg-surface px-[13px] text-[13px] text-body">
-              <i className="bi bi-journal-text"></i>
-              <span>Total: {postsCount}</span>
-            </div>
-            <div className="inline-flex h-8 items-center gap-[7px] rounded-pill border border-solid border-line bg-surface px-[13px] text-[13px] text-body">
-              <i className="bi bi-filter-circle"></i>
-              <span>Showing: {filteredPosts.length} posts</span>
-            </div>
-          </div>
-        </div>
+        <Toolbar state={table} placeholder="Search title, author or category" unit="posts" />
 
-        {/* Table */}
-        <div className="overflow-x-auto rounded-lg border border-solid border-line bg-surface">
+        <div className="overflow-hidden rounded-lg border border-solid border-line bg-surface">
           {loading ? (
-            <div className="loading-container">
-              <div className="loading-spinner"></div>
-              <p>Loading posts...</p>
-            </div>
-          ) : filteredPosts.length === 0 ? (
-            <div className="empty-state">
-              <i className="bi bi-journal-x"></i>
-              <h3>No posts found</h3>
-              <p>Try adjusting your search or create a new post</p>
-            </div>
+            <EmptyBlock icon="bi bi-hourglass-split" title="Loading posts" text="One moment." />
+          ) : table.rows.length === 0 ? (
+            <EmptyBlock
+              icon="bi bi-journal-x"
+              title="No posts found"
+              text={table.query ? "Nothing matches that search." : "Nothing has been written yet."}
+            />
           ) : (
-            <>
-              <table className="admin-table w-full min-w-[760px] border-collapse">
-                <thead>
-                  <tr>
-                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Count</th>
-                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Post</th>
-                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Author</th>
-                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Category</th>
-                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="[&>tr:last-child>td]:border-b-0 [&>tr:hover]:bg-[#fcfaf6]">
-                  {filteredPosts.map((post, index) => (
+            <table className="admin-dash">
+              <thead>
+                <tr>
+                  <SortHead label="Post" sortKey="title" state={table} />
+                  <SortHead label="Author" sortKey="author" state={table} />
+                  <SortHead label="Category" sortKey="category" state={table} />
+                  <SortHead label="Written" sortKey="date" state={table} />
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {table.rows.map((post) => {
+                  const isEditing = editing?.id === post._id;
+                  return (
                     <tr key={post._id}>
-                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">{index + 1}</td>
-                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
-                        <div className="flex min-w-0 items-center gap-[10px]">
-                          <div className="flex min-w-0 flex-col">
-                            <h4 className="font-ui text-[14px] font-semibold tracking-normal text-ink">{post?.title}</h4>
-                            <div className="text-[12.5px] text-muted">
-                              <span className="text-[12.5px] text-muted">
-                                <i className="bi bi-calendar"></i>
-                                {new Date(post?.createdAt).toDateString()}
-                              </span>
-                            </div>
+                      <td className="cell-main" data-label="Post">
+                        {isEditing ? (
+                          <input
+                            className="field"
+                            value={editing.title}
+                            aria-label="Post title"
+                            onChange={(event) => setEditing({ ...editing, title: event.target.value })}
+                          />
+                        ) : (
+                          <div className="cell-title">
+                            <strong>{post.title}</strong>
+                            <span>{post.commentCount ?? post.comments?.length ?? 0} comments</span>
                           </div>
-                        </div>
+                        )}
                       </td>
-                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
-                        <div className="flex min-w-0 items-center gap-[10px]">
-                          {post?.user?.profilePhoto?.url ? (
-                            <img
-                              src={post.user.profilePhoto.url}
-                              alt={post?.user.username}
-                              className="author-avatar"
-                            />
+                      <td data-label="Author">
+                        <div className="cell-person">
+                          {post.user?.profilePhoto?.url ? (
+                            <img src={post.user.profilePhoto.url} alt={post.user.username} />
                           ) : (
-                            <span className="author-avatar">
-                              <span className="font-display text-[13px] font-bold tracking-normal text-accent">{initialsOf(post?.user?.username)}</span>
-                            </span>
+                            <span className="avatar-letter">{initialsOf(post.user?.username)}</span>
                           )}
-                          <div className="flex min-w-0 flex-col">
-                            <span className="font-ui text-[14px] font-semibold tracking-normal text-ink">
-                              {post?.user.username}
-                            </span>
-                            <span className="text-[12.5px] text-muted">Author</span>
-                          </div>
+                          <span className="cell-title">
+                            <strong>{post.user?.username}</strong>
+                          </span>
                         </div>
                       </td>
-                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
-                        <span className="inline-flex h-[26px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid border-transparent bg-chip px-[10px] text-[12px] font-medium text-body">{post.category}</span>
+                      <td data-label="Category">
+                        {isEditing ? (
+                          <select
+                            className="field"
+                            value={editing.category}
+                            aria-label="Post category"
+                            onChange={(event) => setEditing({ ...editing, category: event.target.value })}
+                          >
+                            {categoryOptions.map((option) => (
+                              <option key={option} value={option}>
+                                {option}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          <span className="chip">{post.category}</span>
+                        )}
                       </td>
-                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
-                        <div className="flex items-center gap-[6px]">
-                          <Link
-                            to={`/posts/details/${post._id}`}
-                            className="inline-flex items-center justify-center gap-2 h-[30px] px-[11px] rounded-pill border border-solid border-line bg-surface text-[12.5px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white"
-                          >
-                            <i className="bi bi-eye"></i>
-                            View
-                          </Link>
-                          <button
-                            className="inline-flex items-center gap-[7px] h-[30px] px-[11px] rounded-pill border border-solid border-[#f0d9d6] bg-[#fdf4f3] text-[12.5px] font-semibold text-danger hover:bg-[#fbeae8]"
-                            onClick={() => deletePostHandler(post._id)}
-                          >
-                            <i className="bi bi-trash"></i>
-                            Delete
-                          </button>
+                      <td data-label="Written">
+                        <span className="cell-note">{day(post.createdAt)}</span>
+                      </td>
+                      <td className="cell-actions" data-label="Actions">
+                        <div className="row-actions">
+                          {isEditing ? (
+                            <>
+                              <button
+                                type="button"
+                                className="btn-mini is-save"
+                                onClick={() => save(post)}
+                                disabled={saving}
+                              >
+                                <i className="bi bi-check2"></i>
+                                {saving ? "Saving" : "Save"}
+                              </button>
+                              <button type="button" className="btn-mini" onClick={() => setEditing(null)}>
+                                Cancel
+                              </button>
+                            </>
+                          ) : (
+                            <>
+                              <button type="button" className="btn-mini" onClick={() => startEdit(post)}>
+                                <i className="bi bi-pencil"></i>
+                                Edit
+                              </button>
+                              <Link to={`/posts/details/${post._id}`} className="btn-mini">
+                                <i className="bi bi-eye"></i>
+                                View
+                              </Link>
+                              <button type="button" className="btn-mini is-danger" onClick={() => remove(post)}>
+                                <i className="bi bi-trash"></i>
+                                Delete
+                              </button>
+                            </>
+                          )}
                         </div>
                       </td>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </>
+                  );
+                })}
+              </tbody>
+            </table>
           )}
         </div>
       </div>
