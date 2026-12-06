@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import "./PostItem.css";
-import { formatDate } from "../../utils/formatDate";
+import { formatDate } from "../../lib/formatDate";
 import { usePostOverlay } from "./PostOverlay";
 
 const PostItem = ({ post, username, userId }) => {

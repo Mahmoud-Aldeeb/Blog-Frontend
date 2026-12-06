@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { createPost } from "../../redux/apiCalls/postApiCall";
 import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
-import { formatDate } from "../../utils/formatDate";
+import { formatDate } from "../../lib/formatDate";
 
 const DRAFT_KEY = "blog-draft-v1";
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;

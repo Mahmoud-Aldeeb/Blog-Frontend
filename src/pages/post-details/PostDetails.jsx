@@ -5,7 +5,7 @@ import CommentList from "../../components/comments/CommentList";
 import "./post-details.css";
 import UpdatePostModal from "./UpdatePostModal";
 import { SkeletonFeed } from "../../components/ui/States";
-import { formatDate } from "../../utils/formatDate";
+import { formatDate } from "../../lib/formatDate";
 import { toast } from "react-toastify";
 import swal from "sweetalert";
 import { useSelector, useDispatch } from "react-redux";

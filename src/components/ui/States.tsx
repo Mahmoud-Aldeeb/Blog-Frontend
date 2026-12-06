@@ -1,6 +1,11 @@
 // Shared loading, empty and error blocks so every page fails the same way.
+import type { ReactNode } from "react";
 
-export const SkeletonFeed = ({ count = 2 }) => (
+interface SkeletonFeedProps {
+  count?: number;
+}
+
+export const SkeletonFeed = ({ count = 2 }: SkeletonFeedProps) => (
   <div className="skeleton-feed" aria-hidden="true">
     {Array.from({ length: count }).map((_, i) => (
       <div className="skeleton-card" key={i}>
@@ -19,13 +24,21 @@ export const SkeletonFeed = ({ count = 2 }) => (
   </div>
 );
 
+interface EmptyStateProps {
+  icon?: string;
+  title?: string;
+  body?: string;
+  action?: ReactNode;
+  note?: string;
+}
+
 export const EmptyState = ({
   icon = "bi-journal-x",
   title = "Nothing here yet",
   body = "",
   action = null,
   note = "",
-}) => (
+}: EmptyStateProps) => (
   <div className="state-block">
     <div className="state-icon">
       <i className={`bi ${icon}`} />
@@ -37,12 +50,19 @@ export const EmptyState = ({
   </div>
 );
 
+interface ErrorStateProps {
+  title?: string;
+  body?: string;
+  onRetry?: (() => void) | null;
+  note?: string;
+}
+
 export const ErrorState = ({
   title = "We couldn't load this page",
   body = "The server did not answer. Your connection looks fine, so it is on our side.",
   onRetry = null,
   note = "",
-}) => (
+}: ErrorStateProps) => (
   <div className="state-block">
     <div className="state-icon">
       <i className="bi bi-exclamation-triangle" />

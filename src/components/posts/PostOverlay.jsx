@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import AddComment from "../comments/AddComment";
 import CommentList from "../comments/CommentList";
-import { formatDate } from "../../utils/formatDate";
+import { formatDate } from "../../lib/formatDate";
 import { fetchSinglePost, toggleLikePost } from "../../redux/apiCalls/postApiCall";
 
 const PostOverlayContext = createContext({ openPost: () => {}, closePost: () => {} });
