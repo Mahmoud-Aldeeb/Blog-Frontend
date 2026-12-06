@@ -2126,68 +2126,6 @@ html::-webkit-scrollbar-thumb {
   padding: 0 24px;
 }
 
-.cta-section {
-  padding: 56px 0 24px;
-}
-
-.cta-section .container {
-  max-width: var(--wide);
-}
-
-.cta-content {
-  background: var(--accent);
-  border-radius: 22px;
-  padding: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  flex-wrap: wrap;
-}
-
-.cta-title {
-  color: #fff;
-  font-size: 28px;
-  letter-spacing: -0.025em;
-}
-
-.cta-description {
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 15.5px;
-  margin-top: 8px;
-  max-width: 46ch;
-}
-
-.cta-buttons {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.cta-btn.btn-primary {
-  background: #fff;
-  color: var(--accent-ink);
-  border-color: #fff;
-}
-
-.cta-btn.btn-primary:hover {
-  background: #f4f1ea;
-  border-color: #f4f1ea;
-}
-
-.cta-btn.btn-secondary {
-  background: transparent;
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-.cta-btn.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.6);
-}
-
-.cta-decoration,
-.cta-orbits,
 .orbit,
 .orbit-dot {
   display: none;
@@ -3782,19 +3720,6 @@ html::-webkit-scrollbar-thumb {
     flex-wrap: wrap;
   }
 
-  .cta-section {
-    padding: 40px 0 16px;
-  }
-
-  .cta-content {
-    padding: 24px;
-    border-radius: 18px;
-  }
-
-  .cta-title {
-    font-size: 22px;
-  }
-
   .form-wrapper {
     padding: 20px 16px 40px;
     min-height: auto;
@@ -3901,8 +3826,7 @@ html::-webkit-scrollbar-thumb {
 .posts-page-header,
 .admin-dashboard-container,
 .admin-table-container,
-.home-wrapper .post-list,
-.cta-section .container {
+.home-wrapper .post-list {
   width: 100%;
 }
 
