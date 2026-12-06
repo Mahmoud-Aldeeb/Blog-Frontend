@@ -3204,3 +3204,46 @@ a.activity-item:hover .activity-content p {
     font-size: 26px;
   }
 }
+
+/* ---------- @mentions in a comment box ---------- */
+
+.mention-list {
+  position: absolute;
+  left: 10px;
+  bottom: 12px;
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  min-width: 190px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgba(20, 20, 20, 0.12);
+}
+
+.mention-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.mention-option i {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.mention-option.is-active,
+.mention-option:hover {
+  background: var(--accent-soft);
+}
