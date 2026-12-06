@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* ==========================================================================
    Blog design system
    Paper-and-pine. Image first, one clear action per screen, calm spacing.
@@ -539,36 +543,6 @@ html::-webkit-scrollbar-thumb {
 .tabbar a.active,
 .tabbar button.active {
   color: var(--accent);
-}
-
-/* ---------- footer ---------- */
-
-.site-footer {
-  margin-top: 72px;
-  border-top: 1px solid var(--line);
-  padding: 28px 0 40px;
-}
-
-.site-footer .footer-inner {
-  max-width: var(--wide);
-  margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.site-footer .footer-links {
-  display: flex;
-  gap: 18px;
-}
-
-.site-footer a:hover {
-  color: var(--ink);
 }
 
 /* ---------- buttons ---------- */
@@ -4278,19 +4252,6 @@ html::-webkit-scrollbar-thumb {
     display: flex;
   }
 
-  .site-footer {
-    margin-top: 48px;
-    margin-bottom: 68px;
-    padding: 22px 0 24px;
-  }
-
-  .site-footer .footer-inner {
-    padding: 0 16px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
   .home-hero {
     padding: 28px 0 24px;
   }
@@ -4323,8 +4284,7 @@ html::-webkit-scrollbar-thumb {
   .hero-content,
   .admin-dashboard-container,
   .admin-table-container,
-  .home-wrapper .post-list,
-  .site-footer .footer-inner {
+  .home-wrapper .post-list {
     padding-left: 16px;
     padding-right: 16px;
   }
