@@ -63,7 +63,9 @@ const Hero = ({ featured }: HeroProps) => {
                 <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">
                   Latest post
                 </div>
-                <h2 className="mt-[6px] text-[20px] font-bold leading-[1.25]">
+                {/* Two lines reserved: the placeholder above is the same
+                    height, so the hero does not move when the post lands. */}
+                <h2 className="mt-[6px] min-h-[50px] text-[20px] font-bold leading-[1.25]">
                   {featured.title}
                 </h2>
                 <div className="mt-[10px] flex items-center gap-2 text-[13px] text-muted">
@@ -82,13 +84,24 @@ const Hero = ({ featured }: HeroProps) => {
           ) : (
             <div className="block overflow-hidden rounded-lg border border-line bg-surface [box-shadow:0_1px_2px_rgba(23,24,26,0.04)]">
               <div className="aspect-[4/3] min-h-[180px] overflow-hidden bg-chip" />
+              {/* The placeholder keeps the height of the real card: label,
+                  a two line title and the meta row. Without it the hero grows
+                  when the post arrives and pushes the page down. */}
               <div className="px-[18px] pb-[18px] pt-4">
                 <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">
                   Latest post
                 </div>
                 <div
-                  className="skeleton-line"
-                  style={{ width: "80%", height: 18 }}
+                  className="skeleton-line mt-[6px]"
+                  style={{ width: "94%", height: 25 }}
+                />
+                <div
+                  className="skeleton-line mt-[6px]"
+                  style={{ width: "64%", height: 25 }}
+                />
+                <div
+                  className="skeleton-line mt-[10px]"
+                  style={{ width: "58%", height: 17 }}
                 />
               </div>
             </div>
