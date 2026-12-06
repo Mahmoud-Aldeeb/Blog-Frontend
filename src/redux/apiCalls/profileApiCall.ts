@@ -1,7 +1,7 @@
 import { profileActions } from "../slices/profileSlice";
 import { toast } from "react-toastify";
 import { authActions } from "../slices/authSlice";
-import { getErrorMessage } from "../../utils/imageUpload";
+import { uploadErrorMessage } from "../../lib/apiError";
 import { apiErrorMessage } from "../../lib/apiError";
 import {
   deleteProfile as deleteProfileRequest,
@@ -65,7 +65,7 @@ export function uploadProfilePhoto(newPhoto: FormData): AppThunk<Promise<Profile
     } catch (error) {
       // Never swallow the reason: a plain-text 413 or a blocked request used to
       // leave the toast empty, so the upload failed with nothing on screen.
-      toast.error(getErrorMessage(error));
+      toast.error(uploadErrorMessage(error));
       return { ok: false };
     }
   };

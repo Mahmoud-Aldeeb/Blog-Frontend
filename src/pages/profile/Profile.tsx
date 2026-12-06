@@ -10,10 +10,8 @@ import {
   getUserProfile,
   uploadProfilePhoto,
 } from "../../redux/apiCalls/profileApiCall";
-import {
-  getErrorMessage,
-  prepareProfilePhoto,
-} from "../../utils/imageUpload";
+import { prepareProfilePhoto } from "../../lib/imageUpload";
+import { uploadErrorMessage } from "../../lib/apiError";
 import { useParams, useNavigate } from "react-router-dom";
 import PostItem from "../../components/posts/PostItem";
 import PeopleModal from "../../components/people/PeopleModal";
@@ -98,7 +96,7 @@ const Profile = () => {
         if (id) dispatch(getUserProfile(id));
       }
     } catch (error) {
-      toast.error(getErrorMessage(error));
+      toast.error(uploadErrorMessage(error));
     } finally {
       setUploading(false);
     }
