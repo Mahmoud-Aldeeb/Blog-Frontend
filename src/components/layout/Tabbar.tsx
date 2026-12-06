@@ -3,6 +3,11 @@ import { useSelector } from "react-redux";
 import type { RootState } from "../../types";
 
 // Phone-width navigation: everything reachable with a thumb.
+const tabClass = (active: boolean) =>
+  `flex flex-1 flex-col items-center gap-[3px] rounded-[10px] py-1 text-[11px] font-medium ${
+    active ? "text-accent" : "text-muted"
+  }`;
+
 const Tabbar = () => {
   const { user } = useSelector((state: RootState) => state.auth);
   const { pathname } = useLocation();
@@ -15,27 +20,30 @@ const Tabbar = () => {
   const onProfile = pathname.startsWith("/profile");
 
   return (
-    <nav className="tabbar" aria-label="Main">
-      <Link to="/" className={pathname === "/" ? "active" : ""}>
-        <i className="bi bi-house-door"></i>
+    <nav
+      className="fixed inset-x-0 bottom-0 z-[70] hidden border-t border-line bg-[rgba(255,255,255,0.97)] px-[6px] pt-2 pb-[calc(8px+env(safe-area-inset-bottom))] backdrop-blur-[8px] max-[820px]:flex"
+      aria-label="Main"
+    >
+      <Link to="/" className={tabClass(pathname === "/")}>
+        <i className="bi bi-house-door text-[19px] leading-none"></i>
         <span>Home</span>
       </Link>
-      <Link to="/posts" className={onPosts ? "active" : ""}>
-        <i className="bi bi-hash"></i>
+      <Link to="/posts" className={tabClass(onPosts)}>
+        <i className="bi bi-hash text-[19px] leading-none"></i>
         <span>Posts</span>
       </Link>
       <Link
         to={user ? "/posts/create-post" : "/login"}
-        className={onWrite ? "active" : ""}
+        className={tabClass(onWrite)}
       >
-        <i className="bi bi-pencil"></i>
+        <i className="bi bi-pencil text-[19px] leading-none"></i>
         <span>Write</span>
       </Link>
       <Link
         to={user ? `/profile/${user?._id}` : "/login"}
-        className={onProfile ? "active" : ""}
+        className={tabClass(onProfile)}
       >
-        <i className="bi bi-person"></i>
+        <i className="bi bi-person text-[19px] leading-none"></i>
         <span>Profile</span>
       </Link>
     </nav>

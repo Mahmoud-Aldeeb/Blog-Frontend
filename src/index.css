@@ -521,44 +521,6 @@ html::-webkit-scrollbar-thumb {
   display: none;
 }
 
-/* mobile tab bar */
-.tabbar {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 70;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(8px);
-  border-top: 1px solid var(--line);
-  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-}
-
-.tabbar a,
-.tabbar button {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  padding: 4px 0;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--muted);
-  border-radius: 10px;
-}
-
-.tabbar i {
-  font-size: 19px;
-  line-height: 1;
-}
-
-.tabbar a.active,
-.tabbar button.active {
-  color: var(--accent);
-}
-
 /* ---------- buttons ---------- */
 
 .btn,
@@ -4260,10 +4222,6 @@ html::-webkit-scrollbar-thumb {
     height: 34px;
     padding: 0 14px;
     font-size: 13.5px;
-  }
-
-  .tabbar {
-    display: flex;
   }
 
   .home-hero {
