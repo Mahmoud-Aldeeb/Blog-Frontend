@@ -5,7 +5,6 @@ import PostList from "../../components/posts/PostList";
 import CategoryFilter from "../../components/posts/CategoryFilter";
 import PeopleToFollow from "../../components/people/PeopleToFollow";
 import ComposerBox from "../../components/composer/ComposerBox";
-import StatsLine from "../../components/ui/StatsLine";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
 import { SkeletonFeed, ErrorState } from "../../components/ui/States";
@@ -156,35 +155,13 @@ const PostsPage = () => {
     else setParams({});
   };
 
-  const header = (
-    <div className="posts-page-header">
-      <div className="header-content">
-        <h1 className="page-title">{category ? category : "All posts"}</h1>
-        <p className="page-subtitle">
-          {category
-            ? `Posts filed under ${category}`
-            : "Discover amazing content from our community of writers"}
-        </p>
-      </div>
-
-      <div className="header-decoration">
-        <div className="decoration-dot dot-1"></div>
-        <div className="decoration-dot dot-2"></div>
-        <div className="decoration-line"></div>
-      </div>
-    </div>
-  );
-
   const showInitialError = failed && posts.length === 0;
 
   return (
     <div className="posts-page-wrapper page-wrapper">
-      {header}
-
       <section className="posts-page-container">
         <div className="main-content">
           <div className="feed-top">
-            <StatsLine />
             <ComposerBox />
           </div>
 

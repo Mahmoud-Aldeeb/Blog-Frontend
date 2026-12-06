@@ -2626,6 +2626,7 @@ a.activity-item:hover .activity-content p {
     display: block;
     position: sticky;
     top: 88px;
+    margin-top: 20px;
   }
 }
 
@@ -3002,17 +3003,10 @@ a.activity-item:hover .activity-content p {
   }
 }
 
-/* ---------- feed top: quiet stats line and composer ---------- */
+/* ---------- feed top: the composer ---------- */
 
 .feed-top {
   padding-top: 20px;
-}
-
-.stats-line {
-  margin: 0 0 12px;
-  font-family: var(--font-ui);
-  font-size: 13.5px;
-  color: var(--muted);
 }
 
 @media (min-width: 1081px) {
@@ -3028,6 +3022,3 @@ a.activity-item:hover .activity-content p {
   }
 }
 
-.stats-line span {
-  margin: 0 6px;
-}
