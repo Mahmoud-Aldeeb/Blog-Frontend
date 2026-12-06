@@ -83,11 +83,11 @@ const PostDetails = () => {
 
   if (!post) {
     return (
-      <div className="post-details-wrapper page-wrapper">
-        <div className="post-hero-section">
-          <div className="post-image-container" />
+      <div className="page-wrapper pb-6">
+        <div className="relative mx-auto max-w-wide px-6 pt-6 max-[820px]:px-4">
+          <div className="relative aspect-[21/9] overflow-hidden rounded-lg bg-chip" />
         </div>
-        <div className="post-content-container">
+        <div className="mx-auto max-w-col px-6 pt-7 max-[820px]:px-4">
           <SkeletonFeed count={1} />
         </div>
       </div>
@@ -95,15 +95,15 @@ const PostDetails = () => {
   }
 
   return (
-    <div className="post-details-wrapper page-wrapper">
-      <div className="post-details-container">
+    <div className="page-wrapper pb-6">
+      <div className="mx-auto max-w-wide">
         {/* Post Hero Section */}
-        <div className="post-hero-section">
-          <div className="post-image-container">
+        <div className="relative mx-auto max-w-wide px-6 pt-6 max-[820px]:px-4">
+          <div className="relative aspect-[21/9] overflow-hidden rounded-lg bg-chip">
             <img
               src={file ? URL.createObjectURL(file) : post?.image?.url}
               alt={post?.title}
-              className="post-hero-image"
+              className="h-full w-full object-cover"
             />
 
             {user?._id === post?.user?._id && (
@@ -144,15 +144,15 @@ const PostDetails = () => {
         </div>
 
         {/* Post Content */}
-        <div className="post-content-container">
+        <div className="mx-auto max-w-col px-6 pt-7 max-[820px]:px-4">
           {/* Post Header */}
-          <div className="post-header">
+          <div className="mb-[26px] flex flex-col gap-4 border-b border-line pb-5">
             <div className="post-meta">
               <div className="post-date">
                 <i className="bi bi-calendar3"></i>
                 <span>{formatDate(post?.createdAt)}</span>
               </div>
-              <div className="post-read-time">
+              <div className="inline-flex items-center gap-[6px] text-[13px] text-muted">
                 <i className="bi bi-clock"></i>
                 <span>{readTime} min read</span>
               </div>
@@ -178,7 +178,7 @@ const PostDetails = () => {
                 >
                   {post?.user.username}
                 </Link>
-                <span className="author-bio">
+                <span className="block text-[13px] text-muted">
                   {post?.user?.bio || "Writes on Blog"}
                 </span>
               </div>
@@ -200,8 +200,8 @@ const PostDetails = () => {
           </div>
 
           {/* Post Actions */}
-          <div className="post-actions">
-            <div className="like-section">
+          <div className="mt-[30px] flex flex-wrap items-center justify-between gap-4 border-t border-line pt-[22px]">
+            <div className="flex items-center gap-[10px]">
               <button
                 className={`like-btn ${
                   user && post?.likes?.includes(user?._id) ? "liked" : ""
@@ -232,7 +232,7 @@ const PostDetails = () => {
             </div>
 
             {user?._id === post?.user?._id && (
-              <div className="post-controls">
+              <div className="flex gap-2">
                 <button
                   className="edit-btn"
                   onClick={() => setUpdatePost(true)}
