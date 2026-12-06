@@ -22,21 +22,15 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
   const canExpand = description.length > 180;
 
   return (
-    <div className="post-item">
-      <div className="post-item-inner">
+    <div className="group min-w-0">
+      <div className="flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors duration-150 group-hover:border-[#ded6c8]">
         {/* Post Image with Hover Effect */}
-        <div className="post-item-image-container">
+        <div className="relative aspect-[16/9] overflow-hidden bg-chip">
           <img
             src={post?.image?.url}
             alt={post?.title}
-            className="post-item-image"
+            className="h-full w-full object-cover transition-transform duration-[400ms] ease-[ease] group-hover:scale-[1.02]"
           />
-          <div className="image-overlay">
-            <div className="overlay-content">
-              <i className="bi bi-eye-fill"></i>
-              <span>View Post</span>
-            </div>
-          </div>
           <div className="post-category-badge">
             <Link to={`/posts/categories/${post?.category}`}>
               {post?.category}
@@ -45,7 +39,7 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
         </div>
 
         {/* Post Content */}
-        <div className="post-item-content">
+        <div className="post-item-content flex flex-1 flex-col gap-[10px] px-5 pb-5 pt-[18px]">
           {/* Post Meta */}
           <div className="post-meta">
             <div className="post-author">
@@ -56,7 +50,7 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
                   <img
                     src={post.user.profilePhoto.url}
                     alt={post?.user?.username || "Author"}
-                    className="post-item-image"
+                    className="h-full w-full object-cover"
                   />
                 ) : (
                   <span className="author-avatar-fallback">
@@ -67,7 +61,6 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
                 )}
               </div>
               <div className="author-info">
-                <span className="author-label">Written by</span>
                 <Link
                   // to={`/profile/${post?.user?._id}`}
                   to={profileLink}
@@ -84,9 +77,10 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
           </div>
 
           {/* Post Title */}
-          <h3 className="post-item-title">
+          <h3 className="post-item-title text-[21px] font-bold leading-[1.25] tracking-[-0.02em] max-[820px]:text-[20px]">
             <Link
               to={`/posts/details/${post?._id}`}
+              className="text-ink hover:text-accent"
               onClick={(event: MouseEvent<HTMLAnchorElement>) => {
                 event.preventDefault();
                 openPost(post?._id);
@@ -98,8 +92,8 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
 
           {/* Post Description, opening lines then the rest in place */}
           <p
-            className={`post-item-description ${
-              expanded ? "is-expanded" : ""
+            className={`post-item-description text-[15px] leading-[1.55] text-muted ${
+              expanded ? "block overflow-visible" : "line-clamp-3"
             }`}
           >
             {description}
@@ -107,7 +101,7 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
           {canExpand && (
             <button
               type="button"
-              className="see-more-btn"
+              className="mt-[6px] cursor-pointer border-0 bg-transparent p-0 font-ui text-[14px] font-semibold text-accent hover:underline"
               onClick={() => setExpanded((open) => !open)}
             >
               {expanded ? "See less" : "See more"}
@@ -115,7 +109,7 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
           )}
 
           {/* Post Stats */}
-          <div className="post-stats">
+          <div className="post-stats mt-auto flex items-center gap-2 pt-1">
             <div className="stat-item">
               <i className="bi bi-heart-fill"></i>
               <span>{post?.likes?.length || 0}</span>
@@ -131,28 +125,8 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
             </button>
           </div>
 
-          {/* Read More Button */}
-          <div className="post-actions">
-            <Link
-              to={`/posts/details/${post?._id}`}
-              className="read-more-btn"
-              onClick={(event: MouseEvent<HTMLAnchorElement>) => {
-                event.preventDefault();
-                openPost(post?._id);
-              }}
-            >
-              <span>Read here</span>
-              <i className="bi bi-arrow-right"></i>
-            </Link>
-          </div>
         </div>
 
-        {/* Decorative Elements */}
-        <div className="post-decoration">
-          <div className="decoration-dot dot-1"></div>
-          <div className="decoration-dot dot-2"></div>
-          <div className="decoration-line"></div>
-        </div>
       </div>
     </div>
   );

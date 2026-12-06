@@ -942,61 +942,6 @@ html::-webkit-scrollbar-thumb {
   color: #fff !important;
 }
 
-/* ---------- post cards ---------- */
-
-.post-item {
-  min-width: 0;
-}
-
-.post-item-inner {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.15s ease;
-}
-
-.post-item:hover .post-item-inner {
-  border-color: #ded6c8;
-}
-
-.post-item-image-container {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--chip);
-}
-
-.post-item-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.post-item:hover .post-item-image {
-  transform: scale(1.02);
-}
-
-.image-overlay,
-.post-decoration,
-.decoration-dot,
-.decoration-line,
-.image-overlay .overlay-content {
-  display: none;
-}
-
-.post-item-content {
-  padding: 18px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex: 1;
-}
-
 .post-meta {
   display: flex;
   align-items: center;
@@ -1070,39 +1015,6 @@ html::-webkit-scrollbar-thumb {
 
 .post-date i {
   font-size: 12px;
-}
-
-.post-item-title {
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-.post-item-title a {
-  color: var(--ink);
-}
-
-.post-item-title a:hover {
-  color: var(--accent);
-}
-
-.post-item-description {
-  font-size: 15px;
-  color: var(--muted);
-  line-height: 1.55;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.post-stats {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 4px;
 }
 
 .post-stats .stat-item {
@@ -3557,10 +3469,6 @@ html::-webkit-scrollbar-thumb {
     font-size: 28px;
   }
 
-  .post-item-title {
-    font-size: 20px;
-  }
-
   .post-details-container,
   .post-content-container,
   .comments-section-wrapper,
@@ -4127,27 +4035,6 @@ a.activity-item:hover .activity-content p {
 }
 
 /* ---------- feed reading: see more in place ---------- */
-.post-item-description.is-expanded {
-  display: block;
-  -webkit-line-clamp: unset;
-  overflow: visible;
-}
-
-.see-more-btn {
-  margin-top: 6px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.see-more-btn:hover {
-  text-decoration: underline;
-}
 
 .stat-item-btn {
   display: inline-flex;
