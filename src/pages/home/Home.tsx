@@ -5,6 +5,7 @@ import { fetchPosts } from "../../redux/apiCalls/postApiCall";
 import Hero from "./Hero";
 import Stats from "./Stats";
 import Cta from "./Cta";
+import ComposerBox from "../../components/composer/ComposerBox";
 import PostList from "../../components/posts/PostList";
 import ErrorBoundary from "../../components/ui/ErrorBoundary";
 import "./home.css";
@@ -47,6 +48,7 @@ const Home = () => {
 
           {/* Posts List */}
           <div className="mx-auto w-full max-w-wide px-6 max-[820px]:px-4">
+            <div className="mb-6"><ComposerBox /></div>
             <div className="mb-[22px]">
               <h2 className="block text-[26px] font-bold tracking-[-0.02em] text-ink">
                 Latest

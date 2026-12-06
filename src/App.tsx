@@ -12,7 +12,6 @@ import Register from "./pages/forms/Register";
 import PostsPage from "./pages/posts/PostsPage";
 import FollowingPage from "./pages/following/FollowingPage";
 import AdminLayout from "./pages/admin/AdminLayout";
-import CreatePosts from "./pages/create-post/CreatePost";
 import PostDetails from "./pages/post-details/PostDetails";
 import { ToastContainer } from "react-toastify";
 import Category from "./pages/category/Category";
@@ -29,6 +28,8 @@ import type { AuthUser } from "./types";
 import VerifyEmail from "./pages/verify-email/VerifyEmail";
 import Footer from "./components/layout/Footer";
 import { PostOverlayProvider } from "./components/posts/PostOverlay";
+import { ComposerProvider } from "./components/composer/ComposerContext";
+import ComposeRoute from "./components/composer/ComposeRoute";
 
 interface AuthState {
   user: AuthUser | null;
@@ -40,6 +41,7 @@ function App() {
     <Router>
       <ToastContainer theme="colored" position="top-center" />
       <PostOverlayProvider>
+      <ComposerProvider>
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -66,7 +68,7 @@ function App() {
           <Route index element={<PostsPage />} />
           <Route
             path="create-post"
-            element={user ? <CreatePosts /> : <Navigate to="/" />}
+            element={<ComposeRoute />}
           />
           <Route path="details/:id" element={<PostDetails />} />
           <Route path="categories/:category" element={<Category />} />
@@ -96,6 +98,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      </ComposerProvider>
       </PostOverlayProvider>
     </Router>
   );

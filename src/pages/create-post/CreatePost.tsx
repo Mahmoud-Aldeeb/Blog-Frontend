@@ -15,7 +15,13 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 type FieldErrors = Record<string, string>;
 
-const CreatePost = () => {
+interface CreatePostProps {
+  /** Rendered inside the composer dialog instead of as a page. */
+  inModal?: boolean;
+  onClose?: () => void;
+}
+
+const CreatePost = ({ inModal = false, onClose }: CreatePostProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
   const { loading, isPostCreated } = useSelector(
@@ -145,18 +151,20 @@ const CreatePost = () => {
   };
 
   const discard = () => {
-    if (!started) return navigate(-1);
+    const leave = () => (onClose ? onClose() : navigate(-1));
+    if (!started) return leave();
     if (!window.confirm("Discard this draft?")) return;
     localStorage.removeItem(DRAFT_KEY);
-    navigate(-1);
+    leave();
   };
 
   useEffect(() => {
     if (isPostCreated) {
       localStorage.removeItem(DRAFT_KEY);
-      navigate("/");
+      if (onClose) onClose();
+      else navigate("/");
     }
-  }, [isPostCreated, navigate]);
+  }, [isPostCreated, navigate, onClose]);
 
   useEffect(() => {
     dispatch(fetchCategory());
@@ -171,7 +179,7 @@ const CreatePost = () => {
     });
 
   return (
-    <div className="post-details-wrapper page-wrapper compose-page">
+    <div className={inModal ? "compose-page compose-in-modal" : "post-details-wrapper page-wrapper compose-page"}>
       <form onSubmit={publish} noValidate>
         <div className="post-details-container">
           {/* Cover sits where the cover sits on the published post */}
@@ -385,8 +393,8 @@ const CreatePost = () => {
         </div>
 
         {/* Quiet controls, out of the reading column */}
-        {started && (
-          <div className="fixed right-6 bottom-6 z-40 flex items-center gap-[10px] max-[720px]:left-4 max-[720px]:right-4 max-[720px]:bottom-[calc(84px_+_env(safe-area-inset-bottom,0px))] max-[720px]:justify-end max-[720px]:z-[80]">
+        {(started || inModal) && (
+          <div className={inModal ? "composer-actions flex items-center gap-[10px]" : "fixed right-6 bottom-6 z-40 flex items-center gap-[10px] max-[720px]:left-4 max-[720px]:right-4 max-[720px]:bottom-[calc(84px_+_env(safe-area-inset-bottom,0px))] max-[720px]:justify-end max-[720px]:z-[80]"}>
             <span className="text-[13px] text-muted max-[720px]:mr-auto">
               {restored && saveState === "idle"
                 ? "Draft restored"

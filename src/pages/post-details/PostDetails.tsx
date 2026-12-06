@@ -1,3 +1,4 @@
+import ComposerBox from "../../components/composer/ComposerBox";
 import LikersButton from "../../components/people/LikersButton";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -270,6 +271,8 @@ const PostDetails = () => {
           <p className="mb-3 text-[14px] text-muted">Please log in to add a comment.</p>
         )}
         <CommentList comments={post?.comments} />
+
+        <div className="mt-10"><ComposerBox /></div>
       </div>
 
 
