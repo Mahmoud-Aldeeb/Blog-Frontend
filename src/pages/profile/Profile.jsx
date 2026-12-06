@@ -111,11 +111,14 @@ const Profile = () => {
     (total, post) => total + (post?.likes?.length || 0),
     0
   );
-  const repliesReceived = profilePosts.reduce(
-    (total, post) =>
-      total + (post?.commentCount ?? post?.comments?.length ?? 0),
-    0
-  );
+  const repliesReceived =
+    typeof profile?.repliesReceived === "number"
+      ? profile.repliesReceived
+      : profilePosts.reduce(
+          (total, post) =>
+            total + (post?.commentCount ?? post?.comments?.length ?? 0),
+          0
+        );
   const initials = (profile?.username || "?")
     .trim()
     .split(/\s+/)

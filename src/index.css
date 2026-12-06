@@ -4571,3 +4571,20 @@ html::-webkit-scrollbar-thumb {
     padding: 16px;
   }
 }
+
+a.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: inherit;
+}
+
+a.activity-item:hover .activity-content p {
+  color: var(--accent);
+}
+
+.activity-empty {
+  font-size: 13.5px;
+  color: var(--muted);
+  padding: 8px 0;
+}

@@ -1,40 +1,75 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 // import AddCategoryForm from "./AddCategoryForm";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
 import { getUsersCount } from "../../redux/apiCalls/profileApiCall";
-import { getPostsCount } from "../../redux/apiCalls/postApiCall";
+import { fetchPosts, getPostsCount } from "../../redux/apiCalls/postApiCall";
+import { formatDistanceToNow } from "date-fns";
 import { fetchAllComments } from "../../redux/apiCalls/commentApiCall";
 
 const AdminMain = () => {
   const dispatch = useDispatch();
   const { categories } = useSelector((state) => state.category);
   const { usersCount } = useSelector((state) => state.profile);
-  const { postsCount } = useSelector((state) => state.post);
+  const { postsCount, posts } = useSelector((state) => state.post);
   const { comments } = useSelector((state) => state.comment);
 
   useEffect(() => {
     dispatch(fetchCategory());
     dispatch(getUsersCount());
     dispatch(getPostsCount());
+    dispatch(fetchPosts(1));
     dispatch(fetchAllComments());
   }, [dispatch]);
 
   const categoriesCount = categories?.length || 0;
 
-  // بيانات ثابتة لكل كارت
-  const usersStats = { count: 120, trend: "+12%" };
-  const postsStats = { count: 210, trend: "+8%" };
-  const commentsStats = { count: 44, trend: "+23%" };
+  // Real recent events, newest first: the newest posts and the newest replies.
+  const recentActivity = useMemo(() => {
+    const events = [];
+
+    (posts || []).forEach((post) => {
+      if (!post?.createdAt) return;
+      events.push({
+        key: `post-${post._id}`,
+        at: new Date(post.createdAt),
+        icon: "journal-text",
+        who: post?.user?.username || "Someone",
+        what: "published a post",
+        href: `/posts/details/${post._id}`,
+      });
+    });
+
+    (comments || []).forEach((comment) => {
+      if (!comment?.createdAt) return;
+      events.push({
+        key: `comment-${comment._id}`,
+        at: new Date(comment.createdAt),
+        icon: "chat-left",
+        who: comment?.username || "Someone",
+        what: "replied to a post",
+        href: comment?.postId ? `/posts/details/${comment.postId}` : "/posts",
+      });
+    });
+
+    return events
+      .filter((event) => !Number.isNaN(event.at.getTime()))
+      .sort((a, b) => b.at - a.at)
+      .slice(0, 6)
+      .map((event) => ({
+        ...event,
+        when: formatDistanceToNow(event.at, { addSuffix: true }),
+      }));
+  }, [posts, comments]);
 
   return (
     <div className="admin-main">
       <div className="main-header">
         <div className="header-content">
-          <h1 className="main-title">Dashboard Overview</h1>
+          <h1 className="main-title">Dashboard</h1>
           <p className="main-subtitle">
-            Welcome back, Admin! Here's what's happening.
+            Everything on the blog, at a glance.
           </p>
         </div>
         <div className="header-actions">
@@ -64,10 +99,6 @@ const AdminMain = () => {
             <div className="card-icon">
               <i className="bi bi-people-fill"></i>
             </div>
-            <span className="trend-badge">
-              <i className="bi bi-arrow-up-right"></i>
-              {usersStats.trend}
-            </span>
           </div>
           <div className="card-content">
             <h3 className="card-count">{usersCount}</h3>
@@ -91,10 +122,6 @@ const AdminMain = () => {
             <div className="card-icon">
               <i className="bi bi-journal-text"></i>
             </div>
-            <span className="trend-badge">
-              <i className="bi bi-arrow-up-right"></i>
-              {postsStats.trend}
-            </span>
           </div>
           <div className="card-content">
             <h3 className="card-count">{postsCount}</h3>
@@ -118,9 +145,6 @@ const AdminMain = () => {
             <div className="card-icon">
               <i className="bi bi-tags-fill"></i>
             </div>
-            <span className="trend-badge">
-              <i className="bi bi-arrow-up-right"></i>+{categoriesCount}
-            </span>
           </div>
           <div className="card-content">
             <h3 className="card-count">{categoriesCount.toLocaleString()}</h3>
@@ -144,10 +168,6 @@ const AdminMain = () => {
             <div className="card-icon">
               <i className="bi bi-chat-left-text-fill"></i>
             </div>
-            <span className="trend-badge">
-              <i className="bi bi-arrow-up-right"></i>
-              {commentsStats.trend}
-            </span>
           </div>
           <div className="card-content">
             <h3 className="card-count">{comments.length}</h3>
@@ -171,10 +191,6 @@ const AdminMain = () => {
             <div className="card-icon">
               <i className="bi bi-eye-fill"></i>
             </div>
-            <span className="trend-badge">
-              <i className="bi bi-arrow-up-right"></i>
-              {viewsStats.trend}
-            </span>
           </div>
           <div className="card-content">
             <h3 className="card-count">{viewsStats.count.toLocaleString()}</h3>
@@ -202,70 +218,28 @@ const AdminMain = () => {
               <i className="bi bi-clock-history"></i>
               Recent Activity
             </h3>
-            <Link to="/admin-dashboard/activity" className="view-all">
-              View All
+            <Link to="/admin-dashboard/posts-table" className="view-all">
+              All posts
             </Link>
           </div>
           <div className="activity-list">
-            {[
-              {
-                user: "John Doe",
-                action: "created a new post",
-                time: "5 min ago",
-                type: "post",
-              },
-              {
-                user: "Sarah Smith",
-                action: "commented on a post",
-                time: "15 min ago",
-                type: "comment",
-              },
-              {
-                user: "Mike Johnson",
-                action: "registered new account",
-                time: "30 min ago",
-                type: "user",
-              },
-              {
-                user: "Admin",
-                action: "updated category settings",
-                time: "2 hours ago",
-                type: "category",
-              },
-              {
-                user: "Emily Wilson",
-                action: "liked 5 posts",
-                time: "3 hours ago",
-                type: "like",
-              },
-            ].map((activity, index) => (
-              <div key={index} className="activity-item">
-                <div className="activity-icon">
-                  <i
-                    className={`bi bi-${
-                      activity.type === "post"
-                        ? "journal-text"
-                        : activity.type === "comment"
-                        ? "chat-left"
-                        : activity.type === "user"
-                        ? "person-plus"
-                        : activity.type === "category"
-                        ? "tag"
-                        : "heart"
-                    }`}
-                  ></i>
-                </div>
-                <div className="activity-content">
-                  <p>
-                    <strong>{activity.user}</strong> {activity.action}
-                  </p>
-                  <span className="activity-time">
-                    <i className="bi bi-clock"></i>
-                    {activity.time}
-                  </span>
-                </div>
-              </div>
-            ))}
+            {recentActivity.length === 0 ? (
+              <p className="activity-empty">Nothing has happened yet.</p>
+            ) : (
+              recentActivity.map((event) => (
+                <Link key={event.key} to={event.href} className="activity-item">
+                  <div className="activity-icon">
+                    <i className={`bi bi-${event.icon}`}></i>
+                  </div>
+                  <div className="activity-content">
+                    <p>
+                      <strong>{event.who}</strong> {event.what}
+                    </p>
+                    <span className="activity-time">{event.when}</span>
+                  </div>
+                </Link>
+              ))
+            )}
           </div>
         </div>
 
