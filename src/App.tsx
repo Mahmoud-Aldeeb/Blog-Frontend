@@ -26,6 +26,7 @@ import { useSelector } from "react-redux";
 import type { AuthUser } from "./types";
 import VerifyEmail from "./pages/verify-email/VerifyEmail";
 import Footer from "./components/layout/Footer";
+import Notifications from "./pages/notifications/Notifications";
 import { PostOverlayProvider } from "./components/posts/PostOverlay";
 import { ComposerProvider } from "./components/composer/ComposerContext";
 import ComposeRoute from "./components/composer/ComposeRoute";
@@ -63,6 +64,10 @@ function App() {
           element={<ResetPassword />}
         />
         <Route path="/following" element={<FollowingPage />} />
+        <Route
+          path="/notifications"
+          element={user ? <Notifications /> : <Navigate to="/login" />}
+        />
         <Route path="/profile/:id" element={<Profile />} />
         <Route path="/posts">
           <Route index element={<PostsPage />} />

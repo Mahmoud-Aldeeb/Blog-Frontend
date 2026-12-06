@@ -24,3 +24,25 @@ export interface PeoplePage {
   total: number;
   people: Person[];
 }
+
+export type NotificationType = "like_post" | "like_comment" | "comment" | "reply" | "follow";
+
+/** One entry in the signed-in reader's notifications list. */
+export interface AppNotification {
+  _id: string;
+  type: NotificationType;
+  read: boolean;
+  createdAt: string;
+  actor: { _id: string; username: string; profilePhoto?: { url?: string } };
+  postId: string | null;
+  postTitle: string | null;
+  commentText: string | null;
+}
+
+export interface NotificationsPage {
+  total: number;
+  unread: number;
+  page: number;
+  hasMore: boolean;
+  notifications: AppNotification[];
+}

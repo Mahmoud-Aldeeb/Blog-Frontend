@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logoutUser } from "../../redux/apiCalls/authApiCall";
 import { initialsOf } from "../../lib/formatDate";
+import NotificationBell from "../notifications/NotificationBell";
 import type { AppDispatch, RootState } from "../../types";
 
 const authButton =
@@ -29,6 +30,7 @@ const HeaderRight = () => {
             <i className="bi bi-pencil"></i>
             <span className="btn-text">Write</span>
           </Link>
+          <NotificationBell />
           <div className="group relative flex items-center">
             <div className="flex cursor-pointer items-center gap-[10px]">
               <div className="block max-[820px]:hidden">
