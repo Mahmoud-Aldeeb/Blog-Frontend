@@ -215,7 +215,7 @@ const PostDetails = () => {
                       : "bi-heart"
                   }`}
                 ></i>
-                <span>{post?.likes?.length || 0} Likes</span>
+                <span className="inline-flex items-baseline gap-[4px]"><span>{post?.likes?.length || 0}</span><span>Likes</span></span>
               </button>
 
               {/* <div className="share-section">
@@ -257,7 +257,7 @@ const PostDetails = () => {
           </h3>
           <div className="inline-flex h-[30px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid border-transparent bg-chip px-[14px] text-[13px] font-medium text-body">
             <i className="bi bi-chat-square-dots"></i>
-            <span>{post?.comments?.length || 0} Comments</span>
+            <span className="inline-flex items-baseline gap-[4px]"><span>{post?.comments?.length || 0}</span><span>Comments</span></span>
           </div>
         </div>
 
