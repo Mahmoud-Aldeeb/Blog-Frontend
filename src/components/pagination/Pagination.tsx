@@ -106,7 +106,11 @@ const Pagination = ({ pages, currentPage, setCurrentPage }: PaginationProps) => 
           {generatedPages.map((page) => (
             <button
               key={page}
-              className={`h-[38px] w-[38px] cursor-pointer rounded-pill border border-solid border-line bg-surface text-[14px] font-medium text-body hover:border-[#d9d1c4] ${currentPage === page ? "border-accent bg-accent text-white" : ""}`}
+              className={`h-[38px] w-[38px] cursor-pointer rounded-pill border border-solid text-[14px] font-medium ${
+                currentPage === page
+                  ? "border-accent bg-accent text-white"
+                  : "border-line bg-surface text-body hover:border-[#d9d1c4]"
+              }`}
               onClick={() => handlePageClick(page)}
             >
               {page}
