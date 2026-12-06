@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import type { ChangeEvent } from "react";
 
 interface WritingLineProps {
+  id?: string;
   value: string;
   onChange: (event: ChangeEvent<HTMLTextAreaElement>) => void;
   className?: string;
@@ -13,7 +14,7 @@ interface WritingLineProps {
  * A textarea that grows with what is written in it, so the compose page reads
  * like a finished post instead of a box with a scrollbar.
  */
-const WritingLine = ({ value, onChange, className, placeholder, autoFocus }: WritingLineProps) => {
+const WritingLine = ({ id, value, onChange, className, placeholder, autoFocus }: WritingLineProps) => {
   const ref = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -25,6 +26,7 @@ const WritingLine = ({ value, onChange, className, placeholder, autoFocus }: Wri
 
   return (
     <textarea
+      id={id}
       ref={ref}
       rows={1}
       className={className}

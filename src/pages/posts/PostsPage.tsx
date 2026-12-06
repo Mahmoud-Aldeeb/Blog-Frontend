@@ -1,14 +1,16 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import "./posts-page.css";
 import PostList from "../../components/posts/PostList";
 import CategoryFilter from "../../components/posts/CategoryFilter";
+import PeopleToFollow from "../../components/people/PeopleToFollow";
 import { useDispatch, useSelector } from "react-redux";
 import { getPostsCount } from "../../redux/apiCalls/postApiCall";
 import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
 import { SkeletonFeed, ErrorState } from "../../components/ui/States";
 import { POST_PER_PAGE, fetchPostsPage } from "../../services/posts";
-import type { AppDispatch, Post, RootState } from "../../types";
+import { fetchFollowing } from "../../services/users";
+import type { AppDispatch, Person, Post, RootState } from "../../types";
 
 // Survives a trip to a post and back, so Back lands where he left off.
 interface FeedCache {
@@ -28,6 +30,7 @@ const PostsPage = () => {
 
   const { postsCount } = useSelector((state: RootState) => state.post);
   const { categories } = useSelector((state: RootState) => state.category);
+  const { user } = useSelector((state: RootState) => state.auth);
 
   const restored = cache && cache.key === key ? cache : null;
   const [posts, setPosts] = useState<Post[]>(restored?.posts ?? []);
@@ -121,6 +124,34 @@ const PostsPage = () => {
     return () => io.disconnect();
   }, [loading, hasMore, failed, page, loadPage]);
 
+  // Who the reader already follows, so the side column only suggests new people.
+  const [followed, setFollowed] = useState<string[]>([]);
+  useEffect(() => {
+    if (!user?.token || !user._id) return;
+    fetchFollowing(user._id, 1)
+      .then((page) => setFollowed(page.people.map((p) => p._id)))
+      .catch(() => undefined);
+  }, [user?._id, user?.token]);
+
+  // Suggestions come from the writers on this page, never from a guess list.
+  const suggestions = useMemo<Person[]>(() => {
+    const seen = new Set<string>();
+    const people: Person[] = [];
+    for (const post of posts) {
+      const writer = post.user;
+      if (!writer || typeof writer === "string") continue;
+      if (writer._id === user?._id || followed.includes(writer._id) || seen.has(writer._id)) continue;
+      seen.add(writer._id);
+      people.push({
+        _id: writer._id,
+        username: writer.username,
+        profilePhoto: writer.profilePhoto,
+      });
+      if (people.length === 5) break;
+    }
+    return people;
+  }, [posts, followed, user?._id]);
+
   const choose = (next: string | null) => {
     if (next) setParams({ category: next });
     else setParams({});
@@ -159,7 +190,10 @@ const PostsPage = () => {
 
       <section className="posts-page-container">
         <div className="main-content">
-          <CategoryFilter categories={categories} active={category} onChange={choose} />
+          {/* Phones and tablets keep the sideways chip row; desktop uses the side column. */}
+          <div className="feed-chips">
+            <CategoryFilter categories={categories} active={category} onChange={choose} />
+          </div>
 
           <div className="pt-6 max-[820px]:pt-4">
             {loading ? (
@@ -173,11 +207,14 @@ const PostsPage = () => {
               />
             ) : (
               <>
+                <div className="posts-feed">
                 <PostList
+                  oneColumn
                   posts={posts}
                   emptyTitle={category ? `Nothing in ${category} yet` : undefined}
                   emptyBody={category ? "Try another category, or write the first one." : undefined}
                 />
+                </div>
 
                 {hasMore && !failed && posts.length > 0 && (
                   <div ref={sentinel} className="mt-7" aria-live="polite">
@@ -207,6 +244,16 @@ const PostsPage = () => {
             )}
           </div>
         </div>
+
+        <aside className="posts-side">
+          <CategoryFilter
+            categories={categories}
+            active={category}
+            onChange={choose}
+            variant="column"
+          />
+          <PeopleToFollow people={suggestions} />
+        </aside>
       </section>
     </div>
   );

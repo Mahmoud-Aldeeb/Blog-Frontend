@@ -4,12 +4,19 @@ interface CategoryFilterProps {
   categories: { _id: string; title: string }[];
   active: string | null;
   onChange: (category: string | null) => void;
+  /** "chips" is the sideways row for phones; "column" is the desktop side list. */
+  variant?: "chips" | "column";
 }
 
 const chip =
   "inline-flex h-9 flex-none cursor-pointer items-center whitespace-nowrap rounded-pill border border-solid px-4 text-[14px] font-medium transition-colors duration-150";
 
-const CategoryFilter = ({ categories, active, onChange }: CategoryFilterProps) => {
+const CategoryFilter = ({
+  categories,
+  active,
+  onChange,
+  variant = "chips",
+}: CategoryFilterProps) => {
   const row = useRef<HTMLDivElement>(null);
 
   // Keep the chosen chip in view when the row scrolls sideways on a phone.
@@ -17,6 +24,37 @@ const CategoryFilter = ({ categories, active, onChange }: CategoryFilterProps) =
     const el = row.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
     el?.scrollIntoView({ block: "nearest", inline: "center" });
   }, [active, categories.length]);
+
+  if (variant === "column") {
+    return (
+      <div className="side-block">
+        <h2 className="side-block-title">Categories</h2>
+        <nav aria-label="Filter posts by category" className="side-cat-list">
+          <button
+            type="button"
+            aria-pressed={active === null}
+            onClick={() => onChange(null)}
+            className={`side-cat${active === null ? " is-current" : ""}`}
+          >
+            <span>All posts</span>
+            {active === null && <i className="bi bi-check2"></i>}
+          </button>
+          {categories.map((c) => (
+            <button
+              key={c._id}
+              type="button"
+              aria-pressed={active === c.title}
+              onClick={() => onChange(c.title)}
+              className={`side-cat${active === c.title ? " is-current" : ""}`}
+            >
+              <span>{c.title}</span>
+              {active === c.title && <i className="bi bi-check2"></i>}
+            </button>
+          ))}
+        </nav>
+      </div>
+    );
+  }
 
   return (
     <div

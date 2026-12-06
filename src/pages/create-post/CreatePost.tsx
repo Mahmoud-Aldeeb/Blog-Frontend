@@ -293,7 +293,7 @@ const CreatePost = () => {
 
           {/* The page itself: date, author, then the writing */}
           <div className="post-content-container mx-auto max-w-col px-6 pt-7 max-[820px]:px-4 max-[820px]:pt-5">
-            <div className="post-header">
+            <div className="post-header compose-byline">
               <div className="post-meta">
                 <div className="post-date">
                   <i className="bi bi-calendar3"></i>
@@ -324,40 +324,54 @@ const CreatePost = () => {
               </div>
             </div>
 
-            <div className="post-description pb-10">
+            {/* The title is a field, not a line of the finished post: label,
+                its own box, and a clear focus state. */}
+            <div className="compose-field">
+              <label className="compose-field-label" htmlFor="post-title">
+                Title
+              </label>
               <WritingLine
+                id="post-title"
                 value={title}
                 onChange={(e) => {
                   setTitle(e.target.value);
                   clearError("title");
                 }}
-                className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 pl-[3px] -ml-[3px] font-display text-[36px] font-bold leading-[1.15] tracking-[-0.03em] text-ink mb-[14px] placeholder:text-[rgba(23,24,26,0.24)] outline-none max-[720px]:text-[28px] ${
-                  errors.title
-                    ? "rounded-sm shadow-[0_0_0_2px_rgba(179,53,47,0.35)]"
-                    : ""
-                }`}
+                className={`compose-title-input${errors.title ? " has-error" : ""}`}
                 placeholder="The title, the way it should read."
                 autoFocus
               />
               {errors.title && (
-                <p className="mt-[10px] mb-0 flex items-center gap-[10px] text-[13.5px] text-danger">{errors.title}</p>
+                <p className="compose-field-error">{errors.title}</p>
               )}
+            </div>
+
+            <div className="compose-field">
+              <label className="compose-field-label" htmlFor="post-standfirst">
+                Opening line
+              </label>
               <WritingLine
+                id="post-standfirst"
                 value={excerpt}
                 onChange={(e) => setExcerpt(e.target.value.slice(0, 240))}
-                className="block w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-[19px] leading-[1.5] text-muted mb-6 placeholder:text-[rgba(23,24,26,0.24)] outline-none max-[720px]:text-[17px]"
+                className="compose-input"
                 placeholder="One line that makes someone keep reading."
               />
+            </div>
+
+            <div className="post-description pb-10">
+              <label className="compose-field-label" htmlFor="post-body">
+                Post
+              </label>
               <WritingLine
+                id="post-body"
                 value={description}
                 onChange={(e) => {
                   setDescription(e.target.value);
                   clearError("body");
                 }}
-                className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-[17px] leading-[1.75] text-body min-h-[30vh] placeholder:text-[rgba(23,24,26,0.24)] outline-none max-[720px]:text-[16.5px] ${
-                  errors.body
-                    ? "rounded-sm shadow-[0_0_0_2px_rgba(179,53,47,0.35)]"
-                    : ""
+                className={`compose-input compose-body-input${
+                  errors.body ? " has-error" : ""
                 }`}
                 placeholder="Start writing. Empty line for a new paragraph."
               />

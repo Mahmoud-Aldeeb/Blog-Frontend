@@ -23,9 +23,9 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
 
   return (
     <div className="group min-w-0">
-      <div className="flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors duration-150 group-hover:border-[#ded6c8]">
+      <div className="post-card flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors duration-150 group-hover:border-[#ded6c8]">
         {/* Post Image with Hover Effect */}
-        <div className="relative aspect-[16/9] overflow-hidden bg-chip">
+        <div className="post-card-media relative aspect-[16/9] overflow-hidden bg-chip">
           <img
             src={post?.image?.url}
             alt={post?.title}
