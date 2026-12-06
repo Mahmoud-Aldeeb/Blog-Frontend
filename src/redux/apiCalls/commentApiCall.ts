@@ -79,8 +79,13 @@ export function toggleLikeComment(commentId: string): AppThunk {
   return async (dispatch, getState) => {
     try {
       const data = await toggleLikeCommentRequest(commentId, getState().auth.user!.token);
+      const payload = { commentId, likes: data.likes };
 
+      // The admin list and the open post hold separate copies of the comment,
+      // so both need the new id list or the count stays stale on one of them.
       dispatch(commentActions.setLike(data));
+      dispatch(commentActions.setCommentLike(payload));
+      dispatch(postActions.setCommentLike(payload));
     } catch (error) {
       toast.error(apiErrorMessage(error));
     }

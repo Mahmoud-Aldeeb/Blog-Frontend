@@ -5,6 +5,7 @@ export type { ApiErrorBody, PeoplePage, Person, PostQuery } from "./api";
 export type {
   AuthState,
   CategoryState,
+  CommentLikePayload,
   CommentState,
   GoogleAuthState,
   LikesPayload,

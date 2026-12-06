@@ -75,4 +75,10 @@ export interface LikesPayload {
   likes: string[];
 }
 
+/** Which comment was liked, with its updated id list. */
+export interface CommentLikePayload {
+  commentId: string;
+  likes: string[];
+}
+
 export type { ProfilePhoto };

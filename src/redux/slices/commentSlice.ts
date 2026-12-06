@@ -1,6 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import type { Comment, CommentState, LikesPayload } from "../../types";
+import type {
+  Comment,
+  CommentLikePayload,
+  CommentState,
+  LikesPayload,
+} from "../../types";
 
 const initialState: CommentState = {
   comments: [],
@@ -22,6 +27,13 @@ const commentSlice = createSlice({
         state.commentLikes = { likes: [] };
       }
       state.commentLikes.likes = action.payload.likes;
+    },
+    /** Reflect a like toggle on the comment in the admin comment list. */
+    setCommentLike(state, action: PayloadAction<CommentLikePayload>) {
+      const comment = state.comments.find(
+        (c) => c._id === action.payload.commentId
+      );
+      if (comment) comment.likes = action.payload.likes;
     },
   },
 });

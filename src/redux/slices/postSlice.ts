@@ -1,6 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import type { Comment, LikesPayload, Post, PostState } from "../../types";
+import type {
+  Comment,
+  CommentLikePayload,
+  LikesPayload,
+  Post,
+  PostState,
+} from "../../types";
 
 const initialState: PostState = {
   posts: [],
@@ -50,6 +56,13 @@ const postSlice = createSlice({
     },
     setLike(state, action: PayloadAction<LikesPayload>) {
       state.post!.likes = action.payload.likes;
+    },
+    /** Reflect a like toggle on one of the open post's comments. */
+    setCommentLike(state, action: PayloadAction<CommentLikePayload>) {
+      const comment = (state.post?.comments || []).find(
+        (c) => c._id === action.payload.commentId
+      );
+      if (comment) comment.likes = action.payload.likes;
     },
     deletePost(state, action: PayloadAction<string>) {
       state.posts = state.posts.filter((post) => post._id !== action.payload);
