@@ -7,7 +7,7 @@ import CommentList from "../../components/comments/CommentList";
 import "./post-details.css";
 import UpdatePostModal from "./UpdatePostModal";
 import { SkeletonFeed } from "../../components/ui/States";
-import { formatDate } from "../../lib/formatDate";
+import { firstLetter, formatDate } from "../../lib/formatDate";
 import { toast } from "react-toastify";
 import swal from "sweetalert";
 import { useSelector, useDispatch } from "react-redux";
@@ -168,7 +168,7 @@ const PostDetails = () => {
                   />
                 ) : (
                   <span className="author-avatar-fallback">
-                    {(post?.user?.username || "?").charAt(0).toUpperCase()}
+                    {firstLetter(post?.user?.username)}
                   </span>
                 )}
               </div>

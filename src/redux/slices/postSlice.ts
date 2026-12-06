@@ -19,7 +19,7 @@ const initialState: PostState = {
 };
 
 const postSlice = createSlice({
-  name: "profile",
+  name: "post",
   initialState,
   reducers: {
     setPosts(state, action: PayloadAction<Post[]>) {

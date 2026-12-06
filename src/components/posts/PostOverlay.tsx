@@ -12,7 +12,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import AddComment from "../comments/AddComment";
 import CommentList from "../comments/CommentList";
-import { formatDate } from "../../lib/formatDate";
+import { firstLetter, formatDate } from "../../lib/formatDate";
 import { fetchSinglePost, toggleLikePost } from "../../redux/apiCalls/postApiCall";
 import type { AppDispatch, AuthUser, Post } from "../../types";
 
@@ -116,7 +116,7 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
                         />
                       ) : (
                         <span className="author-avatar-fallback">
-                          {(loaded?.user?.username || "?").charAt(0).toUpperCase()}
+                          {firstLetter(loaded?.user?.username)}
                         </span>
                       )}
                     </div>

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import type { MouseEvent } from "react";
 import "./PostItem.css";
-import { formatDate } from "../../lib/formatDate";
+import { firstLetter, formatDate } from "../../lib/formatDate";
 import { usePostOverlay } from "./PostOverlay";
 import type { Post } from "../../types";
 
@@ -54,9 +54,7 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
                   />
                 ) : (
                   <span className="author-avatar-fallback">
-                    {(post?.user?.username || username || "?")
-                      .charAt(0)
-                      .toUpperCase()}
+                    {firstLetter(post?.user?.username || username)}
                   </span>
                 )}
               </div>

@@ -13,6 +13,10 @@ export const formatDate = (value: DateInput): string => {
   });
 };
 
+/** The single letter an avatar shows when there is no photo. */
+export const firstLetter = (name?: string | null): string =>
+  (name || "?").charAt(0).toUpperCase();
+
 /** Up to two initials for an avatar fallback. */
 export const initialsOf = (name?: string | null): string =>
   (name || "?")

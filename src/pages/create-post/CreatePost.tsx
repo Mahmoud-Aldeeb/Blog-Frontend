@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { createPost } from "../../redux/apiCalls/postApiCall";
 import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
-import { formatDate } from "../../lib/formatDate";
+import { firstLetter, formatDate } from "../../lib/formatDate";
 import WritingLine from "../../components/ui/WritingLine";
 import { readDraft, useDraftAutosave } from "../../hooks/useDraftAutosave";
 import type { AppDispatch, RootState } from "../../types";
@@ -311,7 +311,7 @@ const CreatePost = () => {
                     <img src={user.profilePhoto.url} alt={user?.username} />
                   ) : (
                     <span className="author-avatar-fallback">
-                      {(user?.username || "?").charAt(0).toUpperCase()}
+                      {firstLetter(user?.username)}
                     </span>
                   )}
                 </div>

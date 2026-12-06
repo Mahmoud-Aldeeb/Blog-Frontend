@@ -17,6 +17,7 @@ import PostItem from "../../components/posts/PostItem";
 import PeopleModal from "../../components/people/PeopleModal";
 import { fetchFollowers, fetchFollowing } from "../../services/users";
 import { useFollow } from "../../hooks/useFollow";
+import { initialsOf } from "../../lib/formatDate";
 import { logoutUser } from "../../redux/apiCalls/authApiCall";
 import type { FormEvent } from "react";
 import type { AppDispatch, RootState } from "../../types";
@@ -132,12 +133,7 @@ const Profile = () => {
             total + (post?.commentCount ?? post?.comments?.length ?? 0),
           0
         );
-  const initials = (profile?.username || "?")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("");
+  const initials = initialsOf(profile?.username);
 
   return (
     <div className="profile-wrapper">
