@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Preflight is off so the rules below keep owning the base of the site. These
+   three declarations are the only part of it the border utilities rely on: a
+   width, a style, and the line colour as the default. Utilities win over this
+   because it sits in the base layer. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-width: 0;
+    border-style: solid;
+    border-color: var(--line);
+  }
+}
+
 /* ==========================================================================
    Blog design system
    Paper-and-pine. Image first, one clear action per screen, calm spacing.
