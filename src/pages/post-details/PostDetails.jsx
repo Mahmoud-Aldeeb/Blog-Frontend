@@ -183,6 +183,9 @@ const PostDetails = () => {
           {/* Post Description */}
           <div className="post-description">
             <h1 className="post-title">{post?.title}</h1>
+            {post?.excerpt ? (
+              <p className="post-excerpt">{post.excerpt}</p>
+            ) : null}
             {post?.description
               ?.split("\n")
               .filter((paragraph) => paragraph.trim() !== "")

@@ -4588,3 +4588,355 @@ a.activity-item:hover .activity-content p {
   color: var(--muted);
   padding: 8px 0;
 }
+
+/* ---------- compose (write a post) ---------- */
+.compose-page {
+  padding-bottom: 120px;
+}
+
+.compose-cover {
+  position: relative;
+}
+
+.compose-file-input {
+  display: none;
+}
+
+.compose-cover.is-empty {
+  background: var(--chip);
+  border: 1px dashed rgba(14, 92, 74, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compose-cover-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--muted);
+  font-family: var(--font-ui);
+}
+
+.compose-cover-empty i {
+  font-size: 26px;
+  color: var(--accent);
+  opacity: 0.55;
+}
+
+.compose-cover-empty span {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.compose-cover-empty em {
+  font-style: normal;
+  font-size: 13px;
+}
+
+.compose-cover-actions {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.compose-cover-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compose-category {
+  top: 40px;
+  left: 40px;
+}
+
+.compose-category-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.compose-category-btn i {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.compose-category-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 190px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 5;
+}
+
+.compose-category-menu button {
+  text-align: left;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--body-text);
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.compose-category-menu button:hover {
+  background: var(--chip);
+}
+
+.compose-category-menu button.is-current {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.compose-writing {
+  padding-bottom: 40px;
+}
+
+.compose-field {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  resize: none;
+  overflow: hidden;
+  font-family: inherit;
+  color: inherit;
+}
+
+.compose-field::placeholder {
+  color: rgba(23, 24, 26, 0.24);
+}
+
+.compose-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.compose-excerpt {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.compose-text {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--body-text);
+  min-height: 30vh;
+}
+
+.compose-bar {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.compose-discard {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+.compose-discard:hover {
+  color: var(--ink);
+}
+
+.compose-publish {
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(14, 92, 74, 0.22);
+  display: inline-flex;
+  align-items: center;
+}
+
+.compose-publish:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.post-excerpt {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+@media (max-width: 720px) {
+  .compose-category {
+    top: 16px;
+    left: 16px;
+  }
+
+  .compose-title {
+    font-size: 28px;
+  }
+
+  .compose-excerpt {
+    font-size: 17px;
+  }
+
+  .compose-text {
+    font-size: 16.5px;
+  }
+
+  .compose-bar {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+.compose-cover.is-dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.compose-cover.has-error,
+.compose-field.has-error,
+.compose-category-btn.has-error {
+  box-shadow: 0 0 0 2px rgba(179, 53, 47, 0.35);
+  border-radius: var(--radius-sm);
+}
+
+.compose-cover.has-error {
+  border-radius: var(--radius-lg);
+}
+
+.compose-error {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.compose-cover-error {
+  padding: 0 24px;
+}
+
+.compose-error button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.compose-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 18px;
+  background: linear-gradient(to top, rgba(23, 24, 26, 0.72), rgba(23, 24, 26, 0));
+  color: #fff;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compose-progress-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+  overflow: hidden;
+}
+
+.compose-progress-fill {
+  height: 100%;
+  background: #fff;
+  transition: width 0.2s ease;
+}
+
+.compose-save {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.compose-reason {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.compose-bar .compose-reason:empty {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .compose-save,
+  .compose-reason {
+    display: none;
+  }
+}

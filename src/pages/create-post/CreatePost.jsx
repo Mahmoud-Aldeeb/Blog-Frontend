@@ -1,81 +1,201 @@
 import "./create-post.css";
-import { toast } from "react-toastify";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { createPost } from "../../redux/apiCalls/postApiCall";
 import { fetchCategory } from "../../redux/apiCalls/categoryApiCall";
+import { formatDate } from "../../utils/formatDate";
+
+const DRAFT_KEY = "blog-draft-v1";
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const MAX_STORED_IMAGE = 1.4 * 1024 * 1024;
+
+// A textarea that grows with what is written in it, so the page reads
+// like a finished post instead of a box with a scrollbar.
+const WritingLine = ({ value, onChange, className, placeholder, autoFocus }) => {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, [value]);
+
+  return (
+    <textarea
+      ref={ref}
+      rows={1}
+      className={className}
+      placeholder={placeholder}
+      value={value}
+      onChange={onChange}
+      autoFocus={autoFocus}
+      spellCheck="true"
+    />
+  );
+};
 
 const CreatePost = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { loading, isPostCreated } = useSelector((state) => state.post);
   const { categories } = useSelector((state) => state.category);
+  const { user } = useSelector((state) => state.auth);
+
   const [title, setTitle] = useState("");
+  const [excerpt, setExcerpt] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
   const [file, setFile] = useState(null);
   const [previewImage, setPreviewImage] = useState(null);
-  // const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
 
-  // Handle file change with preview
-  const handleFileChange = (e) => {
-    const selectedFile = e.target.files[0];
-    if (selectedFile) {
-      setFile(selectedFile);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setPreviewImage(reader.result);
-      };
-      reader.readAsDataURL(selectedFile);
+  const [categoryOpen, setCategoryOpen] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [coverError, setCoverError] = useState("");
+  const [uploadProgress, setUploadProgress] = useState(null);
+  const [errors, setErrors] = useState({});
+  const [saveState, setSaveState] = useState("idle");
+  const [restored, setRestored] = useState(false);
+
+  const fileInput = useRef(null);
+  const hydrated = useRef(false);
+
+  const wordCount = description.trim()
+    ? description.trim().split(/\s+/).length
+    : 0;
+  const readTime = Math.max(1, Math.round(wordCount / 200));
+  const bodyReady = description.trim().length >= 10;
+  const canPublish = title.trim() !== "" && bodyReady;
+  const started =
+    title.trim() !== "" || description.trim() !== "" || excerpt.trim() !== "";
+
+  const publishReason = !title.trim()
+    ? "Add a title to publish"
+    : !bodyReady
+      ? "Write the body to publish"
+      : "";
+
+  // ---------- draft autosave ----------
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) {
+        hydrated.current = true;
+        return;
+      }
+      const draft = JSON.parse(raw);
+      if (draft && (draft.title || draft.description || draft.excerpt)) {
+        setTitle(draft.title || "");
+        setExcerpt(draft.excerpt || "");
+        setDescription(draft.description || "");
+        setCategory(draft.category || "");
+        if (draft.image) setPreviewImage(draft.image);
+        setRestored(true);
+      }
+    } catch (error) {
+      localStorage.removeItem(DRAFT_KEY);
     }
+    hydrated.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated.current) return;
+    if (!title && !description && !excerpt && !category) {
+      localStorage.removeItem(DRAFT_KEY);
+      setSaveState("idle");
+      return;
+    }
+    setSaveState("saving");
+    const timer = setTimeout(() => {
+      try {
+        const draft = { title, excerpt, description, category, savedAt: Date.now() };
+        if (previewImage && previewImage.length < MAX_STORED_IMAGE) {
+          draft.image = previewImage;
+        }
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+        setSaveState("saved");
+      } catch (error) {
+        setSaveState("idle");
+      }
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [title, excerpt, description, category, previewImage]);
+
+  // ---------- cover image ----------
+  const acceptFile = (selectedFile) => {
+    setCoverError("");
+    if (!selectedFile) return;
+    if (!selectedFile.type.startsWith("image/")) {
+      setCoverError("That file is not an image. Use a JPG, PNG or WEBP.");
+      return;
+    }
+    if (selectedFile.size > MAX_IMAGE_BYTES) {
+      setCoverError("That image is over 5 MB. Try a smaller one.");
+      return;
+    }
+    setFile(selectedFile);
+    const reader = new FileReader();
+    reader.onloadend = () => setPreviewImage(reader.result);
+    reader.onerror = () => setCoverError("That image could not be read. Try another file.");
+    reader.readAsDataURL(selectedFile);
   };
 
-  // Form Submit Handler
-  const formSubmitHandler = async (e) => {
+  const handleFileChange = (e) => acceptFile(e.target.files[0]);
+
+  const handleDrop = (e) => {
     e.preventDefault();
+    setDragging(false);
+    acceptFile(e.dataTransfer.files[0]);
+  };
 
-    // Validation
-    if (title.trim() === "") {
-      return toast.error("Post Title is required");
-    }
-    if (category.trim() === "") {
-      return toast.error("Please select a category");
-    }
-    if (description.trim() === "") {
-      return toast.error("Post Description is required");
-    }
-    if (!file) {
-      return toast.error("Post Image is required");
-    }
+  const removeCover = () => {
+    setFile(null);
+    setPreviewImage(null);
+    setCoverError("");
+    if (fileInput.current) fileInput.current.value = "";
+  };
 
-    // setLoading(true);
-    try {
-      // Create FormData
-      const formData = new FormData();
-      formData.append("image", file);
-      formData.append("title", title);
-      formData.append("description", description);
-      formData.append("category", category);
+  // ---------- publish ----------
+  const publish = async (e) => {
+    e.preventDefault();
+    const nextErrors = {};
+    if (!title.trim()) nextErrors.title = "Give the post a title.";
+    if (!bodyReady) nextErrors.body = "The body needs at least 10 characters.";
+    if (!category) nextErrors.category = "Pick a category for the post.";
+    if (!file) nextErrors.cover = "Add a cover image before publishing.";
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
 
-      dispatch(createPost(formData));
+    const formData = new FormData();
+    formData.append("image", file);
+    formData.append("title", title);
+    formData.append("excerpt", excerpt);
+    formData.append("description", description);
+    formData.append("category", category);
 
-      console.log({ title, category, description, file });
+    setUploadProgress(0);
+    dispatch(
+      createPost(formData, {
+        onProgress: (percent) => setUploadProgress(percent),
+        onError: (message) => {
+          setUploadProgress(null);
+          setCoverError(message || "The image did not upload. Try again or pick another file.");
+        },
+      })
+    );
+  };
 
-      // Success message
-      toast.success("Post created successfully!");
-
-      // if (isPostCreated) {
-      //   navigate("/");
-      // }
-    } catch (error) {
-      toast.error("Failed to create post. Please try again.");
-      console.error(error);
-    }
+  const discard = () => {
+    if (!started) return navigate(-1);
+    if (!window.confirm("Discard this draft?")) return;
+    localStorage.removeItem(DRAFT_KEY);
+    navigate(-1);
   };
 
   useEffect(() => {
     if (isPostCreated) {
+      localStorage.removeItem(DRAFT_KEY);
       navigate("/");
     }
   }, [isPostCreated, navigate]);
@@ -84,249 +204,237 @@ const CreatePost = () => {
     dispatch(fetchCategory());
   }, [dispatch]);
 
+  const clearError = (field) =>
+    setErrors((current) => {
+      if (!current[field]) return current;
+      const next = { ...current };
+      delete next[field];
+      return next;
+    });
+
   return (
-    <div className="create-post-wrapper main-app-wrapper main-content">
-      <div className="create-post-container">
-        {/* Left Side - Form */}
-        <div className="create-post-form-section">
-          <div className="form-header">
-            <div className="header-icon">
-              <i className="bi bi-plus-circle-fill"></i>
-            </div>
-            <div className="header-content">
-              <h1 className="create-post-title">New post</h1>
-              <p className="create-post-subtitle">
-                Title, a cover, then what you learned.
-              </p>
-            </div>
-          </div>
-
-          <form onSubmit={formSubmitHandler} className="create-post-form">
-            {/* Title Input */}
-            <div className="form-group">
-              <label className="form-label">
-                <i className="bi bi-card-heading"></i>
-                Post Title
-              </label>
-              <div className="input-wrapper">
-                <input
-                  type="text"
-                  placeholder="Enter a compelling title"
-                  className="create-post-input"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  required
-                />
-                <div className="input-decoration"></div>
-              </div>
-            </div>
-
-            {/* Category Select */}
-            <div className="form-group">
-              <label className="form-label">
-                <i className="bi bi-tag"></i>
-                Category
-              </label>
-              <div className="select-wrapper">
-                <select
-                  className="create-post-select"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  required
+    <div className="post-details-wrapper page-wrapper compose-page">
+      <form onSubmit={publish} noValidate>
+        <div className="post-details-container">
+          {/* Cover sits where the cover sits on the published post */}
+          <div className="post-hero-section">
+            <div
+              className={`post-image-container compose-cover ${
+                previewImage ? "" : "is-empty"
+              } ${dragging ? "is-dragging" : ""} ${
+                coverError ? "has-error" : ""
+              }`}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragging(true);
+              }}
+              onDragLeave={() => setDragging(false)}
+              onDrop={handleDrop}
+            >
+              {previewImage ? (
+                <>
+                  <img src={previewImage} alt="" className="post-hero-image" />
+                  {uploadProgress !== null && (
+                    <div className="compose-progress">
+                      <div className="compose-progress-track">
+                        <div
+                          className="compose-progress-fill"
+                          style={{ width: `${uploadProgress}%` }}
+                        />
+                      </div>
+                      <span>
+                        {uploadProgress < 100
+                          ? `Uploading cover ${uploadProgress}%`
+                          : "Finishing up"}
+                      </span>
+                    </div>
+                  )}
+                  {uploadProgress === null && (
+                    <div className="compose-cover-actions">
+                      <button
+                        type="button"
+                        className="compose-cover-btn"
+                        onClick={() => fileInput.current?.click()}
+                      >
+                        <i className="bi bi-arrow-repeat"></i>
+                        Change
+                      </button>
+                      <button
+                        type="button"
+                        className="compose-cover-btn"
+                        onClick={removeCover}
+                      >
+                        <i className="bi bi-x-lg"></i>
+                        Remove
+                      </button>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <button
+                  type="button"
+                  className="compose-cover-empty"
+                  onClick={() => fileInput.current?.click()}
                 >
-                  <option value="" disabled>
-                    Select a category
-                  </option>
-                  {categories.map((cat) => (
-                    <option key={cat._id} value={cat.title}>
-                      {cat.title}
-                    </option>
-                  ))}
-                </select>
-                <div className="select-arrow">
-                  <i className="bi bi-chevron-down"></i>
-                </div>
-              </div>
+                  <i className="bi bi-image"></i>
+                  <span>
+                    {dragging ? "Drop it here" : "Add a cover image"}
+                  </span>
+                  <em>Drag a file in, or click to choose one</em>
+                </button>
+              )}
+              <input
+                ref={fileInput}
+                type="file"
+                id="file"
+                name="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                className="compose-file-input"
+              />
             </div>
 
-            {/* Description Textarea */}
-            <div className="form-group">
-              <label className="form-label">
-                <i className="bi bi-card-text"></i>
-                Description
-              </label>
-              <div className="textarea-wrapper">
-                <textarea
-                  placeholder="Write your post content here..."
-                  className="create-post-textarea"
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  rows="6"
-                  required
-                />
-                <div className="textarea-counter">
-                  <span>{description.length}</span>/<span>2000</span>
-                </div>
-              </div>
-            </div>
+            {coverError && (
+              <p className="compose-error compose-cover-error">
+                {coverError}
+                <button type="button" onClick={() => fileInput.current?.click()}>
+                  Try another image
+                </button>
+              </p>
+            )}
 
-            {/* File Upload */}
-            <div className="form-group">
-              <label className="form-label">
-                <i className="bi bi-image"></i>
-                Featured Image
-              </label>
-              <div className="file-upload-wrapper">
-                <label htmlFor="file" className="file-upload-label">
-                  <div className="upload-icon">
-                    <i className="bi bi-cloud-arrow-up"></i>
-                  </div>
-                  <div className="upload-text">
-                    <span className="upload-title">Add a cover image</span>
-                    <span className="upload-subtitle">
-                      PNG, JPG, WEBP up to 5MB
-                    </span>
-                  </div>
-                </label>
-                <input
-                  type="file"
-                  id="file"
-                  name="file"
-                  accept="image/*"
-                  onChange={handleFileChange}
-                  className="create-post-file"
-                  required
-                />
-
-                {previewImage && (
-                  <div className="image-preview">
-                    <img src={previewImage} alt="Preview" />
-                    <button
-                      type="button"
-                      className="remove-image"
-                      onClick={() => {
-                        setFile(null);
-                        setPreviewImage(null);
-                      }}
-                    >
-                      <i className="bi bi-x"></i>
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Form Actions */}
-            <div className="form-actions">
+            <div className="post-category-badge compose-category">
               <button
                 type="button"
-                className="cancel-btn"
-                onClick={() => navigate(-1)}
-                disabled={loading}
+                className={`compose-category-btn ${errors.category ? "has-error" : ""}`}
+                onClick={() => setCategoryOpen((open) => !open)}
               >
-                Cancel
+                {category || "Pick a category"}
+                <i className="bi bi-chevron-down"></i>
               </button>
-              <button type="submit" className="create-btn" disabled={loading}>
-                {loading ? (
-                  <>
-                    <div className="loading-spinner"></div>
-                    Creating...
-                  </>
-                ) : (
-                  <>
-                    <i className="bi bi-plus-circle"></i>
-                    Create Post
-                  </>
-                )}
-              </button>
+              {categoryOpen && (
+                <div className="compose-category-menu">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat._id}
+                      type="button"
+                      className={cat.title === category ? "is-current" : ""}
+                      onClick={() => {
+                        setCategory(cat.title);
+                        setCategoryOpen(false);
+                        clearError("category");
+                      }}
+                    >
+                      {cat.title}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
-          </form>
-        </div>
-
-        {/* Right Side - Preview */}
-        <div className="create-post-preview-section">
-          <div className="preview-header">
-            <h3>
-              <i className="bi bi-eye"></i>
-              Live Preview
-            </h3>
-            <p>See how your post will look</p>
           </div>
 
-          <div className="post-preview">
-            <div className="preview-image">
-              {previewImage ? (
-                <img src={previewImage} alt="Preview" />
-              ) : (
-                <div className="preview-placeholder">
-                  <i className="bi bi-image"></i>
-                  <span>Image preview will appear here</span>
+          {/* The page itself: date, author, then the writing */}
+          <div className="post-content-container">
+            <div className="post-header">
+              <div className="post-meta">
+                <div className="post-date">
+                  <i className="bi bi-calendar3"></i>
+                  <span>{formatDate(new Date())}</span>
                 </div>
-              )}
-              {category && (
-                <div className="preview-category">
-                  <span>{category}</span>
+                <div className="post-read-time">
+                  <i className="bi bi-clock"></i>
+                  <span>{readTime} min read</span>
                 </div>
-              )}
-            </div>
+              </div>
 
-            <div className="preview-content">
-              {title ? (
-                <h3 className="preview-title">{title}</h3>
-              ) : (
-                <h3 className="preview-title placeholder">Post Title</h3>
-              )}
-
-              <div className="preview-author">
+              <div className="author-section">
                 <div className="author-avatar">
-                  <i className="bi bi-person-circle"></i>
+                  {user?.profilePhoto?.url ? (
+                    <img src={user.profilePhoto.url} alt={user?.username} />
+                  ) : (
+                    <span className="author-avatar-fallback">
+                      {(user?.username || "?").charAt(0).toUpperCase()}
+                    </span>
+                  )}
                 </div>
                 <div className="author-info">
-                  <span className="author-name">You</span>
-                  <span className="author-role">Author</span>
-                </div>
-              </div>
-
-              {description ? (
-                <p className="preview-description">
-                  {description.length > 150
-                    ? `${description.substring(0, 150)}...`
-                    : description}
-                </p>
-              ) : (
-                <p className="preview-description placeholder">
-                  Your post description will appear here...
-                </p>
-              )}
-
-              <div className="preview-stats">
-                <div className="stat">
-                  <i className="bi bi-heart"></i>
-                  <span>0 likes</span>
-                </div>
-                <div className="stat">
-                  <i className="bi bi-chat"></i>
-                  <span>0 comments</span>
+                  <span className="author-name">{user?.username}</span>
+                  <span className="author-bio">
+                    {user?.bio || "Writes on Blog"}
+                  </span>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Tips Section */}
-          <div className="preview-tips">
-            <h4>
-              <i className="bi bi-lightbulb"></i>
-              Tips for a great post
-            </h4>
-            <ul>
-              <li>Use a clear and descriptive title</li>
-              <li>Add relevant images to engage readers</li>
-              <li>Use proper formatting and paragraphs</li>
-              <li>Choose the right category for your post</li>
-            </ul>
+            <div className="post-description compose-writing">
+              <WritingLine
+                value={title}
+                onChange={(e) => {
+                  setTitle(e.target.value);
+                  clearError("title");
+                }}
+                className={`compose-field compose-title ${
+                  errors.title ? "has-error" : ""
+                }`}
+                placeholder="The title, the way it should read."
+                autoFocus
+              />
+              {errors.title && (
+                <p className="compose-error">{errors.title}</p>
+              )}
+              <WritingLine
+                value={excerpt}
+                onChange={(e) => setExcerpt(e.target.value.slice(0, 240))}
+                className="compose-field compose-excerpt"
+                placeholder="One line that makes someone keep reading."
+              />
+              <WritingLine
+                value={description}
+                onChange={(e) => {
+                  setDescription(e.target.value);
+                  clearError("body");
+                }}
+                className={`compose-field compose-text ${
+                  errors.body ? "has-error" : ""
+                }`}
+                placeholder="Start writing. Empty line for a new paragraph."
+              />
+              {errors.body && <p className="compose-error">{errors.body}</p>}
+              {errors.category && (
+                <p className="compose-error">{errors.category}</p>
+              )}
+              {errors.cover && <p className="compose-error">{errors.cover}</p>}
+            </div>
           </div>
         </div>
-      </div>
+
+        {/* Quiet controls, out of the reading column */}
+        {started && (
+          <div className="compose-bar">
+            <span className="compose-save">
+              {restored && saveState === "idle"
+                ? "Draft restored"
+                : saveState === "saving"
+                  ? "Saving..."
+                  : saveState === "saved"
+                    ? "Draft saved"
+                    : ""}
+            </span>
+            <button type="button" className="compose-discard" onClick={discard}>
+              Discard
+            </button>
+            <span className="compose-reason">{publishReason}</span>
+            <button
+              type="submit"
+              className="compose-publish"
+              disabled={!canPublish || loading}
+              title={publishReason || "Publish this post"}
+            >
+              {loading ? "Publishing..." : "Publish"}
+            </button>
+          </div>
+        )}
+      </form>
     </div>
   );
 };

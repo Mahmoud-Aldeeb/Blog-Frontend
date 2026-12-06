@@ -45,7 +45,7 @@ export function fetchPostsBasedOnCategory(category) {
 }
 
 // create post
-export function createPost(newPost) {
+export function createPost(newPost, options = {}) {
   return async (dispatch, getState) => {
     try {
       dispatch(postActions.setLoading());
@@ -54,6 +54,15 @@ export function createPost(newPost) {
           Authorization: `Bearer ${getState().auth.user.token}`,
           "Content-Type": "multipart/form-data",
         },
+        onUploadProgress: options.onProgress
+          ? (event) => {
+              const total = event.total || 0;
+              if (!total) return;
+              options.onProgress(
+                Math.min(100, Math.round((event.loaded * 100) / total))
+              );
+            }
+          : undefined,
       });
 
       dispatch(postActions.setIsPostsCreated());
@@ -63,6 +72,7 @@ export function createPost(newPost) {
     } catch (error) {
       toast.error(error.response?.data?.message);
       dispatch(postActions.clearLoading());
+      if (options.onError) options.onError(error.response?.data?.message);
     }
   };
 }
