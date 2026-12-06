@@ -91,7 +91,11 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
             <>
               {loaded?.image?.url && (
                 <div className="relative mx-6 aspect-[21/9] overflow-hidden rounded bg-chip max-[720px]:mx-4 max-[720px]:aspect-[16/10]">
-                  <img src={loaded.image.url} alt={loaded.title} />
+                  <img
+                    src={loaded.image.url}
+                    alt={loaded.title}
+                    className="h-full w-full object-cover"
+                  />
                   <div className="post-category-badge">
                     <Link to={`/posts/categories/${loaded.category}`}>
                       {loaded.category}
