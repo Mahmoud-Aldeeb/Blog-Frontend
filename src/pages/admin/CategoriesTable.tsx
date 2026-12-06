@@ -10,10 +10,13 @@ import {
   deleteCategory,
   fetchCategory,
 } from "../../redux/apiCalls/categoryApiCall";
+import type { AppDispatch, RootState } from "../../types";
 
 const CategoriesTable = () => {
-  const dispatch = useDispatch();
-  const { categories } = useSelector((state) => state.category);
+  const dispatch = useDispatch<AppDispatch>();
+  const { categories } = useSelector(
+    (state: RootState) => state.category
+  );
   const [loading, setLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [showAddForm, setShowAddForm] = useState(false);
@@ -28,12 +31,12 @@ const CategoriesTable = () => {
     category.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const deleteCategoryHandler = (id) => {
+  const deleteCategoryHandler = (id: string) => {
     swal({
       title: "Are you sure?",
       text: "Once deleted, you will not be able to recover this category and all its posts!",
       icon: "warning",
-      buttons: true,
+      buttons: true as unknown as (string | boolean)[],
       dangerMode: true,
     }).then((willDelete) => {
       if (willDelete) {
@@ -46,7 +49,7 @@ const CategoriesTable = () => {
     setShowAddForm(!showAddForm);
   };
 
-  const handleCategoryAdded = (newCategory) => {
+  const handleCategoryAdded = () => {
     setShowAddForm(false);
     toast.success("Category added successfully!");
   };
@@ -191,7 +194,7 @@ const CategoriesTable = () => {
                             className="delete-btn"
                             onClick={() =>
                               deleteCategoryHandler(
-                                category?._id || category?.id
+                                category._id || category.id || ""
                               )
                             }
                             title="Delete Category"

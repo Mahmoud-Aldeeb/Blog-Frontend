@@ -8,10 +8,12 @@ import {
   deleteComment,
   fetchAllComments,
 } from "../../redux/apiCalls/commentApiCall";
+import type { AppDispatch, RootState } from "../../types";
+import { commentAuthor } from "../../lib/commentAuthor";
 
 const CommentsTable = () => {
-  const dispatch = useDispatch();
-  const { comments } = useSelector((state) => state.comment);
+  const dispatch = useDispatch<AppDispatch>();
+  const { comments } = useSelector((state: RootState) => state.comment);
   // const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
@@ -25,7 +27,9 @@ const CommentsTable = () => {
 
   const filteredComments = comments.filter(
     (comment) =>
-      comment?.user.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      commentAuthor(comment)
+        .name.toLowerCase()
+        .includes(searchTerm.toLowerCase()) ||
       comment?.text.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
@@ -37,12 +41,12 @@ const CommentsTable = () => {
   //   );
   // };
 
-  const deleteCommentHandler = (commentId) => {
+  const deleteCommentHandler = (commentId: string) => {
     swal({
       title: "Delete Comment?",
       text: "This action cannot be undone. The comment will be permanently removed.",
       icon: "warning",
-      buttons: true,
+      buttons: true as unknown as (string | boolean)[],
       dangerMode: true,
     }).then((willDelete) => {
       if (willDelete) {
@@ -168,18 +172,18 @@ const CommentsTable = () => {
               </thead>
               <tbody>
                 {filteredComments.map((comment, index) => (
-                  <tr key={comment.id}>
+                  <tr key={comment._id || comment.id}>
                     <td>{index + 1}</td>
                     <td>
                       <div className="user-cell">
                         <img
-                          src={comment?.user.profilePhoto.url}
-                          alt={comment?.user?.username}
+                          src={commentAuthor(comment).photoUrl}
+                          alt={commentAuthor(comment).name}
                           className="user-avatar"
                         />
                         <div className="user-info">
                           <span className="user-name">
-                            {comment?.user.username}
+                            {commentAuthor(comment).name}
                           </span>
                           {/* <span className="user-role">
                             {comment?.user?.role}

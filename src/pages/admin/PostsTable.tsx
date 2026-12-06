@@ -9,11 +9,12 @@ import {
   getPostsCount,
   deletePost,
 } from "../../redux/apiCalls/postApiCall";
+import type { AppDispatch, RootState } from "../../types";
 
 const PostsTable = () => {
-  const dispatch = useDispatch();
-  const { postsCount } = useSelector((state) => state.post);
-  const { posts } = useSelector((state) => state.post);
+  const dispatch = useDispatch<AppDispatch>();
+  const { postsCount } = useSelector((state: RootState) => state.post);
+  const { posts } = useSelector((state: RootState) => state.post);
 
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
@@ -32,12 +33,12 @@ const PostsTable = () => {
       post.category.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const deletePostHandler = (postId) => {
+  const deletePostHandler = (postId: string) => {
     swal({
       title: "Delete Post?",
       text: "This action cannot be undone. The post and all its comments will be permanently removed.",
       icon: "warning",
-      buttons: true,
+      buttons: true as unknown as (string | boolean)[],
       dangerMode: true,
     }).then((willDelete) => {
       if (willDelete) {
@@ -136,7 +137,7 @@ const PostsTable = () => {
                       <td>
                         <div className="author-cell">
                           <img
-                            src={post?.user?.profilePhoto.url}
+                            src={post?.user?.profilePhoto?.url}
                             alt={post?.user.username}
                             className="author-avatar"
                           />

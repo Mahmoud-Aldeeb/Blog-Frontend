@@ -24,11 +24,17 @@ export interface Post {
 
 export interface Comment {
   _id: string;
+  /** Present on the admin list payload. */
+  id?: string;
+  status?: string;
   text: string;
-  /** The author's id. The name and photo are stored on the comment itself. */
-  user: string;
-  username: string;
-  profilePhoto?: string;
+  /**
+   * The author. A post's comments can carry the populated user, while the
+   * admin list stores the id and keeps the name and photo on the comment.
+   */
+  user: string | import("./user").User;
+  username?: string;
+  profilePhoto?: string | import("./user").ProfilePhoto;
   postId: string;
   likes: string[];
   createdAt: string;
@@ -37,6 +43,8 @@ export interface Comment {
 
 export interface Category {
   _id: string;
+  /** Present on some admin payloads alongside _id. */
+  id?: string;
   title: string;
   user?: User;
   createdAt?: string;

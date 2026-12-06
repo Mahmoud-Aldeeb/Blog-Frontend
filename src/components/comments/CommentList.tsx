@@ -10,6 +10,7 @@ import {
   toggleLikeComment,
 } from "../../redux/apiCalls/commentApiCall";
 import type { AppDispatch, AuthUser, Comment } from "../../types";
+import { commentAuthor } from "../../lib/commentAuthor";
 
 interface CommentListProps {
   comments?: Comment[];
@@ -91,13 +92,13 @@ const CommentList = ({ comments }: CommentListProps) => {
                       // The live photo from the author's profile first, so a
                       // changed photo shows on old comments too. The URL saved
                       // on the comment is only a fallback.
-                      src={comment?.profilePhoto || ""}
+                      src={commentAuthor(comment).photoUrl}
                       alt={comment?.username}
                     />
                     <div className="user-status"></div>
                   </div>
                   <div className="user-details">
-                    <h4 className="user-name">{comment?.username}</h4>
+                    <h4 className="user-name">{commentAuthor(comment).name}</h4>
                     <div className="user-meta">
                       {/* <span className="user-role">{comment?.text}</span> */}
                       <span className="comment-time">
@@ -113,7 +114,7 @@ const CommentList = ({ comments }: CommentListProps) => {
                 <div className="comment-actions">
                   <button
                     className={`like-btn ${
-                      user && comment?.likes?.includes(user?._id) ? "liked" : ""
+                      user && comment?.likes?.includes(user._id) ? "liked" : ""
                     }`}
                     onClick={() =>
                       user
@@ -123,7 +124,7 @@ const CommentList = ({ comments }: CommentListProps) => {
                   >
                     <i
                       className={`bi ${
-                        user && comment?.likes?.includes(user?._id)
+                        user && comment?.likes?.includes(user._id)
                           ? "bi-heart-fill"
                           : "bi-heart"
                       }`}
@@ -145,7 +146,7 @@ const CommentList = ({ comments }: CommentListProps) => {
                 <p>{comment?.text}</p>
               </div>
 
-              {user?._id === comment?.user && (
+              {user?._id === commentAuthor(comment).id && (
                 <div className="comment-footer">
                   <div className="comment-controls">
                     <button
