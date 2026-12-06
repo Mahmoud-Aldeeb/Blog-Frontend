@@ -25,7 +25,13 @@ export interface PeoplePage {
   people: Person[];
 }
 
-export type NotificationType = "like_post" | "like_comment" | "comment" | "reply" | "follow";
+export type NotificationType =
+  | "like_post"
+  | "like_comment"
+  | "comment"
+  | "reply"
+  | "follow"
+  | "mention";
 
 /** One entry in the signed-in reader's notifications list. */
 export interface AppNotification {
