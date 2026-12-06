@@ -135,7 +135,7 @@ const UsersTable = () => {
                           <div className="user-meta">
                             <span className="user-posts">
                               <i className="bi bi-journal-text"></i>
-                              {user?.posts?.length ?? 0} posts
+                              {user?.postsCount ?? user?.posts?.length ?? 0} posts
                             </span>
                             <span className="user-joined">
                               <i className="bi bi-calendar"></i>
@@ -157,7 +157,7 @@ const UsersTable = () => {
                       </div>
                     </td>
                     <td>
-                      <span className={`status-badge`}>{user?.email}</span>
+                      <span className="status-badge email-badge">{user?.email}</span>
                     </td>
                     <td>
                       <div className="action-buttons">

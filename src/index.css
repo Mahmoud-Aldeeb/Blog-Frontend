@@ -5146,3 +5146,16 @@ a.activity-item:hover .activity-content p {
     font-size: 24px;
   }
 }
+
+/* Long email addresses in the users table used to widen the table until the
+   Delete button sat outside the card. Let the address wrap instead. */
+.admin-table .email-badge {
+  display: inline-block;
+  height: auto;
+  min-height: 26px;
+  padding: 5px 10px;
+  max-width: 220px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}

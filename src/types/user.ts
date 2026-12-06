@@ -9,6 +9,8 @@ export interface User {
   email: string;
   /** Post ids the account owns, as the users list returns them. */
   posts?: string[];
+  /** Number of posts the user has written, counted by the admin users API. */
+  postsCount?: number;
   bio?: string;
   profilePhoto?: ProfilePhoto;
   isAdmin?: boolean;
