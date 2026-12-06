@@ -78,7 +78,7 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
       />
       <div className="relative flex max-h-[calc(100vh-64px)] w-[min(760px,100%)] flex-col overflow-hidden rounded-lg bg-paper [box-shadow:0_30px_80px_rgba(23,24,26,0.25)] max-[720px]:h-screen max-[720px]:max-h-screen max-[720px]:w-full max-[720px]:rounded-none">
         <div className="flex justify-end px-3 pt-[10px]">
-          <button type="button" className="inline-flex h-[34px] cursor-pointer items-center gap-[6px] rounded-pill border border-line bg-surface px-3 font-ui text-[13px] font-semibold text-ink" onClick={onClose}>
+          <button type="button" className="inline-flex h-[34px] cursor-pointer items-center gap-[6px] rounded-pill border border-solid border-line bg-surface px-3 py-0 font-ui text-[13px] font-semibold text-ink" onClick={onClose}>
             <i className="bi bi-x-lg"></i>
             Close
           </button>
