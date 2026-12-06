@@ -24,12 +24,17 @@ import ForgotPassword from "./pages/forms/ForgotPassword";
 import ResetPassword from "./pages/forms/ResetPassword";
 import NotFound from "./pages/not-found/NotFound";
 import { useSelector } from "react-redux";
+import type { AuthUser } from "./types";
 import VerifyEmail from "./pages/verify-email/VerifyEmail";
 import Footer from "./components/footer/Footer";
 import { PostOverlayProvider } from "./components/posts/PostOverlay";
 
+interface AuthState {
+  user: AuthUser | null;
+}
+
 function App() {
-  const { user } = useSelector((state) => state.auth);
+  const { user } = useSelector((state: { auth: AuthState }) => state.auth);
   return (
     <Router>
       <ToastContainer theme="colored" position="top-center" />
