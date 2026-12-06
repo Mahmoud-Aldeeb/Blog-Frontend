@@ -84,10 +84,10 @@ const PostDetails = () => {
   if (!post) {
     return (
       <div className="page-wrapper pb-6">
-        <div className="relative mx-auto max-w-wide px-6 pt-6 max-[820px]:px-4">
-          <div className="relative aspect-[21/9] overflow-hidden rounded-lg bg-chip" />
+        <div className="post-hero-section relative mx-auto max-w-wide px-6 pt-6 max-[820px]:px-4 max-[820px]:pt-0">
+          <div className="relative aspect-[21/9] overflow-hidden rounded-lg bg-chip max-[820px]:aspect-[4/3] max-[820px]:rounded-none" />
         </div>
-        <div className="mx-auto max-w-col px-6 pt-7 max-[820px]:px-4">
+        <div className="mx-auto max-w-col px-6 pt-7 max-[820px]:px-4 max-[820px]:pt-5">
           <SkeletonFeed count={1} />
         </div>
       </div>
@@ -98,8 +98,8 @@ const PostDetails = () => {
     <div className="page-wrapper pb-6">
       <div className="mx-auto max-w-wide">
         {/* Post Hero Section */}
-        <div className="relative mx-auto max-w-wide px-6 pt-6 max-[820px]:px-4">
-          <div className="relative aspect-[21/9] overflow-hidden rounded-lg bg-chip">
+        <div className="post-hero-section relative mx-auto max-w-wide px-6 pt-6 max-[820px]:px-4 max-[820px]:pt-0">
+          <div className="relative aspect-[21/9] overflow-hidden rounded-lg bg-chip max-[820px]:aspect-[4/3] max-[820px]:rounded-none">
             <img
               src={file ? URL.createObjectURL(file) : post?.image?.url}
               alt={post?.title}
@@ -144,7 +144,7 @@ const PostDetails = () => {
         </div>
 
         {/* Post Content */}
-        <div className="mx-auto max-w-col px-6 pt-7 max-[820px]:px-4">
+        <div className="mx-auto max-w-col px-6 pt-7 max-[820px]:px-4 max-[820px]:pt-5">
           {/* Post Header */}
           <div className="mb-[26px] flex flex-col gap-4 border-b border-line pb-5">
             <div className="post-meta">
