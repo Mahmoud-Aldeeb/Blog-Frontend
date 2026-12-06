@@ -85,8 +85,8 @@ const Pagination = ({ pages, currentPage, setCurrentPage }: PaginationProps) => 
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   return (
-    <div className="pagination-container">
-      <div className="pagination-controls">
+    <div className="col-span-full mb-2 mt-9 flex justify-center">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         <button
           className={`pagination-btn prev-btn ${
             currentPage === 1 ? "disabled" : ""
@@ -102,11 +102,11 @@ const Pagination = ({ pages, currentPage, setCurrentPage }: PaginationProps) => 
           <span>Previous</span>
         </button>
 
-        <div className="page-numbers">
+        <div className="flex gap-[6px]">
           {generatedPages.map((page) => (
             <button
               key={page}
-              className={`page-number ${currentPage === page ? "active" : ""}`}
+              className={`h-[38px] w-[38px] cursor-pointer rounded-pill border border-solid border-line bg-surface text-[14px] font-medium text-body hover:border-[#d9d1c4] ${currentPage === page ? "border-accent bg-accent text-white" : ""}`}
               onClick={() => handlePageClick(page)}
             >
               {page}
