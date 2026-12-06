@@ -2531,16 +2531,13 @@ a.activity-item:hover .activity-content p {
     display: none;
   }
 
+  /* On a phone the admin nav wraps onto as many rows as it needs, so no
+     entry is ever cut off at the edge. */
   .sidebar-nav .nav-list {
     flex-direction: row;
+    flex-wrap: wrap;
     gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-
-  .sidebar-nav .nav-list::-webkit-scrollbar {
-    display: none;
+    overflow: visible;
   }
 
   .sidebar-nav .nav-list li {
