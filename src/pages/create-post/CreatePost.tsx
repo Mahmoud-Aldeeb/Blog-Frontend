@@ -412,7 +412,7 @@ const CreatePost = () => {
                   setTitle(e.target.value);
                   clearError("title");
                 }}
-                className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 font-display text-[36px] font-bold leading-[1.15] tracking-[-0.03em] text-ink mb-[14px] placeholder:text-[rgba(23,24,26,0.24)] outline-none max-[720px]:text-[28px] ${
+                className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 pl-[3px] -ml-[3px] font-display text-[36px] font-bold leading-[1.15] tracking-[-0.03em] text-ink mb-[14px] placeholder:text-[rgba(23,24,26,0.24)] outline-none max-[720px]:text-[28px] ${
                   errors.title
                     ? "rounded-sm shadow-[0_0_0_2px_rgba(179,53,47,0.35)]"
                     : ""

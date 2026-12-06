@@ -59,9 +59,9 @@ const Stats = () => {
     <section className="pb-10 pt-2" aria-label="Community statistics">
       <div className="container">
         <div className="border-t border-line pt-6">
-          <div className="grid grid-cols-3 gap-6 max-[820px]:grid-cols-2 max-[820px]:gap-4 max-[560px]:grid-cols-1">
+          <div className="grid grid-cols-3 gap-6 max-[820px]:grid-cols-3 max-[820px]:gap-0">
           <div
-            className="flex items-center gap-[14px] border-0 bg-transparent p-0 shadow-none"
+            className="flex items-center gap-[14px] border-0 bg-transparent p-0 shadow-none max-[820px]:justify-center max-[820px]:text-center max-[820px]:[&:not(:first-child)]:border-l max-[820px]:[&:not(:first-child)]:border-solid max-[820px]:[&:not(:first-child)]:border-line"
             role="article"
             aria-label="Published posts statistic"
           >
@@ -70,7 +70,7 @@ const Stats = () => {
                 <LoadingSkeleton />
               ) : (
                 <>
-                  <h3 className="font-display text-[30px] font-bold leading-none tracking-[-0.03em] text-ink">
+                  <h3 className="font-display text-[30px] max-[820px]:text-[26px] font-bold leading-none tracking-[-0.03em] text-ink">
                     {postsCount || 0}
                   </h3>
                   <p className="mt-[2px] text-[13.5px] text-muted">posts</p>
@@ -80,7 +80,7 @@ const Stats = () => {
           </div>
 
           <div
-            className="flex items-center gap-[14px] border-0 bg-transparent p-0 shadow-none"
+            className="flex items-center gap-[14px] border-0 bg-transparent p-0 shadow-none max-[820px]:justify-center max-[820px]:text-center max-[820px]:[&:not(:first-child)]:border-l max-[820px]:[&:not(:first-child)]:border-solid max-[820px]:[&:not(:first-child)]:border-line"
             role="article"
             aria-label="Active users statistic"
           >
@@ -89,7 +89,7 @@ const Stats = () => {
                 <LoadingSkeleton />
               ) : (
                 <>
-                  <h3 className="font-display text-[30px] font-bold leading-none tracking-[-0.03em] text-ink">
+                  <h3 className="font-display text-[30px] max-[820px]:text-[26px] font-bold leading-none tracking-[-0.03em] text-ink">
                     {usersCountAll || 0}
                   </h3>
                   <p className="mt-[2px] text-[13.5px] text-muted">writers</p>
@@ -99,7 +99,7 @@ const Stats = () => {
           </div>
 
           <div
-            className="flex items-center gap-[14px] border-0 bg-transparent p-0 shadow-none"
+            className="flex items-center gap-[14px] border-0 bg-transparent p-0 shadow-none max-[820px]:justify-center max-[820px]:text-center max-[820px]:[&:not(:first-child)]:border-l max-[820px]:[&:not(:first-child)]:border-solid max-[820px]:[&:not(:first-child)]:border-line"
             role="article"
             aria-label="Categories statistic"
           >
@@ -108,7 +108,7 @@ const Stats = () => {
                 <LoadingSkeleton />
               ) : (
                 <>
-                  <h3 className="font-display text-[30px] font-bold leading-none tracking-[-0.03em] text-ink">
+                  <h3 className="font-display text-[30px] max-[820px]:text-[26px] font-bold leading-none tracking-[-0.03em] text-ink">
                     {categoriesCount || 0}
                   </h3>
                   <p className="mt-[2px] text-[13.5px] text-muted">topics</p>
