@@ -4546,3 +4546,28 @@ html::-webkit-scrollbar-thumb {
 .cta-section .container {
   width: 100%;
 }
+
+/* admin table pages: sidebar beside the table, not above it */
+.admin-table-wrapper {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.admin-table-wrapper .admin-table-container {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .admin-table-wrapper {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+}
