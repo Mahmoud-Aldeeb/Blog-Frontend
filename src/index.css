@@ -1906,6 +1906,9 @@ html::-webkit-scrollbar-thumb {
 }
 
 .modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 20px;
   letter-spacing: -0.02em;
 }
@@ -1951,6 +1954,9 @@ html::-webkit-scrollbar-thumb {
 }
 
 .form-section .section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 10px;
 }
 
@@ -1968,6 +1974,9 @@ html::-webkit-scrollbar-thumb {
 }
 
 .tips-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 13px;
   font-weight: 600;
   color: var(--body-text);
@@ -1983,6 +1992,9 @@ html::-webkit-scrollbar-thumb {
 }
 
 .password-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
   font-size: 12.5px;
   color: var(--muted);
   margin-top: 6px;
