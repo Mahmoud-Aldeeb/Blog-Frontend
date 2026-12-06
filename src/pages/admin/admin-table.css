@@ -577,7 +577,7 @@
 
 /* إزالة كود posts-count السابق إن وجد */
 .posts-count-cell,
-.posts-count {
+.admin-table-wrapper .posts-count {
   display: none;
 }
 
