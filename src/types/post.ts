@@ -36,6 +36,10 @@ export interface Comment {
   username?: string;
   profilePhoto?: string | import("./user").ProfilePhoto;
   postId: string;
+  /** Set on a reply: the top-level comment it hangs under. */
+  parentId?: string | null;
+  /** Who a reply is addressed to. */
+  replyToUsername?: string;
   likes: string[];
   createdAt: string;
   updatedAt?: string;

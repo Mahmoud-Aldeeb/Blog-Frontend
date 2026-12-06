@@ -9,8 +9,10 @@ import {
   deleteComment,
   toggleLikeComment,
 } from "../../redux/apiCalls/commentApiCall";
+import { createComment } from "../../redux/apiCalls/commentApiCall";
 import type { AppDispatch, AuthUser, Comment } from "../../types";
 import { commentAuthor } from "../../lib/commentAuthor";
+import { initialsOf } from "../../lib/formatDate";
 
 interface CommentListProps {
   comments?: Comment[];
@@ -28,6 +30,40 @@ const CommentList = ({ comments }: CommentListProps) => {
 
   const [updateComment, setUpdateComment] = useState(false);
   const [commentForUpdate, setCommentForUpdate] = useState<Comment | null>(null);
+
+  const [replyingTo, setReplyingTo] = useState<string | null>(null);
+  const [replyText, setReplyText] = useState("");
+  const [openThreads, setOpenThreads] = useState<Record<string, boolean>>({});
+
+  const topLevel = (comments || []).filter((c) => !c.parentId);
+  const repliesOf = (id: string) =>
+    (comments || [])
+      .filter((c) => c.parentId === id)
+      .sort(
+        (a, b) =>
+          new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      );
+
+  const startReply = (comment: Comment) => {
+    if (!user) return navigate("/login");
+    setReplyingTo(comment._id);
+    setReplyText("");
+  };
+
+  const sendReply = (comment: Comment) => {
+    if (!replyText.trim()) return;
+    dispatch(
+      createComment({
+        text: replyText.trim(),
+        postId: comment.postId,
+        parentId: comment._id,
+      })
+    );
+    const rootId = comment.parentId || comment._id;
+    setOpenThreads((prev) => ({ ...prev, [rootId]: true }));
+    setReplyingTo(null);
+    setReplyText("");
+  };
 
   const updateCommentHandler = (comment: Comment) => {
     setCommentForUpdate(comment);
@@ -50,20 +86,8 @@ const CommentList = ({ comments }: CommentListProps) => {
     });
   };
 
-  return (
-    <div className="mt-[6px]">
-      <div className="comments-list">
-        {comments?.length === 0 ? (
-          <div className="no-comments">
-            <div className="no-comments-icon">
-              <i className="bi bi-chat-left"></i>
-            </div>
-            <h4>No Comments Yet</h4>
-            <p>Be the first to share your thoughts!</p>
-          </div>
-        ) : (
-          comments?.map((comment) => (
-            <div key={comment?._id} className="comment-item">
+  const renderItem = (comment: Comment, isReply: boolean) => (
+    <div key={comment?._id} className="comment-item">
               <div className="comment-decoration">
                 <div className="comment-line"></div>
               </div>
@@ -71,13 +95,19 @@ const CommentList = ({ comments }: CommentListProps) => {
               <div className="comment-header">
                 <div className="comment-user-info">
                   <div className="user-avatar">
-                    <img
-                      // The live photo from the author's profile first, so a
-                      // changed photo shows on old comments too. The URL saved
-                      // on the comment is only a fallback.
-                      src={commentAuthor(comment).photoUrl}
-                      alt={comment?.username}
-                    />
+                    {commentAuthor(comment).photoUrl ? (
+                      <img
+                        // The live photo from the author's profile first, so a
+                        // changed photo shows on old comments too. The URL saved
+                        // on the comment is only a fallback.
+                        src={commentAuthor(comment).photoUrl}
+                        alt={comment?.username}
+                      />
+                    ) : (
+                      <span className="font-display text-[13px] font-bold tracking-normal text-accent">
+                        {initialsOf(commentAuthor(comment).name)}
+                      </span>
+                    )}
                     <div className="user-status"></div>
                   </div>
                   <div className="user-details">
@@ -113,19 +143,64 @@ const CommentList = ({ comments }: CommentListProps) => {
                     <span>{comment?.likes?.length || 0} Likes</span>
                   </button>
 
-                  {/* <button
-                    className="reply-btn"
-                    // onClick={() => handleReplyComment(comment.id)}
+                  <button
+                    type="button"
+                    className="inline-flex h-[30px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid border-line bg-surface px-[11px] text-[12.5px] font-medium text-body hover:border-[#d9d1c4] hover:text-ink"
+                    onClick={() => startReply(comment)}
                   >
-                    <i className="bi bi-reply-fill"></i>
-                    Reply
-                  </button> */}
+                    <i className="bi bi-reply"></i>
+                    <span>Reply</span>
+                  </button>
                 </div>
               </div>
 
               <div className="comment-content">
-                <p>{comment?.text}</p>
+                <p>
+                  {isReply &&
+                    comment.replyToUsername &&
+                    comment.replyToUsername !== commentAuthor(comment).name && (
+                      <span className="mr-1 font-semibold text-accent">
+                        @{comment.replyToUsername}
+                      </span>
+                    )}
+                  {comment?.text}
+                </p>
               </div>
+
+              {replyingTo === comment._id && (
+                <form
+                  className="mb-3 mt-2 flex flex-col gap-2"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    sendReply(comment);
+                  }}
+                >
+                  <textarea
+                    autoFocus
+                    rows={3}
+                    value={replyText}
+                    onChange={(e) => setReplyText(e.target.value)}
+                    placeholder={`Reply to ${commentAuthor(comment).name}...`}
+                    className="w-full resize-y rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] leading-[1.6] text-ink placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)]"
+                  />
+                  <div className="flex justify-end gap-2">
+                    <button
+                      type="button"
+                      className="h-10 cursor-pointer rounded-pill border border-solid border-line bg-surface px-4 text-[14px] font-medium text-ink"
+                      onClick={() => setReplyingTo(null)}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={!replyText.trim()}
+                      className="h-10 cursor-pointer rounded-pill border border-solid border-accent bg-accent px-5 text-[14px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      Reply
+                    </button>
+                  </div>
+                </form>
+              )}
 
               {user?._id === commentAuthor(comment).id && (
                 <div className="comment-footer">
@@ -148,7 +223,47 @@ const CommentList = ({ comments }: CommentListProps) => {
                 </div>
               )}
             </div>
-          ))
+  );
+
+  return (
+    <div className="mt-[6px]">
+      <div className="comments-list">
+        {comments?.length === 0 ? (
+          <div className="no-comments">
+            <div className="no-comments-icon">
+              <i className="bi bi-chat-left"></i>
+            </div>
+            <h4>No Comments Yet</h4>
+            <p>Be the first to share your thoughts!</p>
+          </div>
+        ) : (
+          topLevel.map((top) => {
+            const replies = repliesOf(top._id);
+            const open = openThreads[top._id] || replies.length <= 2;
+            const shown = open ? replies : replies.slice(0, 1);
+            return (
+              <div key={top._id}>
+                {renderItem(top, false)}
+                {replies.length > 0 && (
+                  <div className="ml-5 mt-1 border-l border-solid border-line pl-4 max-[820px]:ml-3 max-[820px]:pl-3">
+                    {shown.map((r) => renderItem(r, true))}
+                    {!open && (
+                      <button
+                        type="button"
+                        className="mb-3 mt-1 cursor-pointer border-0 bg-transparent p-0 text-[13px] font-semibold text-accent"
+                        onClick={() =>
+                          setOpenThreads((prev) => ({ ...prev, [top._id]: true }))
+                        }
+                      >
+                        Show {replies.length - 1} more{" "}
+                        {replies.length - 1 === 1 ? "reply" : "replies"}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })
         )}
       </div>
 

@@ -8,6 +8,8 @@ import type { AppThunk, Comment } from "../../types";
 export interface NewComment {
   text: string;
   postId: string;
+  /** Set to answer an existing comment. */
+  parentId?: string;
 }
 
 // create comment

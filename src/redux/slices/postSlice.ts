@@ -65,7 +65,8 @@ const postSlice = createSlice({
     },
     deleteCommentFromPost(state, action: PayloadAction<string>) {
       state.post!.comments = (state.post!.comments || []).filter(
-        (comment) => comment._id !== action.payload
+        (comment) =>
+          comment._id !== action.payload && comment.parentId !== action.payload
       );
     },
   },
