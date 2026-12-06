@@ -3,12 +3,20 @@ import { NavLink } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { getUserProfile } from "../../redux/apiCalls/profileApiCall";
 import { logoutUser } from "../../redux/apiCalls/authApiCall";
+import type { AppDispatch, RootState } from "../../types";
+
+interface NavItem {
+  path: string;
+  icon: string;
+  label: string;
+  exact?: boolean;
+}
 
 const AdminSidebar = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const { user } = useSelector((state) => state.auth);
-  const { profile } = useSelector((state) => state.profile);
+  const { user } = useSelector((state: RootState) => state.auth);
+  const { profile } = useSelector((state: RootState) => state.profile);
 
   useEffect(() => {
     if (user?._id) {
@@ -16,7 +24,7 @@ const AdminSidebar = () => {
     }
   }, [dispatch, user?._id]);
 
-  const navItems = [
+  const navItems: NavItem[] = [
     {
       path: "/admin-dashboard",
       icon: "bi bi-columns",
@@ -103,8 +111,8 @@ const AdminSidebar = () => {
                 alt={profile?.username || "Admin"}
                 className="avatar-image"
                 onError={(e) => {
-                  e.target.src = "/images/default-avatar.png";
-                  e.target.onerror = null;
+                  e.currentTarget.src = "/images/default-avatar.png";
+                  e.currentTarget.onerror = null;
                 }}
               />
             ) : user?.profilePhoto?.url ? (
@@ -113,8 +121,8 @@ const AdminSidebar = () => {
                 alt={user?.username || "Admin"}
                 className="avatar-image"
                 onError={(e) => {
-                  e.target.src = "/images/default-avatar.png";
-                  e.target.onerror = null;
+                  e.currentTarget.src = "/images/default-avatar.png";
+                  e.currentTarget.onerror = null;
                 }}
               />
             ) : (

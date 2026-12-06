@@ -7,13 +7,23 @@ import { getUsersCount } from "../../redux/apiCalls/profileApiCall";
 import { fetchPosts, getPostsCount } from "../../redux/apiCalls/postApiCall";
 import { formatDistanceToNow } from "date-fns";
 import { fetchAllComments } from "../../redux/apiCalls/commentApiCall";
+import type { AppDispatch, RootState } from "../../types";
+
+interface ActivityEvent {
+  key: string;
+  at: Date;
+  icon: string;
+  who: string;
+  what: string;
+  href: string;
+}
 
 const AdminMain = () => {
-  const dispatch = useDispatch();
-  const { categories } = useSelector((state) => state.category);
-  const { usersCount } = useSelector((state) => state.profile);
-  const { postsCount, posts } = useSelector((state) => state.post);
-  const { comments } = useSelector((state) => state.comment);
+  const dispatch = useDispatch<AppDispatch>();
+  const { categories } = useSelector((state: RootState) => state.category);
+  const { usersCount } = useSelector((state: RootState) => state.profile);
+  const { postsCount, posts } = useSelector((state: RootState) => state.post);
+  const { comments } = useSelector((state: RootState) => state.comment);
 
   useEffect(() => {
     dispatch(fetchCategory());
@@ -27,7 +37,7 @@ const AdminMain = () => {
 
   // Real recent events, newest first: the newest posts and the newest replies.
   const recentActivity = useMemo(() => {
-    const events = [];
+    const events: ActivityEvent[] = [];
 
     (posts || []).forEach((post) => {
       if (!post?.createdAt) return;
@@ -55,7 +65,7 @@ const AdminMain = () => {
 
     return events
       .filter((event) => !Number.isNaN(event.at.getTime()))
-      .sort((a, b) => b.at - a.at)
+      .sort((a, b) => b.at.getTime() - a.at.getTime())
       .slice(0, 6)
       .map((event) => ({
         ...event,

@@ -3,15 +3,27 @@ import { useState } from "react";
 import { createCategory } from "../../redux/apiCalls/categoryApiCall";
 import "./AddCategoryForm.css";
 import { useDispatch } from "react-redux";
+import type { FormEvent, MouseEvent } from "react";
+import type { AppDispatch } from "../../types";
 
-const AddCategoryForm = ({ onCategoryAdded, onClose }) => {
-  const dispatch = useDispatch();
+interface AddCategoryFormProps {
+  onCategoryAdded?: (category: { title: string }) => void;
+  onClose?: () => void;
+}
+
+const AddCategoryForm = ({
+  onCategoryAdded,
+  onClose,
+}: AddCategoryFormProps) => {
+  const dispatch = useDispatch<AppDispatch>();
   const [title, setTitle] = useState("");
   // const [description, setDescription] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   // From Submit Handler
-  const formSubmitHandler = async (e) => {
+  const formSubmitHandler = async (
+    e: FormEvent<HTMLFormElement> | MouseEvent<HTMLButtonElement>
+  ) => {
     e.preventDefault();
     if (title.trim() === "") {
       return toast.error("Category Title is required");
@@ -34,7 +46,9 @@ const AddCategoryForm = ({ onCategoryAdded, onClose }) => {
         onClose();
       }
     } catch (error) {
-      toast.error(error.message || "Failed to create category");
+      toast.error(
+        error instanceof Error ? error.message : "Failed to create category"
+      );
     } finally {
       setIsLoading(false);
     }
