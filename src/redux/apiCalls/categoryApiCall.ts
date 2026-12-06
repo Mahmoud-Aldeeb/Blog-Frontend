@@ -21,7 +21,7 @@ export function fetchCategory(): AppThunk {
   };
 }
 
-export function getCategoriesCount(): AppThunk {
+export function getCategoriesCount(): AppThunk<Promise<void>> {
   return async (dispatch) => {
     try {
       const { data } = await request.get<number>(`/api/categories/count`);

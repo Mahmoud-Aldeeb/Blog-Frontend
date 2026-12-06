@@ -1,14 +1,23 @@
 import { Link } from "react-router-dom";
 import "./not-found.css";
 import { useEffect, useState } from "react";
+import type { MouseEvent } from "react";
+
+interface Particle {
+  id: number;
+  size: number;
+  x: number;
+  y: number;
+  speed: number;
+}
 
 const NotFound = () => {
-  const [particles, setParticles] = useState([]);
+  const [particles, setParticles] = useState<Particle[]>([]);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     // Create animated particles
-    const newParticles = [];
+    const newParticles: Particle[] = [];
     for (let i = 0; i < 30; i++) {
       newParticles.push({
         id: i,
@@ -21,7 +30,7 @@ const NotFound = () => {
     setParticles(newParticles);
   }, []);
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     setMousePosition({
       x: (e.clientX / window.innerWidth) * 100,
       y: (e.clientY / window.innerHeight) * 100,

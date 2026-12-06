@@ -28,7 +28,7 @@ export function fetchPosts(pageNumber: number): AppThunk {
 }
 
 // Get Posts Count
-export function getPostsCount(pageNumber?: number): AppThunk {
+export function getPostsCount(pageNumber?: number): AppThunk<Promise<void>> {
   return async (dispatch) => {
     try {
       const { data } = await request.get<number>(`/api/posts/count`);

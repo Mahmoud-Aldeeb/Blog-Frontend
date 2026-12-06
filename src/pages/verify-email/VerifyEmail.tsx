@@ -3,14 +3,15 @@ import { Link, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { verifyEmail } from "../../redux/apiCalls/authApiCall";
+import type { AppDispatch, RootState } from "../../types";
 
 const VerifyEmail = () => {
-  const dispatch = useDispatch();
-  const { isEmailVerified } = useSelector((state) => state.auth);
+  const dispatch = useDispatch<AppDispatch>();
+  const { isEmailVerified } = useSelector((state: RootState) => state.auth);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const { userId, token } = useParams();
+  const { userId, token } = useParams<{ userId: string; token: string }>();
 
   useEffect(() => {
     let active = true;
@@ -19,7 +20,7 @@ const VerifyEmail = () => {
       setIsLoading(true);
       setError(null);
       try {
-        await dispatch(verifyEmail(userId, token));
+        if (userId && token) await dispatch(verifyEmail(userId, token));
       } catch (err) {
         if (active) setError("Failed to verify email. Please try again.");
       } finally {

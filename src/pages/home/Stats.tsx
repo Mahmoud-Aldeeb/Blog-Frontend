@@ -4,6 +4,7 @@ import { getPostsCount } from "../../redux/apiCalls/postApiCall";
 import { getUsersCountAll } from "../../redux/apiCalls/profileApiCall";
 import { getCategoriesCount } from "../../redux/apiCalls/categoryApiCall";
 import "./stats.css";
+import type { AppDispatch, RootState } from "../../types";
 
 const LoadingSkeleton = () => (
   <div className="stat-loading">
@@ -12,10 +13,10 @@ const LoadingSkeleton = () => (
 );
 
 const Stats = () => {
-  const dispatch = useDispatch();
-  const { postsCount } = useSelector((state) => state.post);
-  const { usersCountAll } = useSelector((state) => state.profile);
-  const { categoriesCount } = useSelector((state) => state.category);
+  const dispatch = useDispatch<AppDispatch>();
+  const { postsCount } = useSelector((state: RootState) => state.post);
+  const { usersCountAll } = useSelector((state: RootState) => state.profile);
+  const { categoriesCount } = useSelector((state: RootState) => state.category);
 
   const [loadingStates, setLoadingStates] = useState({
     posts: true,

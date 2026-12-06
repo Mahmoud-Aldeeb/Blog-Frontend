@@ -156,7 +156,7 @@ export function getUsersCount(): AppThunk {
 }
 
 // Get Users Count (for all)
-export function getUsersCountAll(): AppThunk {
+export function getUsersCountAll(): AppThunk<Promise<void>> {
   return async (dispatch) => {
     try {
       const { data } = await request.get<number>(`/api/users/countAll`);
