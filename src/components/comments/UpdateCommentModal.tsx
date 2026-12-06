@@ -1,21 +1,32 @@
 import "./update-comment-modal.css";
 import { toast } from "react-toastify";
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { useDispatch } from "react-redux";
 import { updateComment } from "../../redux/apiCalls/commentApiCall";
+import type { AppDispatch, Comment } from "../../types";
 
-const UpdateCommentModal = ({ setUpdateComment, commentForUpdate }) => {
-  const dispatch = useDispatch();
-  const [text, setText] = useState(commentForUpdate?.text);
+interface UpdateCommentModalProps {
+  setUpdateComment: (value: boolean) => void;
+  commentForUpdate: Comment | null;
+}
+
+const UpdateCommentModal = ({
+  setUpdateComment,
+  commentForUpdate,
+}: UpdateCommentModalProps) => {
+  const dispatch = useDispatch<AppDispatch>();
+  const [text, setText] = useState(commentForUpdate?.text ?? "");
   const [loading, setLoading] = useState(false);
 
   // Form Submit Handler
-  const formSubmitHandler = async (e) => {
+  const formSubmitHandler = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!text.trim()) {
       return toast.error("Please enter your comment");
     }
+    if (!commentForUpdate) return;
 
     setLoading(true);
     try {
@@ -70,7 +81,7 @@ const UpdateCommentModal = ({ setUpdateComment, commentForUpdate }) => {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Update your comment..."
-                  rows="4"
+                  rows={4}
                   required
                 />
                 <div className="textarea-counter">

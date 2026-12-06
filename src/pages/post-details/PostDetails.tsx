@@ -272,7 +272,7 @@ const PostDetails = () => {
       </div>
 
 
-      {updatePost && (
+      {updatePost && post && (
         <UpdatePostModal post={post} setUpdatePost={setUpdatePost} />
       )}
     </div>

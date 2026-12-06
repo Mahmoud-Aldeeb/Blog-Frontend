@@ -1,20 +1,26 @@
 import "./update-post-modal.css";
 import { toast } from "react-toastify";
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { updatePost } from "../../redux/apiCalls/postApiCall";
+import type { AppDispatch, Post, RootState } from "../../types";
 
-const UpdatePostModal = ({ setUpdatePost, post }) => {
-  const dispatch = useDispatch();
-  // const { user } = useSelector((state) => state.auth);
-  const { categories } = useSelector((state) => state.category);
+interface UpdatePostModalProps {
+  setUpdatePost: (value: boolean) => void;
+  post: Post;
+}
+
+const UpdatePostModal = ({ setUpdatePost, post }: UpdatePostModalProps) => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { categories } = useSelector((state: RootState) => state.category);
   const [title, setTitle] = useState(post.title);
   const [description, setDescription] = useState(post.description);
   const [category, setCategory] = useState(post.category);
   const [loading, setLoading] = useState(false);
 
   // From Submit Handler
-  const formSubmitHandler = async (e) => {
+  const formSubmitHandler = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!title.trim() || !description.trim() || !category) {
@@ -23,7 +29,8 @@ const UpdatePostModal = ({ setUpdatePost, post }) => {
 
     setLoading(true);
     try {
-      dispatch(updatePost({ title, description, category }, post?._id));
+      if (!post?._id) return;
+      dispatch(updatePost({ title, description, category }, post._id));
       setUpdatePost(false);
     } catch (error) {
       toast.error("Failed to update post");
@@ -119,7 +126,7 @@ const UpdatePostModal = ({ setUpdatePost, post }) => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Write your post description..."
-                  rows="6"
+                  rows={6}
                   required
                 />
                 <div className="textarea-counter">
