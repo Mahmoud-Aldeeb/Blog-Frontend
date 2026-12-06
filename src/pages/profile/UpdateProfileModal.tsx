@@ -88,18 +88,24 @@ const UpdateProfileModal = ({
 
   return (
     <div
-      className="update-profile-modal-overlay"
+      className="fixed inset-0 z-[200] flex items-start justify-center overflow-y-auto bg-[rgba(23,24,26,0.45)] p-6 max-[820px]:items-end max-[820px]:p-0"
       onClick={() => setUpdateProfile(false)}
     >
       <div
-        className="update-profile-modal"
+        className="my-auto w-full max-w-[560px] max-h-[88vh] overflow-y-auto rounded-lg border border-solid border-line bg-surface p-6 shadow-[0_20px_60px_rgba(23,24,26,0.2)] max-[820px]:my-0 max-[820px]:max-h-[92vh] max-[820px]:max-w-none max-[820px]:rounded-b-none max-[820px]:rounded-t-[18px] max-[820px]:p-5"
+        role="dialog"
+        aria-modal="true"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal-header">
-          <h2 className="modal-title">
-            <i className="bi bi-person-badge-fill"></i>
-            Update Profile
-          </h2>
+          <div className="modal-header-content">
+            <div className="modal-icon">
+              <i className="bi bi-person-badge-fill"></i>
+            </div>
+            <div className="modal-title-section">
+              <h2 className="modal-title">Update Profile</h2>
+            </div>
+          </div>
           <button
             className="modal-close-btn"
             onClick={() => setUpdateProfile(false)}

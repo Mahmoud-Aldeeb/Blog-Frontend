@@ -1877,36 +1877,6 @@ html::-webkit-scrollbar-thumb {
 
 /* ---------- modals ---------- */
 
-.modal-backdrop,
-.update-comment-modal-overlay,
-.update-post-modal-overlay,
-.update-profile-modal-overlay,
-.add-category-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(23, 24, 26, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  overflow-y: auto;
-}
-
-.update-comment-modal-container,
-.update-post-modal-container,
-.update-profile-modal-container,
-.add-category-modal {
-  width: 100%;
-  max-width: 560px;
-  background: var(--surface);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  max-height: 88vh;
-  overflow-y: auto;
-  box-shadow: 0 20px 60px rgba(23, 24, 26, 0.2);
-}
-
 .modal-header {
   display: flex;
   align-items: flex-start;
@@ -2165,24 +2135,6 @@ html::-webkit-scrollbar-thumb {
     padding: 24px 0 16px;
   }
 
-  .modal-backdrop,
-  .update-comment-modal-overlay,
-  .update-post-modal-overlay,
-  .update-profile-modal-overlay,
-  .add-category-modal-overlay {
-    padding: 0;
-    align-items: flex-end;
-  }
-
-  .update-comment-modal-container,
-  .update-post-modal-container,
-  .update-profile-modal-container,
-  .add-category-modal {
-    max-width: none;
-    max-height: 92vh;
-    border-radius: 18px 18px 0 0;
-    padding: 20px;
-  }
 }
 
 @media (max-width: 560px) {
