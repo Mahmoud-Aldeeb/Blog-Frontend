@@ -138,7 +138,7 @@ const CommentList = ({ comments }: CommentListProps) => {
                       Edit
                     </button>
                     <button
-                      className="delete-btn"
+                      className="inline-flex items-center gap-[7px] h-[30px] px-[12px] rounded-pill border border-solid border-[#f0d9d6] bg-[#fdf4f3] text-[12.5px] font-semibold text-danger hover:bg-[#fbeae8]"
                       onClick={() => deleteCommentHandler(comment?._id)}
                     >
                       <i className="bi bi-trash-fill"></i>

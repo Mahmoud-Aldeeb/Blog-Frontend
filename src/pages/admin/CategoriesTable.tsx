@@ -129,28 +129,28 @@ const CategoriesTable = () => {
             </div>
           ) : (
             <>
-              <table className="admin-table">
+              <table className="w-full min-w-[760px] border-collapse">
                 <thead>
                   <tr>
-                    <th>#</th>
-                    <th>Category</th>
-                    <th>Created</th>
-                    <th>Actions</th>
+                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">#</th>
+                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Category</th>
+                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Created</th>
+                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Actions</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="[&>tr:last-child>td]:border-b-0 [&>tr:hover]:bg-[#fcfaf6]">
                   {filteredCategories.map((category, index) => (
                     <tr key={category.id || category._id}>
                       {/* كولوم الكاونت */}
-                      <td className="count-cell">
-                        <span className="count-number">{index + 1}</span>
+                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                        <span className="font-display text-[15px] font-bold text-ink">{index + 1}</span>
                       </td>
 
                       {/* كولوم الكاتيجوري */}
-                      <td>
-                        <div className="post-cell">
-                          <div className="category-info">
-                            <h4 className="post-title">
+                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                        <div className="flex min-w-0 items-center gap-[10px]">
+                          <div className="flex items-center gap-2">
+                            <h4 className="font-ui text-[14px] font-semibold tracking-normal text-ink">
                               {category?.title?.length > 40
                                 ? `${category?.title.substring(0, 40)}...`
                                 : category?.title}
@@ -160,9 +160,9 @@ const CategoriesTable = () => {
                       </td>
 
                       {/* كولوم التاريخ */}
-                      <td>
-                        <div className="activity-cell">
-                          <div className="activity-info">
+                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                        <div className="flex min-w-0 items-center gap-[10px]">
+                          <div className="flex min-w-0 flex-col">
                             <i className="bi bi-calendar"></i>
                             <span>
                               {category?.createdAt
@@ -180,8 +180,8 @@ const CategoriesTable = () => {
                       </td>
 
                       {/* كولوم الأكشنز */}
-                      <td>
-                        <div className="action-buttons">
+                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                        <div className="flex items-center gap-[6px]">
                           <Link
                             to={`/posts/categories/${category.title}`}
                             className="inline-flex items-center justify-center gap-2 h-[30px] px-[11px] rounded-pill border border-solid border-line bg-surface text-[12.5px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white"
@@ -191,7 +191,7 @@ const CategoriesTable = () => {
                             View
                           </Link>
                           <button
-                            className="delete-btn"
+                            className="inline-flex items-center gap-[7px] h-[30px] px-[11px] rounded-pill border border-solid border-[#f0d9d6] bg-[#fdf4f3] text-[12.5px] font-semibold text-danger hover:bg-[#fbeae8]"
                             onClick={() =>
                               deleteCategoryHandler(
                                 category._id || category.id || ""
@@ -210,7 +210,7 @@ const CategoriesTable = () => {
               </table>
 
               {/* Footer */}
-              <div className="table-footer-simple">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-solid border-line px-4 py-3 text-[13px] text-muted">
                 <div className="showing-info">
                   <i className="bi bi-info-circle"></i>
                   Showing all {filteredCategories.length} categories

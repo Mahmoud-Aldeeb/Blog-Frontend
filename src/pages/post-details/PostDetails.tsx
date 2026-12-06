@@ -238,7 +238,7 @@ const PostDetails = () => {
                   <i className="bi bi-pencil-square"></i>
                   Edit
                 </button>
-                <button className="delete-btn" onClick={deletePostHandler}>
+                <button className="inline-flex items-center gap-[7px] h-[38px] px-[14px] rounded-pill border border-solid border-[#f0d9d6] bg-[#fdf4f3] text-[14px] font-semibold text-danger hover:bg-[#fbeae8]" onClick={deletePostHandler}>
                   <i className="bi bi-trash-fill"></i>
                   Delete
                 </button>

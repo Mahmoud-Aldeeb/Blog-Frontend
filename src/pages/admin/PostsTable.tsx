@@ -107,26 +107,26 @@ const PostsTable = () => {
             </div>
           ) : (
             <>
-              <table className="admin-table">
+              <table className="w-full min-w-[760px] border-collapse">
                 <thead>
                   <tr>
-                    <th>Count</th>
-                    <th>Post</th>
-                    <th>Author</th>
-                    <th>Category</th>
-                    <th>Actions</th>
+                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Count</th>
+                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Post</th>
+                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Author</th>
+                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Category</th>
+                    <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Actions</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="[&>tr:last-child>td]:border-b-0 [&>tr:hover]:bg-[#fcfaf6]">
                   {filteredPosts.map((post, index) => (
                     <tr key={post._id}>
-                      <td>{index + 1}</td>
-                      <td>
-                        <div className="post-cell">
-                          <div className="post-info">
-                            <h4 className="post-title">{post?.title}</h4>
-                            <div className="post-meta">
-                              <span className="post-date">
+                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">{index + 1}</td>
+                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                        <div className="flex min-w-0 items-center gap-[10px]">
+                          <div className="flex min-w-0 flex-col">
+                            <h4 className="font-ui text-[14px] font-semibold tracking-normal text-ink">{post?.title}</h4>
+                            <div className="text-[12.5px] text-muted">
+                              <span className="text-[12.5px] text-muted">
                                 <i className="bi bi-calendar"></i>
                                 {new Date(post?.createdAt).toDateString()}
                               </span>
@@ -134,26 +134,26 @@ const PostsTable = () => {
                           </div>
                         </div>
                       </td>
-                      <td>
-                        <div className="author-cell">
+                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                        <div className="flex min-w-0 items-center gap-[10px]">
                           <img
                             src={post?.user?.profilePhoto?.url}
                             alt={post?.user.username}
                             className="author-avatar"
                           />
-                          <div className="author-info">
-                            <span className="author-name">
+                          <div className="flex min-w-0 flex-col">
+                            <span className="font-ui text-[14px] font-semibold tracking-normal text-ink">
                               {post?.user.username}
                             </span>
-                            <span className="author-role">Author</span>
+                            <span className="text-[12.5px] text-muted">Author</span>
                           </div>
                         </div>
                       </td>
-                      <td>
+                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
                         <span className="inline-flex h-[26px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid border-transparent bg-chip px-[10px] text-[12px] font-medium text-body">{post.category}</span>
                       </td>
-                      <td>
-                        <div className="action-buttons">
+                      <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                        <div className="flex items-center gap-[6px]">
                           <Link
                             to={`/posts/details/${post._id}`}
                             className="inline-flex items-center justify-center gap-2 h-[30px] px-[11px] rounded-pill border border-solid border-line bg-surface text-[12.5px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white"
@@ -162,7 +162,7 @@ const PostsTable = () => {
                             View
                           </Link>
                           <button
-                            className="delete-btn"
+                            className="inline-flex items-center gap-[7px] h-[30px] px-[11px] rounded-pill border border-solid border-[#f0d9d6] bg-[#fdf4f3] text-[12.5px] font-semibold text-danger hover:bg-[#fbeae8]"
                             onClick={() => deletePostHandler(post._id)}
                           >
                             <i className="bi bi-trash"></i>

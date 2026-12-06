@@ -104,40 +104,40 @@ const UsersTable = () => {
               <p>Try adjusting your search</p>
             </div>
           ) : (
-            <table className="admin-table">
+            <table className="w-full min-w-[760px] border-collapse">
               <thead>
                 <tr>
-                  <th>Count</th>
-                  <th>User</th>
-                  <th>Created</th>
-                  <th>Email</th>
-                  {/* <th>Status</th> */}
-                  <th>Actions</th>
+                  <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Count</th>
+                  <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">User</th>
+                  <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Created</th>
+                  <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Email</th>
+                  {/* <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Status</th> */}
+                  <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="[&>tr:last-child>td]:border-b-0 [&>tr:hover]:bg-[#fcfaf6]">
                 {filteredUsers.map((user, index) => (
                   <tr key={user?._id}>
-                    <td>{index + 1}</td>
-                    <td>
-                      <div className="user-cell">
+                    <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">{index + 1}</td>
+                    <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                      <div className="flex min-w-0 items-center gap-[10px]">
                         <img
                           src={user?.profilePhoto?.url}
                           alt={user?.username}
                           className="user-avatar"
                         />
-                        <div className="user-info">
-                          <div className="user-main">
-                            <span className="user-name">{user?.username}</span>
+                        <div className="flex min-w-0 flex-col">
+                          <div className="flex flex-col">
+                            <span className="font-ui text-[14px] font-semibold tracking-normal text-ink">{user?.username}</span>
                             {/* <span className="user-id">ID: #{index + 1}</span> */}
                           </div>
-                          <span className="user-email">{user?.email}</span>
-                          <div className="user-meta">
-                            <span className="user-posts">
+                          <span className="text-[12.5px] text-muted">{user?.email}</span>
+                          <div className="mt-px flex items-center gap-2 text-[12.5px] text-muted">
+                            <span className="text-[13px] text-body">
                               <i className="bi bi-journal-text"></i>
                               {user?.postsCount ?? user?.posts?.length ?? 0} posts
                             </span>
-                            <span className="user-joined">
+                            <span className="text-[12.5px] text-muted">
                               <i className="bi bi-calendar"></i>
                               Joined {formatDate(user?.createdAt)}
                             </span>
@@ -145,28 +145,28 @@ const UsersTable = () => {
                         </div>
                       </div>
                     </td>
-                    <td>
-                      <div className="activity-cell">
-                        <div className="activity-info">
+                    <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                      <div className="flex min-w-0 items-center gap-[10px]">
+                        <div className="flex min-w-0 flex-col">
                           {/* <i className="bi bi-clock"></i> */}
-                          <span>
+                          <span className="text-[12.5px] text-muted">
                             Created At:{" "}
                             {new Date(user?.createdAt ?? "").toDateString()}
                           </span>
                         </div>
                       </div>
                     </td>
-                    <td>
+                    <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
                       <span className="inline-flex h-[26px] items-center gap-[7px] whitespace-nowrap rounded-pill border border-solid border-transparent bg-chip px-[10px] text-[12px] font-medium text-body email-badge">{user?.email}</span>
                     </td>
-                    <td>
-                      <div className="action-buttons">
+                    <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                      <div className="flex items-center gap-[6px]">
                         <Link to={`/profile/${user?._id}`} className="inline-flex items-center justify-center gap-2 h-[30px] px-[11px] rounded-pill border border-solid border-line bg-surface text-[12.5px] font-semibold text-ink transition-[border-color,background] duration-150 hover:border-[#d9d1c4] hover:bg-white">
                           <i className="bi bi-eye"></i>
                           View
                         </Link>
                         <button
-                          className="delete-btn"
+                          className="inline-flex items-center gap-[7px] h-[30px] px-[11px] rounded-pill border border-solid border-[#f0d9d6] bg-[#fdf4f3] text-[12.5px] font-semibold text-danger hover:bg-[#fbeae8]"
                           onClick={() => deleteUserHandler(user?._id)}
                         >
                           <i className="bi bi-trash"></i>

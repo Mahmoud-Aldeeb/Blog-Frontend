@@ -110,7 +110,7 @@ const CommentsTable = () => {
           {/* <div className="header-actions">
             {comments.length > 0 && (
               <button
-                className="delete-selected-btn"
+                className="inline-flex items-center gap-[7px] h-[30px] px-[11px] rounded-pill border border-solid border-[#f0d9d6] bg-[#fdf4f3] text-[12.5px] font-semibold text-danger hover:bg-[#fbeae8]"
                 onClick={deleteSelectedComments}
               >
                 <i className="bi bi-trash"></i>
@@ -132,7 +132,7 @@ const CommentsTable = () => {
               className="h-[40px] w-[280px] max-[820px]:w-full rounded-sm border border-solid border-line bg-surface py-3 pl-[36px] pr-[14px] text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)]"
             />
           </div>
-          <div className="filter-buttons">
+          <div className="flex flex-wrap gap-[6px]">
             <button className="inline-flex items-center justify-center gap-2 h-[34px] px-[14px] rounded-pill border border-solid border-accent bg-accent text-[13px] font-medium text-white">
               All ({comments.length})
             </button>
@@ -159,30 +159,30 @@ const CommentsTable = () => {
               <p>Try adjusting your search</p>
             </div>
           ) : (
-            <table className="admin-table">
+            <table className="w-full min-w-[760px] border-collapse">
               <thead>
                 <tr>
-                  <th>count</th>
-                  <th>User</th>
-                  <th>Comment</th>
-                  {/* <th>Post</th> */}
-                  {/* <th>Status</th> */}
-                  <th>Actions</th>
+                  <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">count</th>
+                  <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">User</th>
+                  <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Comment</th>
+                  {/* <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Post</th> */}
+                  {/* <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Status</th> */}
+                  <th className="whitespace-nowrap border-b border-solid border-line bg-paper px-4 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.05em] text-muted">Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="[&>tr:last-child>td]:border-b-0 [&>tr:hover]:bg-[#fcfaf6]">
                 {filteredComments.map((comment, index) => (
                   <tr key={comment._id || comment.id}>
-                    <td>{index + 1}</td>
-                    <td>
-                      <div className="user-cell">
+                    <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">{index + 1}</td>
+                    <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                      <div className="flex min-w-0 items-center gap-[10px]">
                         <img
                           src={commentAuthor(comment).photoUrl}
                           alt={commentAuthor(comment).name}
                           className="user-avatar"
                         />
-                        <div className="user-info">
-                          <span className="user-name">
+                        <div className="flex min-w-0 flex-col">
+                          <span className="font-ui text-[14px] font-semibold tracking-normal text-ink">
                             {commentAuthor(comment).name}
                           </span>
                           {/* <span className="user-role">
@@ -191,11 +191,11 @@ const CommentsTable = () => {
                         </div>
                       </div>
                     </td>
-                    <td>
-                      <div className="comment-cell">
-                        <p className="comment-content">{comment?.text}</p>
-                        <div className="comment-meta">
-                          <span className="comment-likes">
+                    <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                      <div className="flex min-w-0 items-center gap-[10px]">
+                        <p className="mt-0 max-w-[420px] pl-0">{comment?.text}</p>
+                        <div className="mt-1 flex gap-3 text-[12.5px] text-muted">
+                          <span className="inline-flex items-center gap-[5px]">
                             <i className="bi bi-heart-fill"></i>
                             {comment?.likes}
                           </span>
@@ -206,13 +206,13 @@ const CommentsTable = () => {
                         </div>
                       </div>
                     </td>
-                    {/* <td>
-                      <div className="post-cell">
+                    {/* <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                      <div className="flex min-w-0 items-center gap-[10px]">
                         <i className="bi bi-journal-text"></i>
-                        <span className="post-title">{comment?.post}</span>
+                        <span className="font-ui text-[14px] font-semibold tracking-normal text-ink">{comment?.post}</span>
                       </div>
                     </td> */}
-                    {/* <td>
+                    {/* <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
                       <span className={`status-badge ${comment?.status}`}>
                         <i
                           className={`bi bi-${
@@ -224,8 +224,8 @@ const CommentsTable = () => {
                         {comment?.status === "active" ? "Active" : "Flagged"}
                       </span>
                     </td> */}
-                    <td>
-                      <div className="action-buttons">
+                    <td className="border-b border-solid border-line-soft px-4 py-[13px] align-middle text-[14px] text-body">
+                      <div className="flex items-center gap-[6px]">
                         {/* <button
                           className={`status-btn ${
                             comment?.status === "active"
@@ -255,7 +255,7 @@ const CommentsTable = () => {
                           View
                         </button>
                         <button
-                          className="delete-btn"
+                          className="inline-flex items-center gap-[7px] h-[30px] px-[11px] rounded-pill border border-solid border-[#f0d9d6] bg-[#fdf4f3] text-[12.5px] font-semibold text-danger hover:bg-[#fbeae8]"
                           onClick={() => deleteCommentHandler(comment?._id)}
                         >
                           <i className="bi bi-trash"></i>
@@ -271,8 +271,8 @@ const CommentsTable = () => {
 
           {/* Pagination */}
           {/* {filteredComments.length > 0 && (
-            <div className="table-footer">
-              <div className="pagination-info">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-solid border-line px-4 py-3 text-[13px] text-muted">
+              <div className="text-[13px] text-muted">
                 Showing 1-{filteredComments.length} of {comments.length}{" "}
                 comments
               </div>
