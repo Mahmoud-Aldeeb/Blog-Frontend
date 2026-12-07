@@ -35,6 +35,7 @@ import BookmarksPage from "./pages/bookmarks/BookmarksPage";
 import NewsletterResult from "./pages/newsletter/NewsletterResult";
 import NewsletterTable from "./pages/admin/NewsletterTable";
 import SubscribersTable from "./pages/admin/SubscribersTable";
+import EmailUnsubscribe from "./pages/notifications/EmailUnsubscribe";
 import ComposeRoute from "./components/composer/ComposeRoute";
 
 interface AuthState {
@@ -72,6 +73,7 @@ function App() {
         />
         <Route path="/following" element={<FollowingPage />} />
         <Route path="/search" element={<SearchPage />} />
+        <Route path="/notifications/email-unsubscribe/:token" element={<EmailUnsubscribe />} />
         <Route path="/newsletter/confirm/:token" element={<NewsletterResult kind="confirm" />} />
         <Route path="/newsletter/unsubscribe/:token" element={<NewsletterResult kind="unsubscribe" />} />
         <Route
