@@ -4,6 +4,7 @@ import { toast } from "react-toastify";
 import "./add-comment.css";
 import { useDispatch } from "react-redux";
 import { createComment } from "../../redux/apiCalls/commentApiCall";
+import MentionTextarea from "./MentionTextarea";
 import type { AppDispatch } from "../../types";
 
 interface AddCommentProps {
@@ -27,16 +28,13 @@ const AddComment = ({ postId }: AddCommentProps) => {
   return (
     <div className="mb-[22px] rounded-lg border border-line bg-surface p-[18px]">
       <form onSubmit={formSubmitHandler} className="flex flex-col gap-3">
-        <div className="relative">
-          <textarea
-            placeholder="Write your comment here..."
-            className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)] min-h-[120px] resize-y leading-[1.6]"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            rows={4}
-          />
-
-        </div>
+        <MentionTextarea
+          value={text}
+          onChange={setText}
+          placeholder="Write your comment here... Type @ to mention someone"
+          className="w-full rounded-sm border border-solid border-line bg-surface px-[14px] py-3 text-[15px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#9a9ea2] focus:border-accent focus:shadow-[0_0_0_3px_rgba(14,92,74,0.12)] min-h-[120px] resize-y leading-[1.6]"
+          rows={4}
+        />
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex gap-[14px] text-[12.5px] text-muted max-[820px]:hidden">

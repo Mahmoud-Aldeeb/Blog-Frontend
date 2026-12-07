@@ -99,3 +99,13 @@ export const fetchAllUserProfiles = async (token: string): Promise<User[]> => {
   const { data } = await http.get<User[]>("/api/users/profile", authConfig(token));
   return data;
 };
+
+/** A few usernames that start with what was typed after @. */
+export const searchUsernames = async (
+  fragment: string
+): Promise<{ _id: string; username: string }[]> => {
+  const { data } = await http.get<{ users: { _id: string; username: string }[] }>(
+    `/api/users/search?q=${encodeURIComponent(fragment)}`
+  );
+  return data.users;
+};

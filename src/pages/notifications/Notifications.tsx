@@ -20,6 +20,8 @@ const wording = (n: AppNotification): string => {
       return "commented on your post";
     case "reply":
       return "replied to your comment on";
+    case "mention":
+      return "mentioned you in a comment on";
     default:
       return "started following you";
   }
