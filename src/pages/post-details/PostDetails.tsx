@@ -10,6 +10,7 @@ import "./post-details.css";
 import UpdatePostModal from "./UpdatePostModal";
 import { SkeletonFeed } from "../../components/ui/States";
 import { firstLetter, formatDate } from "../../lib/formatDate";
+import { useDocumentMeta } from "../../lib/useDocumentMeta";
 import { toast } from "react-toastify";
 import swal from "sweetalert";
 import { useSelector, useDispatch } from "react-redux";
@@ -30,6 +31,16 @@ const PostDetails = () => {
   // const post = posts.find((p) => p._id === parseInt(id));
 
   const [updatePost, setUpdatePost] = useState(false);
+
+  // The tab, the description and the preview tags belong to this post, not to
+  // the site as a whole.
+  useDocumentMeta({
+    title: post?.title ? `${post.title} | Blog` : "Blog",
+    description: post?.excerpt || (post?.description ? post.description.replace(/\s+/g, " ").slice(0, 180) : undefined),
+    image: post?.image?.url,
+    url: id ? `${window.location.origin}/posts/details/${id}` : undefined,
+    type: post ? "article" : "website",
+  });
   const wordCount = post?.description ? post.description.trim().split(/\s+/).length : 0;
   const readTime = Math.max(1, Math.round(wordCount / 200));
   const [file, setFile] = useState<File | null>(null);

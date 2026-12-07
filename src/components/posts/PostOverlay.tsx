@@ -14,6 +14,7 @@ import AddComment from "../comments/AddComment";
 import CommentList from "../comments/CommentList";
 import { firstLetter, formatDate } from "../../lib/formatDate";
 import { fetchSinglePost, toggleLikePost } from "../../redux/apiCalls/postApiCall";
+import { useDocumentMeta } from "../../lib/useDocumentMeta";
 import type { AppDispatch, AuthUser, Post } from "../../types";
 
 interface PostOverlayValue {
@@ -64,6 +65,17 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
   }, [postId, dispatch, onClose]);
 
   const loaded = post && String(post._id) === String(postId) ? post : null;
+
+  // A post read in the overlay owns the tab title and the preview tags too.
+  useDocumentMeta({
+    title: loaded?.title ? `${loaded.title} | Blog` : "Blog",
+    description:
+      loaded?.excerpt ||
+      (loaded?.description ? loaded.description.replace(/\s+/g, " ").slice(0, 180) : undefined),
+    image: loaded?.image?.url,
+    url: loaded ? `${window.location.origin}/posts/details/${loaded._id}` : undefined,
+    type: loaded ? "article" : "website",
+  });
   const wordCount = loaded?.description
     ? loaded.description.trim().split(/\s+/).length
     : 0;
