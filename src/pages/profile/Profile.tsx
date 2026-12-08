@@ -121,6 +121,9 @@ const Profile = () => {
   };
 
   const profilePosts = profile?.posts || [];
+  const newestFirstProfilePosts = [...profilePosts].sort(
+    (left, right) => new Date(right.createdAt).getTime() - new Date(left.createdAt).getTime()
+  );
   const likesReceived = profilePosts.reduce(
     (total, post) => total + (post?.likes?.length || 0),
     0
@@ -303,7 +306,7 @@ const Profile = () => {
           </div>
 
           <div className="profile-posts-container">
-            {profile?.posts?.map((post) => (
+            {newestFirstProfilePosts.map((post) => (
               <PostItem
                 key={post?._id}
                 post={post}
