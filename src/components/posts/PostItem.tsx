@@ -4,6 +4,7 @@ import type { MouseEvent } from "react";
 import "./PostItem.css";
 import { firstLetter, formatDate } from "../../lib/formatDate";
 import { usePostOverlay } from "./PostOverlay";
+import { previewText } from "./PostBody";
 import BookmarkButton from "./BookmarkButton";
 import type { Post } from "../../types";
 
@@ -19,7 +20,9 @@ const PostItem = ({ post, username, userId }: PostItemProps) => {
   const profileLink = userId
     ? `/profile/${userId}`
     : `/profile/${post?.user?._id}`;
-  const description = post?.description || "";
+  // The card shows the excerpt the author wrote for it. Posts without one fall
+  // back to the body with code blocks, backticks and heading marks taken out.
+  const description = post?.excerpt?.trim() || previewText(post?.description || "");
   const canExpand = description.length > 180;
 
   return (

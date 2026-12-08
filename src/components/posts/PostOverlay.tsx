@@ -1,4 +1,5 @@
 import LikersButton from "../people/LikersButton";
+import PostBody from "./PostBody";
 import {
   createContext,
   useCallback,
@@ -160,12 +161,7 @@ const PostOverlayCard = ({ postId, onClose }: PostOverlayCardProps) => {
                 ) : null}
 
                 <div className="post-description mt-[18px]">
-                  {loaded.description
-                    ?.split("\n")
-                    .filter((paragraph) => paragraph.trim() !== "")
-                    .map((paragraph, index) => (
-                      <p key={index}>{paragraph}</p>
-                    ))}
+                  <PostBody text={loaded.description} />
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3">

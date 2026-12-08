@@ -1,4 +1,5 @@
 import ComposerBox from "../../components/composer/ComposerBox";
+import PostBody from "../../components/posts/PostBody";
 import LikersButton from "../../components/people/LikersButton";
 import BookmarkButton from "../../components/posts/BookmarkButton";
 import { useParams, Link, useNavigate } from "react-router-dom";
@@ -205,12 +206,7 @@ const PostDetails = () => {
             {post?.excerpt ? (
               <p className="post-excerpt">{post.excerpt}</p>
             ) : null}
-            {post?.description
-              ?.split("\n")
-              .filter((paragraph) => paragraph.trim() !== "")
-              .map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
+            <PostBody text={post?.description} />
           </div>
 
           {/* Post Actions */}
