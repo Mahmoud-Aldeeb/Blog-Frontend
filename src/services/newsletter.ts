@@ -119,9 +119,18 @@ export const confirmSubscription = async (token: string): Promise<string> => {
   return data.email;
 };
 
-export const unsubscribeFromNewsletter = async (token: string): Promise<string> => {
-  const { data } = await http.get<{ email: string; status: string }>(
+/** What the link in a newsletter points at. Reads only: nothing changes yet. */
+export const fetchUnsubscribeStatus = async (token: string): Promise<string> => {
+  const { data } = await http.get<{ status: string }>(
     `/api/newsletter/unsubscribe/${encodeURIComponent(token)}`
   );
-  return data.email;
+  return data.status;
+};
+
+/** Leaves the list, once the reader has confirmed on the page. */
+export const confirmUnsubscribe = async (token: string): Promise<string> => {
+  const { data } = await http.post<{ status: string }>(
+    `/api/newsletter/unsubscribe/${encodeURIComponent(token)}`
+  );
+  return data.status;
 };
