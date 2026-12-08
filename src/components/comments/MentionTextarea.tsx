@@ -14,17 +14,22 @@ interface Candidate {
   username: string;
 }
 
-/** The @word being typed right before the caret, if there is one. */
+/**
+ * The @name being typed right before the caret, if there is one. Names can
+ * contain spaces, so the fragment runs on through them: "@Mahmoud Aldeeb" is
+ * one name to look up, not "@Mahmoud".
+ */
 const tokenAtCaret = (text: string, caret: number): { query: string; start: number } | null => {
   const before = text.slice(0, caret);
-  const match = before.match(/(^|\s)@([A-Za-z0-9_.-]{1,30})$/);
+  const match = before.match(/(^|[\s(])@([A-Za-z0-9_.-]+(?: [A-Za-z0-9_.-]+)*)$/);
   if (!match) return null;
   return { query: match[2], start: caret - match[2].length - 1 };
 };
 
 /**
  * A comment box that offers usernames once an @ is typed. Choosing one puts
- * the name in place of the fragment; the text stays exactly what is sent.
+ * the whole name in place of the fragment, spaces and all; the text stays
+ * exactly what is sent.
  */
 const MentionTextarea = ({ value, onChange, placeholder, className, rows = 4 }: MentionTextareaProps) => {
   const area = useRef<HTMLTextAreaElement>(null);
