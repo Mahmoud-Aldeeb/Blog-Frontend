@@ -1,4 +1,4 @@
-export type { User, AuthUser, ProfilePhoto } from "./user";
+export type { User, AuthUser, PostAuthor, ProfilePhoto } from "./user";
 export type { GoogleLoginResult } from "./auth";
 export type {
   Post,

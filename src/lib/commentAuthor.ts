@@ -1,4 +1,4 @@
-import type { Comment, ProfilePhoto, User } from "../types";
+import type { Comment, PostAuthor, ProfilePhoto } from "../types";
 
 export interface CommentAuthor {
   id: string;
@@ -14,7 +14,7 @@ export interface CommentAuthor {
 export const commentAuthor = (comment?: Comment | null): CommentAuthor => {
   if (!comment) return { id: "", name: "Someone", photoUrl: "" };
 
-  const populated = typeof comment.user === "object" ? (comment.user as User) : null;
+  const populated = typeof comment.user === "object" ? (comment.user as PostAuthor) : null;
   const storedPhoto = comment.profilePhoto as
     | string
     | ProfilePhoto

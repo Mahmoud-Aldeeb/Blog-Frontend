@@ -1,4 +1,4 @@
-import type { User } from "./user";
+import type { PostAuthor } from "./user";
 
 export interface PostImage {
   url: string;
@@ -37,7 +37,7 @@ export interface Post {
   excerpt?: string;
   image?: PostImage;
   category: string;
-  user: User;
+  user: PostAuthor;
   likes: string[];
   comments?: Comment[];
   commentCount?: number;
@@ -55,7 +55,7 @@ export interface Comment {
    * The author. A post's comments can carry the populated user, while the
    * admin list stores the id and keeps the name and photo on the comment.
    */
-  user: string | import("./user").User;
+  user: string | PostAuthor;
   username?: string;
   profilePhoto?: string | import("./user").ProfilePhoto;
   postId: string;
@@ -73,6 +73,6 @@ export interface Category {
   /** Present on some admin payloads alongside _id. */
   id?: string;
   title: string;
-  user?: User;
+  user?: PostAuthor;
   createdAt?: string;
 }

@@ -17,9 +17,17 @@ export const fetchUnreadCount = async (token: string): Promise<number> => {
   return data.unread;
 };
 
-/** Turns comment emails off from the link in one of them. */
-export const unsubscribeFromCommentEmails = async (token: string): Promise<string> => {
-  const { data } = await http.get<{ status: string; email?: string }>(
+/** What the link in a comment email points at. Reads only: nothing changes yet. */
+export const fetchUnsubscribeStatus = async (token: string): Promise<string> => {
+  const { data } = await http.get<{ status: string }>(
+    `/api/notifications/email-unsubscribe/${encodeURIComponent(token)}`
+  );
+  return data.status;
+};
+
+/** Turns comment emails off, once the reader has confirmed on the page. */
+export const confirmUnsubscribe = async (token: string): Promise<string> => {
+  const { data } = await http.post<{ status: string }>(
     `/api/notifications/email-unsubscribe/${encodeURIComponent(token)}`
   );
   return data.status;
